@@ -29,6 +29,13 @@ public interface IRunCardClasses
     string ClassOf(string cardId);
 }
 
+// Whether the card is a Quest or a Questline, by its own tag: a boss never loses one (RunBossDeckUpgrade.Kept). Apart from
+// IRunAffixCards, as IRunCardClasses is.
+public interface IRunCardQuests
+{
+    bool IsQuest(string cardId);
+}
+
 // remix 8.46: whether a card's key part works for a hero of the class (RunAffixCards.WorksForClass: Imbue, Corpses, another class's
 // Hero Power), for the offers' cards of other classes. Apart from IRunCardClasses, as IRunCardRarity is.
 public interface IRunClassMechanics

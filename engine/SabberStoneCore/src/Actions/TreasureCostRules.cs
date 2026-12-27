@@ -1,4 +1,5 @@
 using System;
+using SabberStoneCore.CardSets.Client.Adventures.DungeonRun;
 using SabberStoneCore.Enums;
 using SabberStoneCore.Model;
 using SabberStoneCore.Model.Entities;
@@ -36,6 +37,8 @@ namespace SabberStoneCore.Actions
             new Row(4, "LOOTA_824", "LOOTA_824e", p => p is Spell),
             // Scepter of Summoning: Your minions that cost (5) or more cost (5) (its cost as it reaches the hand).
             new Row(8, "LOOTA_803", "LOOTA_803e", p => p is Minion && p.Cost > 5),
+            // Endless Armory: Your weapons cost (1).
+            new Row(16, RemixTreasures.EndlessArmory, RemixTreasures.ArmoryCost, p => p is Weapon),
         };
 
         private static Row RowOf(string treasure) => Array.Find(Rows, r => r.Treasure == treasure)

@@ -48,6 +48,38 @@ internal static class LateBossRelicsProof
 
     private static int On(Controller p, string id) => p.BoardZone.Count(m => m.Card.Id == id);
 
+    // Azari (Madness' final): Totem of the Dead and Elixir of Vigor beside the Deathrattles of his deck. Only what he plays goes back to
+    // the deck, so no Deathrattle feeds itself; and his Hero Power hits for the cost of what it eats.
+    [GroupProof("azari-relics")]
+    internal static void Azari()
+    {
+        const string Voidcaller = "FP1_022", Stooge = "JAIL_399", Big = "JAIL_399t1", Siegebreaker = "EX1_185", Relics = "LOOTA_845 DALA_746";
+        foreach (var game in Both(Relics, "LOOTA_BOSS_34h"))
+        {
+            Controller boss = game.Player2;
+            Draw(boss, Siegebreaker);
+            Draw(boss, Siegebreaker);
+            int deck = boss.DeckZone.Count;
+            Kill(game, Play(game, boss, Voidcaller) as Minion);
+            Check(On(boss, Siegebreaker) == 2 && boss.DeckZone.Count == deck + 2 && boss.DeckZone.Count(c => c.Card.Id == Voidcaller && c.Cost == 1) == 2,
+                "Azari: Voidcaller puts two Demons in play, and only itself goes back to the deck: " + On(boss, Siegebreaker) + ", " + (boss.DeckZone.Count - deck));
+        }
+        foreach (var game in Both(Relics, "LOOTA_BOSS_34h"))
+        {
+            Controller boss = game.Player2;
+            int deck = boss.DeckZone.Count;
+            Kill(game, Play(game, boss, Stooge) as Minion);
+            Check(boss.DeckZone.Count(c => c.Card.Id == Big) == 4 && boss.DeckZone.Count == deck + 6, "Azari: Imp Gang Stooge leaves four big Demons in the deck: " + (boss.DeckZone.Count - deck));
+        }
+        foreach (var game in Both(Relics, "LOOTA_BOSS_34h"))
+        {
+            Controller boss = game.Player2, player = game.Player1;
+            int before = player.Hero.Health, deck = boss.DeckZone.Count;
+            Check(game.Process(boss.Options().First(t => t.PlayerTaskType == PlayerTaskType.HERO_POWER)), "Azari: his Hero Power");
+            Check(boss.DeckZone.Count == deck - 1 && player.Hero.Health == before - 4, "Azari: it eats the top card of his deck and hits for its cost");
+        }
+    }
+
     [GroupProof("late-boss-relics")]
     internal static void Run()
     {

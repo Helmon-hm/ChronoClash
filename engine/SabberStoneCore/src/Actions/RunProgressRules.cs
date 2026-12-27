@@ -51,9 +51,12 @@ namespace SabberStoneCore.Actions
         // Hero Power costs `amount` less for the whole game, never less than (1). remix 8.52: the discount is the player's, not
         // the power's: PowerDiscount on the player keeps it, and every power they get (a hero card, Galakrond, a replaced or a
         // second power) takes it once (Discounted on the power), from Hero.HeroPower and BasicHeroPowerRules.InstallSecondary.
-        // Both tags are private: never sent to the client.
-        private const GameTag PowerDiscount = (GameTag)34713, Discounted = (GameTag)34714;
-        public static bool IsInternalTag(GameTag tag) => tag == PowerDiscount || tag == Discounted;
+        // 0.1.5 (the user): Justicar's Ring adds to it, and only the ring brings a power to (0). It is the player's too: PowerRings counts
+        // the player's rings, RingsTaken the ones a power already has. The floored discount always comes first, so a power that costs (2)
+        // goes to (1) and then to (0), whatever the order the run got them in.
+        // The four tags are private: never sent to the client.
+        private const GameTag PowerDiscount = (GameTag)34713, Discounted = (GameTag)34714, PowerRings = (GameTag)34726, RingsTaken = (GameTag)34727;
+        public static bool IsInternalTag(GameTag tag) => tag == PowerDiscount || tag == Discounted || tag == PowerRings || tag == RingsTaken;
 
         internal static void HeroPowerDiscount(Controller owner, int amount)
         {
@@ -67,11 +70,33 @@ namespace SabberStoneCore.Actions
         internal static void DiscountPower(HeroPower power)
         {
             // The plain tag tables: a player being cloned sets its power before it has its aura tables.
-            if (power?.Controller == null || !power.Controller.NativeTags.TryGetValue(PowerDiscount, out int amount)
-                || power.NativeTags.ContainsKey(Discounted)) return;
-            power[Discounted] = 1;
-            int by = CostRules.FlooredReduction(amount, 1, power.Cost);
-            if (by > 0) SabberStoneCore.Enchants.Effects.ReduceCost(by).ApplyTo(power);
+            if (power?.Controller == null) return;
+            var owner = power.Controller.NativeTags;
+            if (owner.TryGetValue(PowerDiscount, out int amount) && !power.NativeTags.ContainsKey(Discounted))
+            {
+                power[Discounted] = 1;
+                int by = CostRules.FlooredReduction(amount, 1, power.Cost);
+                if (by > 0) SabberStoneCore.Enchants.Effects.ReduceCost(by).ApplyTo(power);
+            }
+            if (!owner.TryGetValue(PowerRings, out int rings)) return;
+            power.NativeTags.TryGetValue(RingsTaken, out int taken);
+            if (rings <= taken) return;
+            power[RingsTaken] = rings;
+            SabberStoneCore.Enchants.Effects.ReduceCost(rings - taken).ApplyTo(power);
+        }
+
+        // Justicar's Ring at the start of the game: the power in play gets the client's enchantment, every later one the discount alone.
+        internal static void PowerRing(IPlayable ring, Card enchantment)
+        {
+            var owner = ring.Controller;
+            var power = owner.Hero.HeroPower;
+            if (power != null)
+            {
+                Generic.AddEnchantmentBlock(ring.Game, enchantment, ring, power);
+                power[RingsTaken] = power[RingsTaken] + 1;
+            }
+            owner[PowerRings] = owner[PowerRings] + 1;
+            foreach (var other in owner.HeroPowers.ToArray()) DiscountPower(other);
         }
 
         // Entity.FromCard: a scaled card made for a player with run progress, after its creation is in the history.

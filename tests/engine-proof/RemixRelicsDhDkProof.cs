@@ -154,9 +154,11 @@ internal static class RemixRelicsDhDkProof
     {
         foreach (var game in Both(CardClass.DEMONHUNTER, R.IllidariBanner))
         {
-            var put = Put(game.Player1, "CS2_182"); var played = (Minion)Play(game, "CS2_182"); var theirs = Put(game.Player2, "CS2_182");
-            Check(put.AttackDamage == 5 && put.Health == 6, "Illidari Banner: +1/+1 for one summoned (" + put.AttackDamage + "/" + put.Health + ")");
-            Check(played.AttackDamage == 4 && played.Health == 5 && theirs.AttackDamage == 4, "Illidari Banner: not for one played, nor the enemy's");
+            var p = game.Player1;
+            Play(game, "CS2_182"); Put(game.Player2, "CS2_182");
+            Check(p.BoardZone.Count == 1 && game.Player2.BoardZone.Count == 1, "Illidari Banner: not for one played, nor the enemy's");
+            Put(p, "CS2_182"); Put(p, "CS2_182");
+            Check(p.BoardZone.Count == 4, "Illidari Banner: a copy of the first one summoned each turn (" + p.BoardZone.Count + ")");
         }
     }
 

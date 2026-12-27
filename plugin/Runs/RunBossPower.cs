@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 // board, no answer to a full board, too few cards in hand and no tempo). Each part is off without its key, and each reads the
 // fight's tier round (an elite's or an enhanced boss's is the round above, RunEngine.NextEncounter):
 //  - "curveFix": from its round on, the boss's deck keeps at most maxCost7 cards of cost 7 or more and maxCost6 of cost 6 or
-//    more; the excess (non-core first, board clears last, the dearest first) is traded for minions of its class or neutral of cost
+//    more; the excess (never core, board clears last, the dearest first) is traded for minions of its class or neutral of cost
 //    fillMin..fillMax. Then it holds at least earlyMinions minions of cost earlyCost or less, trading its dearest other
 //    non-core cards for minions of cost fillMin..earlyCost.
 //  - "comeback": from a round on, at least N board clears (the "aoe" cards of "tags") in its deck, of its class or neutral,
@@ -36,6 +36,7 @@ using System.Text.RegularExpressions;
 //    the number of minions).
 //  - "plan" (remix 8.37): the weights that say which card a trade takes (RunBossPlan): the curve fix's and the board clears'
 //    candidates go on plan and strongest first.
+//  - "treasureSuit" (26/12, Madness): what each treasure gives the deck it is drawn for, as its odds; never one that gives it nothing.
 // The swaps use the deck upgrade's pools (RunBossDeckUpgrade.Theme first, then the class's admitted buckets). Every draw is
 // seeded by (run seed, boss, round), no step of the run's own sequence; nothing is saved.
 public sealed class RunBossPower
@@ -60,6 +61,9 @@ public sealed class RunBossPower
     public IReadOnlyDictionary<string, int> TreasureMinRound = new Dictionary<string, int>();
     // Balance: every relic a boss carries, the ones its own deck gains most from (RunBossTreasureFit); null: the draw above.
     public RunBossTreasureFit Fit;
+    // Madness (the user, 26/12: relics that go with the boss's deck): "treasureSuit" {"rows"}, treasureFit's rows and scores used as the
+    // odds of the draw above, not as a ranking, so the same boss still varies. A row its deck scores 0 on is never drawn.
+    public RunBossTreasureFit Suit;
     // remix 8.37: which card a trade takes (RunBossPlan); null: the trades as before.
     public RunBossPlan Plan;
     public RunBossCurveFix CurveFix;
@@ -71,9 +75,9 @@ public sealed class RunBossPower
     // Card tags of the run's curated pool (remix/pool/picks): "aoe", "removal", "burn", "charge".
     public IReadOnlyDictionary<string, IReadOnlyCollection<string>> Tags = new Dictionary<string, IReadOnlyCollection<string>>();
 
-    private const long ShapeDraw = 0x53484150, HandDraw = 0x48414E44, TreasureDraw = 0x54524553;
+    private const long ShapeDraw = 0x53484150, HandDraw = 0x48414E44, TreasureDraw = 0x54524553, SuitDraw = 0x53554954;
     private static readonly string[] Keys = { "about", "hand", "comeback", "treasures", "treasureWithheld", "curveFix", "tags", "manaSpread", "noHandDiscount", "refill",
-        "treasurePrefer", "finalTreasures", "plan", "treasureSustain", "treasureSwarm", "treasureMinRound", "treasureFit" };
+        "treasurePrefer", "finalTreasures", "plan", "treasureSustain", "treasureSwarm", "treasureMinRound", "treasureFit", "treasureSuit" };
     private const long HandAffixDraw = 0x48414658;
 
     public int HandAt(int round) => RunSchedule.At(Hand, round);
@@ -132,6 +136,7 @@ public sealed class RunBossPower
         };
         if (row.TryGetValue("plan", out object plan) && plan != null) power.Plan = RunBossPlan.Parse(NpcWorldJson.Object(plan));
         if (row.TryGetValue("treasureFit", out object fit) && fit != null) power.Fit = RunBossTreasureFit.Parse(NpcWorldJson.Object(fit), rounds);
+        if (row.TryGetValue("treasureSuit", out object suit) && suit != null) power.Suit = RunBossTreasureFit.Parse(NpcWorldJson.Object(suit), rounds, "bossPower.treasureSuit");
         if (row.TryGetValue("treasureMinRound", out object minRound) && minRound != null)
         {
             var block = NpcWorldJson.Object(minRound);
@@ -223,7 +228,7 @@ public sealed class RunBossPower
         var random = new Random(StableSeed.Derive(seed, ShapeDraw, RunRemixOptions.Hash(boss.Id) + round));
         // remix 8.37: what the deck plays for (its plan, from the deck it had before this round's trades).
         RunBossPlan plan = Plan == null ? null : RunBossPlan.Of(Plan, definition, deck, cards);
-        var coreSet = new HashSet<string>(core ?? new string[0], StringComparer.Ordinal);
+        var coreSet = new HashSet<string>(RunBossDeckUpgrade.Kept(cards, deck, core), StringComparer.Ordinal);
         var board = new HashSet<string>(boss.Board ?? new string[0], StringComparer.Ordinal);
         var result = deck.ToList();
         bool changed = false;
@@ -272,8 +277,8 @@ public sealed class RunBossPower
             void Cap(int cost, int max)
             {
                 int excess = result.Count(id => cards.CostOf(id) >= cost) - max;
-                var dear = result.Where(id => cards.CostOf(id) >= cost && !board.Contains(id))
-                    .OrderBy(id => coreSet.Contains(id) ? 1 : 0).ThenBy(id => Aoe(id) ? 1 : 0).ThenByDescending(cards.CostOf).ThenBy(Rank)
+                var dear = result.Where(id => cards.CostOf(id) >= cost && !coreSet.Contains(id) && !board.Contains(id))
+                    .OrderBy(id => Aoe(id) ? 1 : 0).ThenByDescending(cards.CostOf).ThenBy(Rank)
                     .Take(Math.Max(0, excess)).ToList();
                 foreach (string card in dear) if (!Swap(card, fill)) break;
             }
@@ -367,30 +372,42 @@ public sealed class RunBossPower
     // final: the run's last round (the final boss itself; an elite fighting at that tier is not): FinalTreasures more.
     // At most one of TreasureSustain, and it never counts as preferred: the preferred threat ones come first.
     // deck: the deck the boss fights with (for "treasureSwarm"; null: the boss's own deck).
+    // always: the ones it carries every time (RunFinalFight.FixedTreasures), first, under the same rules but what the run or the boss
+    // already has; then drawnBesides of the draw instead of the round's count, one more for each of them the rules keep out.
     public List<string> TakeTreasures(RunDefinition definition, RunAdmission admission, RunBoss boss, IEnumerable<string> exclude, int round, long seed,
-        bool final = false, IReadOnlyList<string> deck = null)
+        bool final = false, IReadOnlyList<string> deck = null, IReadOnlyList<string> always = null, int drawnBesides = 0)
     {
         if (Fit != null) return Fit.Take(this, definition, admission, boss, round, deck ?? boss?.Deck);
-        int count = TreasuresAt(round) + (final ? FinalTreasures : 0);
+        int count = always != null ? always.Count + drawnBesides : TreasuresAt(round) + (final ? FinalTreasures : 0);
         if (count == 0 || boss == null) return new List<string>();
         var excluded = new HashSet<string>(exclude ?? new string[0], StringComparer.Ordinal);
         bool swarm = IsSwarm(definition, admission, deck ?? boss.Deck);
         // remix 9.21: no treasure that doubles Deathrattles while the deck holds a card that loops on its own (RunDeathrattleLoops).
         bool loops = RunDeathrattleLoops.HasLoop(deck ?? boss.Deck);
-        var pool = definition.PassiveTreasures.Where(id => admission.PassiveTreasures.Contains(id) && admission.CanPlay(id)
-            && !TreasureWithheld.Contains(id) && !excluded.Contains(id) && RunRelicFace.PlayerOnlyOf(definition.Remix.RelicFaces, new[] { id }) == null
+        var allowed = definition.PassiveTreasures.Where(id => admission.PassiveTreasures.Contains(id) && admission.CanPlay(id)
+            && !TreasureWithheld.Contains(id) && RunRelicFace.PlayerOnlyOf(definition.Remix.RelicFaces, new[] { id }) == null
             && !definition.Relics.IsClassRelic(id) && !(swarm && SwarmWithheld.Contains(id)) && !(loops && RunDeathrattleLoops.Doublers.Contains(id))
             && !(TreasureMinRound.TryGetValue(id, out int from) && round < from))
             .Distinct().ToList();
+        var pool = allowed.Where(id => !excluded.Contains(id)).ToList();
         var rank = Ranks(pool, new Random(StableSeed.Derive(seed, TreasureDraw, RunRemixOptions.Hash(boss.Id) + round)));
-        var taken = new List<string>();
-        bool sustain = false;
+        // The higher a relic scores on the deck, the likelier it comes early: an exponential draw at its score.
+        var odds = Suit?.Scores(definition, admission, boss, deck ?? boss.Deck);
+        if (odds != null) pool.RemoveAll(id => odds.TryGetValue(id, out int score) && score <= 0);
+        var luck = new Dictionary<string, double>(StringComparer.Ordinal);
+        if (odds != null)
+            foreach (string id in odds.Keys.OrderBy(id => id, StringComparer.Ordinal))
+                luck[id] = -Math.Log(1 - new Random(StableSeed.Derive(seed, SuitDraw, RunRemixOptions.Hash(boss.Id + id) + round)).NextDouble()) / Math.Max(1, odds[id]);
+        var taken = (always ?? new string[0]).Where(allowed.Contains).ToList();
+        bool sustain = taken.Any(TreasureSustain.Contains);
+        pool.RemoveAll(taken.Contains);
         int First(string id)
         {
             int instead = swarm ? SwarmInstead.ToList().IndexOf(id) : -1;
+            if (instead < 0 && odds != null && odds.ContainsKey(id) && !TreasureSustain.Contains(id)) return 0;
             return instead >= 0 ? instead - SwarmInstead.Count : TreasurePrefer.Contains(id) && !TreasureSustain.Contains(id) ? 0 : 1;
         }
-        foreach (string id in pool.OrderBy(First).ThenBy(id => rank[id]))
+        foreach (string id in pool.OrderBy(First).ThenBy(id => luck.TryGetValue(id, out double drawn) ? drawn : double.MaxValue).ThenBy(id => rank[id]))
         {
             if (taken.Count == count) break;
             if (TreasureSustain.Contains(id)) { if (sustain) continue; sustain = true; }
@@ -436,9 +453,8 @@ public sealed class RunBossTreasureFit
     private static readonly string[] Keys = { "about", "total", "loudMax", "extra", "extraLoudMax", "own", "rows" };
     private static readonly string[] RowKeys = { "id", "name", "match", "neutral", "legendary", "loud", "ownOnly", "extra", "extraOnly", "fromRound", "notWith", "extraNot", "value", "base", "min", "power", "powerValue", "powerNot" };
 
-    internal static RunBossTreasureFit Parse(IDictionary<string, object> block, int rounds)
+    internal static RunBossTreasureFit Parse(IDictionary<string, object> block, int rounds, string what = "bossPower.treasureFit")
     {
-        const string what = "bossPower.treasureFit";
         string unknown = block.Keys.FirstOrDefault(k => !Keys.Contains(k));
         if (unknown != null) throw new InvalidDataException(what + ": unknown key \"" + unknown + "\"");
         var rows = new List<Row>();
@@ -509,6 +525,13 @@ public sealed class RunBossTreasureFit
 
     private static string HeroText(RunAdmission admission, RunBoss boss) =>
         boss.HeroPower == null ? "" : Regex.Replace(admission.AffixCards?.TextOf(boss.HeroPower) ?? "", "<[^>]*>|[\\[\\]$#@_]", " ");
+
+    // Every row's score on the deck (RunBossPower.Suit).
+    internal Dictionary<string, int> Scores(RunDefinition definition, RunAdmission admission, RunBoss boss, IReadOnlyList<string> deck)
+    {
+        definition.Remix.BossRelics.TryGetValue(boss.Id, out var own);
+        return Rows.ToDictionary(r => r.Id, r => deck == null || deck.Count == 0 ? 0 : Score(r, definition, admission, boss, deck, own), StringComparer.Ordinal);
+    }
 
     // Hundredths of "value" per card of the deck; 0: the relic does nothing for this boss.
     internal int Score(Row row, RunDefinition definition, RunAdmission admission, RunBoss boss, IReadOnlyList<string> deck, IReadOnlyList<string> own)

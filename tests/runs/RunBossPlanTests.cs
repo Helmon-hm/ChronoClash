@@ -200,7 +200,7 @@ internal static class RunBossPlanTests
     // preferred, never given; the "sustain" ones (mostly heal, Health, armor or pure defence) come at most one per boss, never as
     // a preferred one. The real boss-power.json on a pool of the real treasures.
     private static readonly string[] StallTreasures = { "PVPDR_AV_Passive04", "PVPDR_AV_Passive30" };
-    private static readonly string[] SustainTreasures = { "DALA_728", "GILA_506", "PVPDR_BAR_Passive24", "ULDA_208", "PVPDR_BAR_Passive06" };
+    private static readonly string[] SustainTreasures = { "DALA_728", "GILA_506", "ULDA_208", "PVPDR_BAR_Passive06" };
 
     private static void NoStall()
     {

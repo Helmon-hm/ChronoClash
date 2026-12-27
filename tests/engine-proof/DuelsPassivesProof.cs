@@ -36,6 +36,12 @@ internal static class DuelsPassivesProof
         "PVPDR_BAR_Passive17", "PVPDR_BAR_Passive18", "PVPDR_BAR_Passive19", "PVPDR_BAR_Passive22", "PVPDR_BAR_Passive23", "PVPDR_BAR_Passive24",
         "PVPDR_BAR_Passive25", "PVPDR_BAR_Passive27" };
 
+    private const string PartyReplacement = "PVPDR_SW_Passive_01";
+    // Party Up!'s Adventurers, each with the keyword it brings.
+    private static readonly Dictionary<string, Func<Minion, bool>> Adventurers = new Dictionary<string, Func<Minion, bool>> {
+        ["WC_034t"] = m => m.Poisonous, ["WC_034t2"] = m => m.HasTaunt, ["WC_034t3"] = m => m.HasDivineShield, ["WC_034t4"] = m => m.HasWindfury,
+        ["WC_034t5"] = m => m.Controller.CurrentSpellPower == 1, ["WC_034t6"] = m => m.HasStealth, ["WC_034t7"] = m => m.HasLifeSteal, ["WC_034t8"] = m => m.IsRush };
+
     private static void NextOwnTurn(Game game) { End(game); End(game); }
 
     private static Minion Minion(Game game, string id) => (Minion)Play(game, game.Player1, id);
@@ -61,10 +67,70 @@ internal static class DuelsPassivesProof
             Check(Cards.FromAssetId(card.AssetId) == card, id + ": found by number");
             Check(card.Implemented && !card.Collectible && card.ExcludeFromLegacyRandomPools, id + ": scripted, not collectible, out of legacy pools");
             Check(card.Cost == 0 && card.Class == CardClass.NEUTRAL && string.IsNullOrEmpty(card.Text), id + ": cost 0, neutral, no text");
-            Check(card.Type == (Passives.Contains(id) || Second.Contains(id) || RemixTreasures.RelicIds857.Contains(id) || RemixTreasures.RelicIds888.Contains(id) || RemixTreasures.RelicIds899.Contains(id) || RemixTreasures.RelicIds902.Contains(id) ? CardType.SPELL : CardType.ENCHANTMENT),
+            Check(card.Type == (Passives.Contains(id) || Second.Contains(id) || id == PartyReplacement || RemixTreasures.RelicIds857.Contains(id) || RemixTreasures.RelicIds015.Contains(id) || RemixTreasures.RelicIds888.Contains(id) || RemixTreasures.RelicIds899.Contains(id) || RemixTreasures.RelicIds902.Contains(id) ? CardType.SPELL : CardType.ENCHANTMENT),
                 id + ": the chosen type");
         }
         Check(Cards.All.Count(c => RemixCodeCards.IsCodeAssetId(c.AssetId)) == RemixCodeCards.Ids.Count, "no other card in the reserved range");
+    }
+
+    // Party Replacement: at the start of its owner's turn, one of the eight 2/2 Adventurers, drawn from the game's own luck: the same
+    // again after a snapshot, in the AI's copies of the game and after a Rewind. Nothing (no draw either) on a full board.
+    [GroupProof("party-replacement")]
+    internal static void Party()
+    {
+        string Board(Controller c) => string.Join(",", c.BoardZone.Select(m => m.Card.Id));
+        var seen = new HashSet<string>();
+        for (int seed = 1; seed <= 40; seed++)
+        {
+            Game game = Fight(PartyReplacement, seed: seed);
+            Check(game.Player1.BoardZone.Count == 1, "Party Replacement: an Adventurer on the first turn (" + Board(game.Player1) + ")");
+            Minion first = game.Player1.BoardZone[0];
+            Check(Adventurers.TryGetValue(first.Card.Id, out var bonus) && first.AttackDamage == 2 && first.Health == 2 && bonus(first), "Party Replacement: a 2/2 with its bonus effect: " + first.Card.Id);
+            seen.Add(first.Card.Id);
+        }
+        Check(seen.Count == Adventurers.Count, "Party Replacement: all eight Adventurers come (" + seen.Count + ")");
+
+        foreach (Game g in Both(PartyReplacement))
+        {
+            End(g);
+            Check(g.Player1.BoardZone.Count == 1 && g.Player2.BoardZone.Count == 0, "Party Replacement: nothing at the start of the opponent's turn");
+            // The same luck in a loaded snapshot, a copy and an AI search's copy.
+            Game[] copies = { Reload(g), g.CloneExact(), g.CloneForSimulation(77) };
+            foreach (Game one in copies.Append(g)) { End(one); NextOwnTurn(one); }
+            Check(g.Player1.BoardZone.Count == 3 && g.Player2.BoardZone.Count == 0, "Party Replacement: one each own turn (" + Board(g.Player1) + ")");
+            Check(copies.Take(2).All(c => Board(c.Player1) == Board(g.Player1)), "Party Replacement: the same Adventurers after a snapshot and in an exact copy");
+            Check(copies[2].Player1.BoardZone.Count == 3, "Party Replacement: works in a simulation");
+
+            while (!g.Player1.BoardZone.IsFull) Summon(g.Player1, "CS2_120");
+            string full = Board(g.Player1);
+            NextOwnTurn(g);
+            Check(Board(g.Player1) == full && g.Player1.SetasideZone.All(p => !Adventurers.ContainsKey(p.Card.Id)), "Party Replacement: nothing on a full board");
+            Kill(g, g.Player1.BoardZone[0]);
+            NextOwnTurn(g);
+            Check(g.Player1.BoardZone.Count == 7 && Adventurers.ContainsKey(g.Player1.BoardZone[6].Card.Id), "Party Replacement: again once there is room");
+        }
+
+        // A turn replayed by a Rewind card: the relic neither fires again nor is lost.
+        foreach (bool rewind in new[] { false, true })
+        {
+            Game g = Fight(PartyReplacement);
+            string before = Board(g.Player1);
+            Play(g, g.Player1, "TIME_001");
+            for (int guard = 0; g.Rewind != null; guard++)
+            {
+                Check(guard < 10, "Rewind: the offer ends");
+                var t = g.Rewind;
+                var d = g.GetPendingDecisions().Single();
+                Check(g.TryAnswer(new SabberStoneCore.Model.Decisions.DecisionAnswer(d.Id, d.ControllerId,
+                    new[] { rewind && guard == 0 ? t.RewindEntityId : t.KeepEntityId }), out string error), "Rewind answered: " + error);
+            }
+            int mine = g.Player1.BoardZone.Count(m => Adventurers.ContainsKey(m.Card.Id));
+            Check(mine == 1 && Board(g.Player1).StartsWith(before, StringComparison.Ordinal), "Party Replacement: Rewind leaves the turn's Adventurer alone (" + Board(g.Player1) + ")");
+            bool room = !g.Player1.BoardZone.IsFull;
+            NextOwnTurn(g);
+            Check(room && g.Player1.BoardZone.Count(m => Adventurers.ContainsKey(m.Card.Id)) == 2, "Party Replacement: the next turn's comes after a Rewind (" + Board(g.Player1) + ")");
+        }
+        Console.WriteLine("PASS party replacement: an Adventurer each own turn, all eight, a full board, snapshots, copies and Rewind");
     }
 
     private static Game PoolGame(bool legacy, GenerationFormat format, CardClass hero)

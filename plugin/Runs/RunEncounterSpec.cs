@@ -43,6 +43,7 @@ public static class RunEncounterSpec
         // Its relics, then the run's passive treasures it holds (remix 8.19): one loadout, shown and played the same way.
         NpcLoadout = Loadout(encounter),
         NpcHand = encounter.BossHand == null || encounter.BossHand.Count == 0 ? null : encounter.BossHand.ToList(),
+        NpcHandFromTurn = encounter.BossHandFromTurn,
         NpcAffixes = encounter.BossAffixes,
         NpcGolden = encounter.BossGolden,
         Anomaly = encounter.Anomaly,

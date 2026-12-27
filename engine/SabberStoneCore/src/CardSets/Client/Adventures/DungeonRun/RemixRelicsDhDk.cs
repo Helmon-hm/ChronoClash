@@ -74,13 +74,18 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
                     if (RandomEnemy(controller) is ICharacter enemy) Generic.DamageCharFunc((IPlayable)source, enemy, CageDamage, false);
                 }) });
 
-            // #174 Illidari Banner: Minions you summon without playing them from your hand have +1/+1 (Summoned: tokens, copies, ones
-            // put into play and ones back from Reborn).
+            // #174 Illidari Banner: The first time you summon a minion each turn without playing it from your hand, summon a copy of it
+            // (Summoned: tokens, copies, ones put into play and ones back from Reborn). Never of the copy it made. Until 0.1.5 it gave
+            // +1/+1 instead: its buff stays for a saved fight.
             Relic(register, 102323, IllidariBanner, 56031, BannerEnchant, new Trigger(TriggerType.AFTER_SUMMON) {
-                TriggerSource = TriggerSource.MINIONS, Condition = new SelfCondition(Summoned),
+                TriggerSource = TriggerSource.MINIONS,
+                Condition = new SelfCondition(p => Summoned(p) && Actor(p.Controller, BannerEnchant) is IPlayable actor
+                    && p[GameTag.DISPLAYED_CREATOR] != actor.Id && Left(actor, 1)),
                 SingleTask = new CustomTask((game, controller, source, target, stack) => {
-                    if (target is Minion m && m.Zone == controller.BoardZone && !m.ToBeDestroyed)
-                        Generic.AddEnchantmentBlock(game, Cards.FromId(BannerBuff), (IPlayable)source, m);
+                    if (!(target is Minion m) || m.Controller != controller || m.Zone != controller.BoardZone || m.IsDead
+                        || controller.BoardZone.IsFull || !Spend((IPlayable)source, 1)) return;
+                    Generic.Copy(controller, source, m, Zone.PLAY,
+                        zonePosition: Math.Min(m.ZonePosition + 1, controller.BoardZone.SlotCount), preserveBoardMinionState: true);
                 }) });
             register(49500, BannerBuff, card => Enchantment(card, Effects.AttackHealth_N(1)));
 

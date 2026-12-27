@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "seq": 5,
+  "seq": 6,
   "latest": {
-    "version": "0.1.4",
+    "version": "0.1.5",
     "saveSchema": 20,
     "asset": {
-      "name": "ChronoClash-0.1.4.zip",
-      "size": 22988698,
-      "sha256": "ced91f8ac26f1c0ae07cb60ca1ad691336051c53ad7dfd15ad8db5bccd97f7e1"
+      "name": "ChronoClash-0.1.5.zip",
+      "size": 22907997,
+      "sha256": "0c2a76e52f1fc2c530e66db744476caf73ef1d6bdeb12e78f101ee1582ee47b2"
     }
   },
   "testedClients": [],

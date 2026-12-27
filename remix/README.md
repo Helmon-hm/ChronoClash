@@ -243,7 +243,7 @@ prendido (los sets de reliquias se sacaron en remix 8.37); una reliquia por rond
 ronda 8). La suite `remix-variant` arma esta misma variante en su carpeta `obj/` y la revisa.
 
 ```powershell
-python remix/tools/make_remix.py --affixes --legendary-affixes --draft-start --boss-curve full --adventure-files dalaran,icc,kara-loe,monster-hunt,naxx-brm,rastakhan,tombs-of-terror --boss-relics --ascension --boss-affixes --triple-merge --hero-powers choose --relic-every-round --loot-picks 3 --pick-rounds none --affix-chance 100 --draft-affixes --class-share 0.66 --class-mix 2:1 --other-classes --boss-deck-size 10,14,18,22,26 --boss-affix-floor --boss-deck-upgrade --places --midrange-finals --remix-relics --relic-list --shop --lab --events --events-retired --training --training --map-rules --map-enhanced --rerolls 3 --rerolls-per-win 1 --boss-golden 3:1,4:2,5:3,6:4,7:5,8:6 --boss-comeback 4:1,6:2 --boss-treasures 4:2,5:3,6:4,7:5,8:6 --boss-mana 1:-1,2:0,7:1 --boss-mana-even --boss-curve-fix 4 --boss-mana-cap 3 --boss-no-hand-discount --boss-refill 3:2:1 --chronos 5:2 --companions 2,5,7:2,5,7 --reinforcements 3:3 --smithy --camp
+python remix/tools/make_remix.py --affixes --legendary-affixes --draft-start --boss-curve full --adventure-files dalaran,icc,kara-loe,monster-hunt,naxx-brm,rastakhan,tombs-of-terror --boss-relics --ascension --boss-affixes --triple-merge --hero-powers choose --relic-every-round --loot-picks 3 --pick-rounds none --affix-chance 100 --draft-affixes --class-share 0.66 --class-mix 2:1 --other-classes --boss-deck-size 10,14,18,22,26 --boss-affix-floor --boss-deck-upgrade --places --midrange-finals --remix-relics --relic-list --shop --lab --events --events-retired --training --training --map-rules --map-enhanced --rerolls 3 --rerolls-per-win 1 --boss-golden 3:1,4:2,5:3,6:4,7:5,8:6 --boss-comeback 4:1,6:2 --boss-treasures 3:1,4:3,5:4,6:5,7:6 --boss-mana 1:-1,2:0,7:1 --boss-mana-even --boss-curve-fix 4 --boss-mana-cap 3 --boss-no-hand-discount --boss-refill 3:2:1 --chronos 5:2 --companions 2,5,7:2,5,7 --reinforcements 3:3 --smithy --camp
 ```
 
 El segundo modo, Balance, sale de esa misma variante y va en la misma versión, como `data/runs/balance-v1.json`:
@@ -252,10 +252,10 @@ El segundo modo, Balance, sale de esa misma variante y va en la misma versión, 
 python remix/tools/balance.py loot-v1.json balance-v1.json
 ```
 
-- **La lista de reliquias (remix 8.44, `--relic-list`).** Los pools de tesoros son exactamente las 167 reliquias de
-  `remix/treasures/relics.json` (137 pasivas, 30 activas, con las nueve de Demon Hunter y Death Knight; 160 hasta la 8.83, que sacó Lucky Pouch y le dio Sticky Fingers a Pícaro; la 8.88 cambió Cloak of Invisibility por Radiant Aegis; la 8.99 rehizo las de Mago, una por arquetipo: Fuego, Arcano, Elementales, Secretos, Congelar y hechizos caros; la 9.2 sacó Iron Roots, Mending Pools y The Hand of Rafaam y puso Jade Reflection, Ancient Bark y Overtime; `remix/tools/relic_list.py`), cada una con su rareza (común, rara,
+- **La lista de reliquias (remix 8.44, `--relic-list`).** Los pools de tesoros son exactamente las 180 reliquias de
+  `remix/treasures/relics.json` (150 pasivas, nueve de ellas fuera de las ofertas, y 30 activas, con las nueve de Demon Hunter y Death Knight; 160 hasta la 8.83, que sacó Lucky Pouch y le dio Sticky Fingers a Pícaro; la 8.88 cambió Cloak of Invisibility por Radiant Aegis; la 8.99 rehizo las de Mago, una por arquetipo: Fuego, Arcano, Elementales, Secretos, Congelar y hechizos caros; la 9.2 sacó Iron Roots, Mending Pools y The Hand of Rafaam y puso Jade Reflection, Ancient Bark y Overtime; la 9.21 sumó Grave Echoes; la 0.1.5 sacó Resourcefulness y cambió Meek Mastery por Party Replacement para el jugador: `"bossOnly"` deja a Meek Mastery en el pool de los jefes sin ofrecerla; también en la 0.1.5 se rehicieron las de clase, con doce reliquias nuevas del jugador, y los jefes quedaron igual; `remix/tools/relic_list.py`), cada una con su rareza (común, rara,
   épica, legendaria: el aura blanca, azul, violeta o dorada de la oferta) y las probabilidades por ronda (R1-2 65/25/8/2,
-  R3-5 45/30/18/7, R6-8 25/30/28/17; cada fila suma 100). Una reliquia de clase solo se ofrece a esa clase (6 por clase, al menos
+  R3-5 45/30/18/7, R6-8 25/30/28/17; cada fila suma 100). Una reliquia de clase solo se ofrece a esa clase (6 por clase, 5 Guerrero, al menos
   una épica, ninguna legendaria; marco de su clase, el partido del cliente si son 2, el de tu clase si son 3 o más) y nunca va a
   un jefe. Las reliquias solo salen de las peleas (`"fightsOnly"`): ni la tienda, ni el mercado negro, ni los eventos. Un jefe de
   mesa ancha (tótems, fichas) no recibe Band of Bees sino Khadgar's Scrying Orb (`"swarm"` de `remix/bosses/boss-power.json`).
@@ -313,7 +313,7 @@ python remix/tools/balance.py loot-v1.json balance-v1.json
   seguidas sin él. Una sola carta no es un rumbo (remix 8.66): hasta que el mazo arma el arquetipo, cada oferta trae una de él y una de
   otro que juega la clase, y al segundo reroll de la misma oferta, ninguna. Un arquetipo rechazado una vez vuelve con una sola carta, al lado de otro
   arquetipo; rechazado dos, falta en la oferta siguiente y después pregunta otra vez con una (remix 8.67). Una carta que sin otra cosa no hace nada ("el próximo Draenei", "tu arma") no sale si ni el mazo ni la clase la
-  tienen; si es de otra clase, alcanza con que falte en el mazo: `asks` en `archetypes.json` dice qué se pide y `make_remix.py` arma las listas. La biblioteca usa la misma idea en cada página.
+  tienen; si es de otra clase, alcanza con que falte en el mazo: `asks` en `archetypes.json` dice qué se pide y `make_remix.py` arma las listas (desde la 0.1.5 también las escuelas de hechizos, `schools`: Halduron pide Arcanos y solo contesta el mazo). La biblioteca usa la misma idea en cada página.
 - **Las dos mitades de un arquetipo (remix 8.68, `"ratio"`).** Una carta clave dice cuántas de las otras pide por cada una, en
   porcentaje (Big: un esbirro grande pide media carta que lo baje; una carta que los baja pide dos esbirros grandes). La bolsa trae
   primero la mitad de la que no hay nada y después la que quedó corta.
@@ -324,6 +324,11 @@ python remix/tools/balance.py loot-v1.json balance-v1.json
   de cartas en las rondas 1 a 5 y con su mazo entero (30) desde la 6. Si tu mazo tiene más, lleva las mismas que vos (remix 8.92), así
   que comprar mucho no da ventaja en cantidad y saltear no se lo achica (de la 8.74 a la 8.89 llevaba siempre las mismas que vos). Al achicarlo guarda su núcleo y sus limpiezas, y el resto sale en la proporción de coste de su mazo entero (3 o menos,
   4 y 5, 6 o más); antes ese resto era al azar.
+- **El jefe no pierde sus cartas clave (27/12, un jugador: Thaddock sin The Caverns Below).** Su Misión (por el tag de la carta) y su
+  núcleo no salen del mazo ni por la mejora, ni por la curva, ni por el recorte. El núcleo de cada fila lo pone `attach_core`:
+  `archetypes.json` si es curado, si no `boss-decks.json` (también los `fixed`), si no el `core` de su archivo de aventura. Si las copias no
+  entran en el recorte, va una de cada carta (la Misión primero y después en el orden del núcleo), después las limpiezas y
+  después las demás copias. Prueba: `tests/remix-variant/BossCore.cs`.
 - **Ramp de Druida (remix 8.89, `"classBase"` de `pool/archetypes.json`).** Mientras el mazo tenga menos de 2 cartas que den o
   refresquen cristales, el 15 % de las ofertas del draft muestra una entre sus opciones, 30 % después del primer jefe, 45 % después
   del segundo y 15 % desde el tercero, además de las que ya salen solas. No cambia el arquetipo que sigue la oferta.
@@ -371,8 +376,8 @@ python remix/tools/balance.py loot-v1.json balance-v1.json
   - *Tienda*: solo cartas de la clase y neutrales (de la 8.39 a la 8.55 también de otras clases). Con un arquetipo activo, las
     neutrales son solo de ese arquetipo y 4 de las 6 cartas son de él mientras el pool tenga; las otras 2 son de la clase y no van
     con él. Precios y lugares, los de antes.
-  - *Herrería*: un trabajo más, el poder de héroe cuesta (1) menos el resto de la run, 10 de oro (15 hasta la 8.83), nunca por debajo de (1); si no
-    puede bajar, no se ofrece. Es el descuento que daba el campamento.
+  - *Herrería*: un trabajo más, el poder de héroe cuesta (1) menos el resto de la run, 10 de oro (15 hasta la 8.83), nunca por debajo de (1) y una sola
+    vez por run (0.1.5). Es el descuento que daba el campamento.
   Código: `RunEngineArchetypes.cs` (`Pushed`), `RunEnginePlaces.cs`, `RunEngineShop.cs`, `RunEngineSmithy.cs`, `RunMapRules.Visits`.
   Pruebas: `RunVisits856Tests` en `tests/runs`; `Visits856` en `tests/remix-variant` imprime una muestra con semilla de un
   Chamán de Dragones, Daño de hechizos y Naves estelares.
@@ -402,8 +407,8 @@ python remix/tools/balance.py loot-v1.json balance-v1.json
   otra tribu o mecánica si hay otro. Lo usan la curva, las limpiezas y la mejora del mazo. Los jefes curados ya no quedan
   quietos: desde la ronda 4 cambian `plannedSwaps` (3/4/5/6/6) de sus cartas que no son núcleo, solo por otras más fuertes de
   su plan. Los 4 finales que se armaban al azar (Ragnaros, Lich King, Nefarian, Malchezaar) tienen mazo curado en
-  `remix/bosses/archetypes.json`. *Tesoros:* un tesoro más por ronda desde la 4 y 2 más para el jefe final (`finalTreasures`):
-  en Ascensión 4 el final lleva 9 (reliquia propia + 6 + 2) y la élite más dura 7; primero los de mesa y recursos
+  `remix/bosses/archetypes.json`. *Tesoros:* la cantidad es la de «Tantas reliquias como el jugador» (26/12, más abajo;
+  en la 8.37 eran un tesoro más por ronda desde la 4 y 2 más para el jefe final); primero los de mesa y recursos
   (`treasures.prefer`), nunca los que juegan cartas al azar ajenas a su plan (`withheld`). Desde 8.39 (el usuario: que el
   jefe "haga enhance de su juego, sin caer en repetitivo"): puede curar, revivir o copiar mientras amenace; fuera solo lo que
   repite sin peligro (Shadowcasting 101, Ring of Refreshment), y como mucho un tesoro de `sustain` (curación, vida o armadura:
@@ -434,6 +439,35 @@ python remix/tools/balance.py loot-v1.json balance-v1.json
   siguiente, como el resto de su fuerza. En la definición es `"bossGolden": [{ "fromRound": 3, "cards": 1 }, ...]`; cada
   tramo vale hasta el siguiente. En la partida se ven doradas (PREMIUM del motor) y el panel de cada copia dorada muestra sus
   afijos con «+». Prueba: `BossGoldenCards()` en `tests/runs`.
+- **La pelea final de Madness (26/12, `madness` en `remix/bosses/finals.json`).** Solo Madness: `make_remix.py` la pone al
+  final (`finals.py`, `apply_madness`) y `balance.py` la saca (`undo_madness`), así que Balance queda igual que antes; otro modo
+  que derive de esta variante tiene que llamar también a `undo_madness`. `decks` da el mazo entero de un jefe,
+  con su núcleo (hoy el Rey Exánime, Nefarian, Hooktusk y Azari: si el poder invoca, el mazo no lleva fichas, lleva formas de gastar maná sin ocupar lugar); `swaps`
+  cambia cartas del mazo base de otros (Malchezaar y Husam). Ragnaros juega el suyo.
+  `fixedRelics` (`finalFight.treasures` en la variante): 3 pasivas fijas por jefe y `drawn` sorteadas por `treasureSuit`, en lugar
+  de las 8 sorteadas. Son 3 sorteadas para todos: con la reliquia propia, 7, las del jugador en la pelea 8
+  (un jefe puede tener su `drawn` y su `notDrawn`). `notDrawn` no
+  sale en el sorteo de ningún final. El poder de Azari se come su propio mazo: no lleva robo, y Elixir of Vigor se lo repone. `on` en
+  false vuelve a las 8 sorteadas.
+  `finalFight` pasa tal cual a la variante: `bossHand.always` (la varita) y `draw` cartas de `bossHand.pool` van a la mano del
+  jefe después del mulligan, sorteadas con la semilla de la run y el jefe, sin guardar nada. Por carta: `fromTurn` (no se puede
+  jugar antes de ese turno suyo), `notBoss` y `notWith` (reliquia). La mano deja un lugar para el robo; lo que no entra va arriba
+  del mazo, en orden, y nada se quema. `ownChrono`: el jefe final tiene un Chrono propio además de los de la run, con los mismos
+  criterios. Si le toca una carta que hace descartar (Orb of Destruction), la IA les pone precio a las cartas de tu mano
+  (`RunBossPilot.MakesRivalDiscard`); los demás jefes juegan igual. Código: `plugin/Runs/RunFinalFight.cs`,
+  `RunHeldCardRules` y `Game.AddStartingHand` en el motor. Pruebas: `final-fight` en `tests/remix-variant` y `run-final-fight` en
+  `tests/engine-proof`.
+- **Tantas reliquias como el jugador (26/12, el usuario; `--boss-treasures 3:1,4:3,5:4,6:5,7:6` y `fixedRelics.drawn` en 3).** En
+  Madness, desde la pelea 4, el jefe lleva las pasivas que tiene el jugador al entrar (las activas no cuentan): 3, 4, 5, 6 y, en la
+  final, 7 con la propia. Antes de la 4, menos: 0, 0 y 1 (27/12, el usuario: con una en la pelea 2 Gnarlroot lo mató en el turno 4).
+  Hasta la 0.1.4 eran 0, 0, 0, 2, 3, 4, 5 y 6 (9 Hooktusk y Azari). Un jefe mejorado lleva las de la pelea
+  siguiente más la propia: 4, 5, 6, 7 y 7 en las peleas 3 a 7 (una menos si no tiene propia, así que en la 7 empata con uno
+  normal). La Ascensión suma encima: desde el nivel 1 los normales de las peleas 6 y 7 llevan también la propia (la 5, desde el 4)
+  y desde el 5 el final lleva dos propias. Un mazo al que no le sirve ninguna más lleva menos. Balance no cambia
+  (`bossTreasures` en `balance.json`). Prueba: `Parity()` en `tests/remix-variant`.
+- **Reliquias que pegan con el mazo (26/12, `treasures.suit` en `remix/bosses/boss-power.json`).** En Madness cada una se sortea
+  según lo que le da al mazo con el que pelean, y una que no le da nada no sale. Balance no lo usa (elige con
+  `treasureFit`). Código: `RunBossPower.Suit`. Prueba: `Suits()` en `tests/remix-variant`.
 - **Mismas condiciones (remix 8.76, `--boss-mana-even`, sin `--boss-hand`; usuario, 16/12/2026).** El jefe tiene el maná, la
   mano inicial y la cantidad de cartas del jugador: se fueron las 2 o 3 cartas de más en la mano desde la ronda 4, los 2
   cristales del jefe final y el del jefe mejorado. En 8.72, con Ascension 5, el jefe de la ronda 4 jugaba 4 cartas hasta su
@@ -445,7 +479,7 @@ python remix/tools/balance.py loot-v1.json balance-v1.json
   bloque `"bossPower"` de la definición (`plugin/Runs/RunBossPower.cs`), con los números en `remix/bosses/boss-power.json`;
   cada parte lee la ronda del escalón de la pelea (una élite o un jefe mejorado, la de arriba). Nada se guarda: todo sale de
   la semilla de la run, el jefe y la ronda, sin tomar pasos de la run. *Curva* (`curveFix`): desde la ronda R el mazo con el
-  que pelea tiene como mucho 4 cartas de coste 7 o más y 7 de 6 o más (el exceso, primero lo que no es núcleo, va por
+  que pelea tiene como mucho 4 cartas de coste 7 o más y 7 de 6 o más (el exceso, nunca su núcleo, va por
   esbirros de su clase o neutrales de 2 a 4 de los mismos pools que la mejora del mazo) y al menos 10 esbirros de 3 o menos;
   los de Provocar primero, nunca Cargar, Viento furioso ni Sigilo (presencia en el tablero que lo cuida, no daño a la cara).
   *Limpiezas* (`comeback`): después de la curva, al menos N cartas con la etiqueta `aoe` de `remix/pool/picks` de su clase o
@@ -660,9 +694,11 @@ python remix/tools/balance.py loot-v1.json balance-v1.json
   poder elegido, y no piden reglas ni pantallas nuevas. Un poder ya cambiado (elegido de `heroPowers`) no tiene mejora; el
   campamento ofrece entonces solo sacar una carta. Desde remix 8.37 hay una tercera elección, **abaratar el poder**: el poder
   de héroe que juegue la run (el básico, el mejorado o uno elegido) cuesta (1) menos el resto de la run
-  (`RunRemixState.HeroPowerDiscount`, guardado; la pelea lo aplica con `GameConfig.Player1HeroPowerDiscount`). Se ofrece en
-  cada campamento, pero el poder nunca baja de (1): un poder de (2) se abarata una sola vez, y si después cambia por uno más
-  barato el descuento se recorta (`RunEngine.CampHeroPowerDiscount`). `"discount": false` en el bloque `"camp"` la saca.
+  (`RunRemixState.HeroPowerDiscount`, guardado; la pelea lo aplica con `GameConfig.Player1HeroPowerDiscount`). Desde
+  la 0.1.5 se compra una sola vez en toda la run, cueste lo que cueste el poder, y nunca baja de (1): si después cambia por uno más
+  barato el descuento se recorta (`RunEngine.CampHeroPowerDiscount`). Una run guardada con más conserva lo que pagó. Justicar's Ring
+  (LOOTA_802) se suma aparte y es lo único que lo lleva a (0) (`RunProgressRules`); Stargazing (DALA_736) deja usarlo dos veces por
+  turno y no lo abarata. `"discount": false` en el bloque `"camp"` la saca.
   `--smithy-prices PCT` escala los precios, `--smithy-golden-affixes N` cambia el tope de los afijos del dorado y
   `--camp-no-power` saca la mejora (quedan quitar una carta y abaratar). Motor: `plugin/Runs/RunSmithy.cs`,
   `RunEngineSmithy.cs`, `RunAffixes` (marcas) y `Game.BeginDraw` (mano inicial); script: `remix/tools/smithy.py`.

@@ -3,7 +3,7 @@
 Fecha: 2026-12-05. Rama `remix/dungeon-run-plus`. Cliente 37.0.0.254477.
 
 **Resultado: el remix ofrece 108 tesoros pasivos** (antes 14). Los 14 de Kobolds & Catacombs ya estaban; se suman 36:
-14 de Dalaran Heist, 9 de Monster Hunt y 13 de Tombs of Terror, y después 58 de Duels (PVPDR) en dos tandas (ver abajo). Rumble Run, Galakrond's Awakening y Book of Heroes/Mercenaries no aportan ninguno (ver abajo).
+14 de Dalaran Heist, 9 de Monster Hunt y 13 de Tombs of Terror, y después 58 de Duels (PVPDR) en dos tandas y Party Replacement (ver abajo). Rumble Run, Galakrond's Awakening y Book of Heroes/Mercenaries no aportan ninguno (ver abajo).
 
 **remix 8.23: 16 pasivas menos en la variante del README (110 a 94), `--drop-passives`.** Repetidas o sin uso en esta run (el usuario
 las aprobó el 8/12). En cada par se queda la original de Dungeon Run, Monster Hunt o Tombs, salvo Hagatha's Embrace (queda la de
@@ -95,8 +95,8 @@ Estado: **sí** = implementado en esta rama; **ya** = ya estaba; **no** = no se 
 | DALA_731 | Rocket Backpacks | Tus esbirros tienen Embestida | sí | fácil (aura de tablero) |
 | DALA_733 | Emerald Goggles | La carta de más a la izquierda de tu mano cuesta (2) menos | sí | fácil (aura de mano) |
 | DALA_735 | Robes of Gaudiness | Tus cartas cuestan la mitad, pero solo podés jugar 2 por turno | no | **difícil**: el motor no tiene costo "a la mitad" (sus modificadores suman, restan, multiplican o fijan) ni un tope de cartas jugadas por turno; harían falta dos reglas nuevas y revisar la predicción del cliente |
-| DALA_736 | Stargazing | Poder de héroe dos veces por turno y (1) menos | sí | media (se re-habilita después del primer uso, como Garrison Commander) |
-| DALA_737 | Resourcefulness | Al empezar, equipa un arma al azar con +1/+1 | sí | fácil (pool de Blingtron 3000) |
+| DALA_736 | Stargazing | Poder de héroe dos veces por turno (sin el (1) menos desde la 0.1.5) | sí | media (se re-habilita después del primer uso, como Garrison Commander) |
+| DALA_737 | Resourcefulness | Al empezar, equipa un arma al azar con +1/+1 | sí; desde la 0.1.5 no se ofrece | fácil (pool de Blingtron 3000) |
 | DALA_738 | A Prince's Ring | Reemplaza tu poder por uno de Caballero de la Muerte al azar | sí | media (los 9 poderes de los héroes DK de Frozen Throne, como lista la wiki) |
 | DALA_739 | Book of Wonders | Mezcla 10 Scrolls of Wonder (LOOT_106t) en tu mazo | sí | media; ver "Para revisar" |
 | DALA_740 | Wondrous Wisdomball | "De vez en cuando da buenos consejos" | no | **no viable**: son unos 15 comportamientos con condiciones y probabilidades que la wiki no documenta (y suben según la ronda); habría que inventarlos |
@@ -160,7 +160,7 @@ Rumble Run (el héroe empieza con uno). No hay otros pasivos de Rumble Run en lo
   está en `facts`.
 - Book of Heroes / Book of Mercenaries: no hay filas en `facts` ni tesoros en el cliente.
 
-### Duels (PVPDR_*): 58, cartas definidas en código
+### Duels (PVPDR_*): 59, cartas definidas en código
 
 El cliente 37.0 tiene unos 100 pasivos de Duels, pero **no tienen fila en `facts`** y las reglas del repo prohíben agregar
 datos sacados del cliente. La salida es un paso de carga aparte y aditivo, `engine/SabberStoneCore/src/Loader/RemixCodeCards.cs`
@@ -185,11 +185,12 @@ Primera tanda:
 | PVPDR_AV_Passive23 | Bronze Signet | al robar un esbirro, una copia a la mano | ejercito |
 | PVPDR_AV_Passive30 | Ring of Refreshment | después de un hechizo, el poder de héroe se renueva | poder |
 | PVPDR_SW_Passive_03 | Greedy Gains | tus esbirros tienen +2/+2 y cuestan (2) más | ejercito |
-| PVPDR_SW_Passive_04 | Meek Mastery | tus esbirros neutrales tienen +1/+1 y cuestan (1) menos, no menos de (2) | ejercito |
+| PVPDR_SW_Passive_04 | Meek Mastery | tus esbirros neutrales tienen +1/+1 y cuestan (1) menos, no menos de (2); desde la 0.1.5, solo de los jefes | ejercito |
+| PVPDR_SW_Passive_01 | Party Replacement | al empezar tu turno, invoca un Aventurero 2/2 con un efecto al azar de los ocho de Party Up! (WC_034t a t8); entró en la 0.1.5 | ejercito |
 | PVPDR_BAR_Passive11 | Special Delivery | el primer esbirro con Embestida de cada turno se copia con 1 de vida | tempo |
 | PVPDR_BAR_Passive06 | Hold the Line | tus esbirros con Provocar tienen +3 de ataque en el turno rival | guardia |
 | PVPDR_REV_Passive2 | Ring of Haste | el tercer esbirro que jugás en un turno cuesta (1) | tempo |
-| PVPDR_SCH_Passive19 | Cannibalism | cuando muere un esbirro tuyo, sus vecinos ganan +1 de ataque | ejercito |
+| PVPDR_SCH_Passive19 | Cannibalism | cuando muere un esbirro tuyo, sus vecinos ganan +1 de ataque; desde la 0.1.5, solo de los jefes | ejercito |
 | PVPDR_TSC_Passive5 | Cookie's Ladle | después de tu primer Múrloc de cada turno, robás un Múrloc | ejercito |
 
 

@@ -78,6 +78,9 @@ namespace RunSim
         // The boss's cards in hand as each of its turns starts (after the draw), and what it played, in order.
         public List<int> BossHandByTurn = new List<int>();
         public List<string> BossPlayed = new List<string>();
+        // The boss's own turn each card of BossPlayed was played on, and whether it cast its Chrono Event.
+        public List<int> BossPlayedTurns = new List<int>();
+        public bool BossChrono;
         public double Seconds;
     }
 

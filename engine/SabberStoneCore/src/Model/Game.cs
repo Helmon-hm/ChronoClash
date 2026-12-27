@@ -913,7 +913,7 @@ namespace SabberStoneCore.Model
 			AddStartingWeapon(Player1, _gameConfig.Player1StartingWeapon);
 			AddStartingWeapon(Player2, _gameConfig.Player2StartingWeapon);
 			StageStartingHand(Player1, _gameConfig.Player1StartingHandCards ?? _gameConfig.Player1StartingHand?.Select(StartingHandCard).ToList());
-			StageStartingHand(Player2, _gameConfig.Player2StartingHandCards ?? _gameConfig.Player2StartingHand?.Select(StartingHandCard).ToList());
+			StageStartingHand(Player2, _gameConfig.Player2StartingHandCards ?? _gameConfig.Player2StartingHand?.Select(StartingHandCard).ToList(), _gameConfig.Player2StartingHandFromTurn);
 			RunProgressRules.Apply(Player1, _gameConfig.Player1RunBossesDefeated);
 			RunBlessingRules.Apply(Player1, _gameConfig.Player1FirstMinionShield);
 			RunGuardRules.Apply(Player1, _gameConfig.Player1DeathGuard);
@@ -981,21 +981,31 @@ namespace SabberStoneCore.Model
 		private static Card StartingHandCard(string id) => Cards.FromId(id) ?? throw new ArgumentException("Starting hand card " + id + " is unknown.");
 
 		// Built cards (GameConfig.PlayerNStartingHandCards) or the ids' plain cards.
-		private static void StageStartingHand(Controller player, IReadOnlyList<Card> cards)
+		// fromTurn: the cards (by id) their owner cannot play before that turn of its own (RunHeldCardRules).
+		private static void StageStartingHand(Controller player, IReadOnlyList<Card> cards, IReadOnlyDictionary<string, int> fromTurn = null)
 		{
 			if (cards == null) return;
 			foreach (Card card in cards)
 			{
 				if (card == null) throw new ArgumentException("A starting hand card is missing.");
-				Entity.FromCard(player, card, new EntityData {
-					[GameTag.ZONE] = (int)Enums.Zone.SETASIDE, [StartOfGameRules.StartingHand] = 1
-				}, player.SetasideZone);
+				var tags = new EntityData { [GameTag.ZONE] = (int)Enums.Zone.SETASIDE, [StartOfGameRules.StartingHand] = 1 };
+				if (fromTurn != null && fromTurn.TryGetValue(card.Id, out int turn)) tags[RunHeldCardRules.FromTurn] = turn;
+				Entity.FromCard(player, card, tags, player.SetasideZone);
 			}
 		}
 
-		private static void AddStartingHand(Controller player)
+		// overflowToDeck (a run boss's hand): the hand keeps a free place for the turn's draw, and the cards it has no room for go on top
+		// of the deck, the first of them the next draw, so none is ever burned here (Small Backpacks fills the hand before these come).
+		private static void AddStartingHand(Controller player, bool overflowToDeck = false)
 		{
-			foreach (var card in player.SetasideZone.Where(card => card[StartOfGameRules.StartingHand] != 0).ToArray())
+			var cards = player.SetasideZone.Where(card => card[StartOfGameRules.StartingHand] != 0).ToArray();
+			int room = overflowToDeck ? Math.Max(0, player.HandZone.FreeSpace - 1) : cards.Length;
+			foreach (var card in cards.Skip(room).Reverse())
+			{
+				card.NativeTags.Remove(StartOfGameRules.StartingHand);
+				player.DeckZone.PutOnTop(card);
+			}
+			foreach (var card in cards.Take(room))
 			{
 				card.NativeTags.Remove(StartOfGameRules.StartingHand);
 				player.SetasideZone.Remove(card);
@@ -1201,12 +1211,13 @@ namespace SabberStoneCore.Model
 			// and a coin
 			//Generic.DrawCard(FirstPlayer.Opponent, Cards.FromId("GAME_005"));
 
+			// Before the relics: its floor of (1) is its own, and Justicar's Ring takes the power below it (RunProgressRules).
+			RunProgressRules.HeroPowerDiscount(Player1, _gameConfig.Player1HeroPowerDiscount);
 			StartOfGameRules.Resolve(this);
 			// Before the run's starting-hand cards join, so they never take the opening-hand discount.
 			RunProgressRules.OpeningDiscount(Player1, _gameConfig.Player1OpeningHandDiscount);
-			RunProgressRules.HeroPowerDiscount(Player1, _gameConfig.Player1HeroPowerDiscount);
 			AddStartingHand(Player1);
-			AddStartingHand(Player2);
+			AddStartingHand(Player2, overflowToDeck: true);
 			AddInnatePlusCopies(Player1);
 			AddInnatePlusCopies(Player2);
             CardSets.Client.Adventures.MonsterHunt.MonsterHuntHagatha.OfferOpeningPassive(this);

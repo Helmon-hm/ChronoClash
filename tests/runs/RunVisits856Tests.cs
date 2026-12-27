@@ -303,7 +303,7 @@ internal static class RunVisits856Tests
         return "shop " + (100 * dragons / cards) + " % dragons (" + (100 * plain / cards) + " % without an archetype)";
     }
 
-    // ---- The smithy: the Hero Power costs (1) less, for gold, never below (1); the engine agrees when the power changes ----
+    // ---- The smithy: the Hero Power costs (1) less, for gold, once a run and never below (1); the engine agrees when the power changes ----
     private static void Smithy(RunEngine engine)
     {
         RunSmithyJob job = engine.Definition.Remix.Smithy.Discount;

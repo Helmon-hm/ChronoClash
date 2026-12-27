@@ -86,10 +86,11 @@ namespace SabberStoneCore.Actions
                 try
                 {
                     // Stamp hand-bound halves before allocation so even immediately retired cards remain private.
-                    first = NewHandCard(c, definition.FirstHalfId, parent);
+                    first = NewHandCard(c, RunAffixes.SplitInto(parent.Card, Cards.FromId(definition.FirstHalfId)), parent);
                     // Overflow uses the same DECK reveal/graveyard path as an ordinary overdraw.
-                    second = both ? NewHandCard(c, definition.SecondHalfId, parent) :
-                        Entity.FromCard(c, Cards.FromId(definition.SecondHalfId), new EntityData {
+                    var right = RunAffixes.SplitInto(parent.Card, Cards.FromId(definition.SecondHalfId));
+                    second = both ? NewHandCard(c, right, parent) :
+                        Entity.FromCard(c, right, new EntityData {
                             [GameTag.ZONE] = (int)Zone.DECK, [GameTag.DISPLAYED_CREATOR] = parent.Id });
                     applications.Apply(first);
                     applications.Apply(second);
@@ -146,7 +147,7 @@ namespace SabberStoneCore.Actions
                     ShatterHistory.Begin(controller);
                     try
                     {
-                        var combined = NewHandCard(controller, family.ParentId, left, combined: true);
+                        var combined = NewHandCard(controller, RunAffixes.JoinInto(left.Card, right.Card, Cards.FromId(family.ParentId)), left, combined: true);
                         a.Apply(combined); b.Apply(combined);
                         ShatterHistory.Pulse(controller, ShatterHistory.Combine, left, right);
                         Retire(left); Retire(right);
@@ -166,7 +167,7 @@ namespace SabberStoneCore.Actions
             ShatterHistory.Begin(controller);
             try
             {
-                var result = NewHandCard(controller, parentId, source, combined: true);
+                var result = NewHandCard(controller, card, source, combined: true);
                 if (!controller.HandZone.IsFull) ShatterHistory.Pulse(controller, ShatterHistory.CombinedSpawn, result);
                 Generic.AddHandPhase(controller, result);
                 return result;
@@ -174,13 +175,13 @@ namespace SabberStoneCore.Actions
             finally { ShatterHistory.End(controller); }
         }
 
-        private static IPlayable NewHandCard(Controller c, string id, IEntity source, bool combined = false)
+        private static IPlayable NewHandCard(Controller c, Card card, IEntity source, bool combined = false)
         {
             // SETASIDE staging is presentation only: History-off zones never rewrite ZONE on entry, so keep HAND there.
             var tags = new EntityData { [GameTag.ZONE] = (int)(c.Game.History ? Zone.SETASIDE : Zone.HAND), [PrivateHandOwner] = c.PlayerId,
                 [GameTag.DISPLAYED_CREATOR] = source.Id };
             if (combined) { tags[AlreadyCombined] = 1; tags[(GameTag)4239] = 0; }
-            return Entity.FromCard(c, Cards.FromId(id), tags);
+            return Entity.FromCard(c, card, tags);
         }
 
         private static void Retire(IPlayable card)

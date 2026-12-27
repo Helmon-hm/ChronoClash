@@ -208,7 +208,7 @@ internal static class RunSmithyTests
         on.OpenVisitForTest(camp, RunRewardKind.Camp);
         Check(on.ShopTabs(camp).SequenceEqual(new[] { RunShopTab.CampRemove, RunShopTab.CampDiscount }), "an upgraded power upgrades no further");
         Check(on.ShopEntries(camp, RunShopTab.CampDiscount).Single().Card == "AT_132_MAGE", "the discount shows the upgraded power once the run plays it");
-        // remix 8.37: the camp's Hero Power discount, (1) per camp, never below (1).
+        // remix 8.37: the camp's Hero Power discount, (1) once a run (0.1.5), never below (1).
         RunState cheap = camp.Clone();
         on.ShopShow(cheap, RunShopTab.CampDiscount);
         on.Buy(cheap, 0);
@@ -220,6 +220,25 @@ internal static class RunSmithyTests
         RunState over = cheap.Clone();
         over.Remix.HeroPowerDiscount = 4;
         Check(on.CampHeroPowerDiscount(over) == 1 && on.NextEncounter(over).HeroPowerDiscount == 1, "a discount above the power's cost stops at (1)");
+        // 0.1.5 (the user: "lo bajás 1 vez y desaparece para toda la run"): a power that costs more is not discounted again, and a run that
+        // had bought two before keeps both.
+        string dear = SabberStoneCore.Model.Cards.All.Where(c => c.Type == SabberStoneCore.Enums.CardType.HERO_POWER && c.Cost >= 3 && playable(c.Id)).Select(c => c.Id).OrderBy(id => id, StringComparer.Ordinal).First();
+        int dearCost = SabberStoneCore.Model.Cards.FromId(dear).Cost;
+        RunEngine strong = Engine(Def("\"smithy\": {}, \"camp\": { \"upgrades\": { \"MAGE\": \"" + dear + "\" } }, "));
+        RunState costly = Settled(strong, strong.Start("MAGE", "HERO_08", 360));
+        costly.Remix.HeroPower = dear;
+        costly.Remix.Wallet[RunCurrency.Gold] = 90;
+        strong.OpenVisitForTest(costly, RunRewardKind.Smithy);
+        Check(strong.HeroPowerCost(costly) == dearCost && strong.ShopTabs(costly).Contains(RunShopTab.CampDiscount), "the smithy offers to lower a (" + dearCost + ") power");
+        strong.ShopShow(costly, RunShopTab.CampDiscount);
+        strong.Buy(costly, 0);
+        Check(costly.Remix.HeroPowerDiscount == 1 && !strong.ShopTabs(costly).Contains(RunShopTab.CampDiscount), "bought once, it is gone");
+        strong.Skip(costly);
+        strong.OpenVisitForTest(costly, RunRewardKind.Smithy);
+        Check(!strong.ShopTabs(costly).Contains(RunShopTab.CampDiscount) && !strong.CampDiscountOffered(costly), "and from every later smithy and camp");
+        strong.Skip(costly);
+        costly.Remix.HeroPowerDiscount = 2;
+        Check(strong.CampHeroPowerDiscount(costly) == 2 && strong.NextEncounter(costly).HeroPowerDiscount == 2 && !strong.CampDiscountOffered(costly), "a run saved with two keeps both, and buys no more");
         on.OpenVisitForTest(cheap, RunRewardKind.Camp);
         Check(on.ShopTabs(cheap).SequenceEqual(new[] { RunShopTab.CampRemove }) && !on.CampDiscountOffered(cheap), "a (2) power at (1) is not discounted again: it never goes below (1)");
         RunDefinition noDiscount = Def("\"smithy\": {}, \"camp\": { \"discount\": false }, ");

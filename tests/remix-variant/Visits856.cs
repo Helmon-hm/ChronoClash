@@ -111,7 +111,15 @@ internal static class Visits856
             "the map's visits are the shop, the library, the lab and the smithy");
         check(def.Remix.Camp != null && def.Remix.Places.Market != null && def.Remix.Places.Tavern != null && def.Remix.Places.Sanctuary != null,
             "the visits that left the map keep their blocks for the runs saved before");
-        check(def.Remix.Smithy?.Discount.Price == 10, "the smithy's Hero Power discount costs 10 gold");
+        check(def.Remix.Smithy?.Discount.Price == 30, "the smithy's Hero Power discount costs 30 gold, as in Balance");
+        // 0.1.5 (the user: active treasures only after the elites).
+        check(def.Rounds.All(r => !r.Rewards.Contains(RunRewardKind.ActiveTreasure)), "no round gives an active treasure of its own");
+        foreach (RunRound round in def.Rounds.Where(r => r.Rewards.Count > 0))
+        {
+            var won = round.Rewards.ToList();
+            RunEngine.EnhancedRelic(won);
+            check(won.Count(k => k == RunRewardKind.ActiveTreasure) == 1, "an enhanced boss of round " + round.Number + " pays one active treasure");
+        }
         RunLibraryOptions library = def.Remix.Places.Library;
         check(library.PerRarity == 3 && RunLabOptions.Rarities.Select(library.RarityPrice).SequenceEqual(new[] { 6, 9, 14, 30 }), "the library shows 3 cards of each rarity at 6/9/14/30 gold");
 

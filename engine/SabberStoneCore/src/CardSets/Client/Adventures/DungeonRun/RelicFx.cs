@@ -35,7 +35,9 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
             { "DALA_BOSS_62ex", Shadow },       // Soul Cage
             { "PVPDR_BAR_Passive27e1", Shadow }, // Staff of Pain
             { "PVPDR_BAR_Passive19e1", Fel },   // Wither the Weak
-            { "PVPDR_BAR_Passive23e1", Fire }   // Flame Waves
+            { "PVPDR_BAR_Passive23e1", Fire },  // Flame Waves
+            { "PVPDR_AV_Passive36e1", Arcane }, // Stormcaller's Reach: that missile is lightning
+            { "PVPDR_AV_Passive17e1", Fel }     // Impish Vengeance
         };
 
         internal static void Register(string enchantment) => Registered.TryAdd(enchantment, true);
