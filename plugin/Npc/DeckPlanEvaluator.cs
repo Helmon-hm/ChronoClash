@@ -60,6 +60,8 @@ public sealed partial class DeckPlanEvaluator : IStateEvaluator
     {
         double value = Score(reply.Opponent, reply.Own, reply.Turn, 0, leaf.OwnDeckKnowledge, hand,
             leaf.Own.Secrets.Where(c => reply.Opponent.SecretEntityIds.Contains(c.EntityId)), reply, true, terminal);
+        // The rival's hand is priced as this turn leaves it: the cards it plays in its reply are no gain of ours.
+        if (Math.Abs(value) < 999000) value -= RivalCards(leaf.Opponent);
         if (GoldenAblation.ReplyHandCost && Math.Abs(value) < 999000) value -= Hand(reply.Own.Hand);
         return value;
     }
@@ -91,6 +93,7 @@ public sealed partial class DeckPlanEvaluator : IStateEvaluator
         if (OwnDeckValue) value += DeckTerm(own, true, turn, life, otherLife) - DeckTerm(enemy, false, turn, life, otherLife);
         if (ZeroDoomed && !reversed) value -= DoomedSwing(enemy, facts) * k.EnemyBoard;
         if (DeathHeld) value -= EnemyHeld(enemy);
+        if (!reversed) value -= RivalCards(enemy);
         value -= Math.Min(200 * k.Threat, Math.Max(0, PublicThreatBound(facts, reversed) - life + 1) * (50.0 * k.Threat));
         foreach (var hold in GoldenAblation.NoHolds ? new HoldRule[0] : Plan.Holds) {
             var held = hand.Where(c => hold.CardIds.Contains(c.CardId)).ToArray();
@@ -207,6 +210,9 @@ public sealed partial class DeckPlanEvaluator : IStateEvaluator
         return (Math.Min(4, count) * Brain.HandFlat.Value + Math.Max(0, Math.Min(7, count) - 4) * Brain.HandTail) * k.Hand
             - cards.Sum(HeldHarm) * HeldHarmPrice * k.Hand;
     }
+    // What the rival's cards are worth to it: each the price of an unseen card in the bot's own hand (Hand above). Only the count is
+    // read. Its mana crystals are FutureMana's. 0 unless the plan weighs it (EvaluatorWeights.RivalCard), so other plans score as ever.
+    private double RivalCards(FairPlayer enemy) => W.RivalCard == 0 ? 0 : enemy.Hand.Count * W.RivalCard * k.UnknownCard * k.Hand;
     // A card that only hurts its holder each turn it is held, and does nothing when played (Abyssal Curse, Cursed!, Brood Affliction:
     // Red; the only ones): holding it costs Health, so playing it, or nothing better to do with the mana, is a gain. The damage a turn.
     internal static int HeldHarm(FairCard c)

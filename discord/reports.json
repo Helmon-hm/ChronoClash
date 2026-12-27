@@ -84,6 +84,34 @@
       "title": "Fireshaper and spell damage",
       "status": "resolved",
       "reply": "Fixed in 0.1.4! Fireshaper already added your Spell Damage, but its card kept saying 1. Now it shows the real number and says that Spell Damage improves it. Thanks for the report!"
+    },
+    {
+      "id": "shatter-0.1.5",
+      "thread": "1585581100300902440",
+      "title": "Lighten is lost on Shatter cards",
+      "status": "resolved",
+      "reply": "Fixed in 0.1.5! Shatter cards like Wildwood Circle now keep Lighten and their other upgrades when they split and when they come back together. Thanks for the report!"
+    },
+    {
+      "id": "justicar-0.1.5",
+      "thread": "1586054852687958058",
+      "title": "Justicar's Ring and the Hero Power discount",
+      "status": "resolved",
+      "reply": "Fixed in 0.1.5! Justicar's Ring now adds to the Hero Power discount from the map, so your Hero Power can go down to 0. Thanks for the report!"
+    },
+    {
+      "id": "halduron-0.1.5",
+      "thread": "1586276114681307278",
+      "title": "Halduron Brightwing in Hand Buff",
+      "status": "resolved",
+      "reply": "Fixed in 0.1.5! Cards that need a spell school, like Halduron Brightwing, now wait until your deck has one, and Hand Buff picks really buff your hand. Thanks for the report!"
+    },
+    {
+      "id": "dungar-0.1.5",
+      "thread": "1585872612742004877",
+      "title": "Travelmaster Dungar in Resurrect",
+      "status": "resolved",
+      "reply": "Fixed in 0.1.5! Travelmaster Dungar is no longer offered for Resurrect. Thanks for the report!"
     }
   ]
 }

@@ -254,7 +254,14 @@ namespace SabberStoneCore.Model
     {
         internal void Discarded(IPlayable e)
         {
-            if (Store.IsProjected && e is Unknown) throw Unknown.HiddenDefinition();
+            if (Store.IsProjected && e is Unknown)
+            {
+                // The rival discards a card the viewer never saw (Orb of Destruction): that it left is public, so it is recorded
+                // without a name, as Project does. Refusing it made a boss's search drop the play that caused it.
+                if (e.Controller == e.Game.CurrentPlayer) throw Unknown.HiddenDefinition();
+                Store.Append(new CardDiscardedFact(Seq,Turn,e.Controller.Id,Active,0,null,null,null));
+                return;
+            }
             Store.Append(new CardDiscardedFact(Seq,Turn,e.Controller.Id,Active,
                 e.Id,Store.Definition(e.Card),e.Card,Original(e)));
         }

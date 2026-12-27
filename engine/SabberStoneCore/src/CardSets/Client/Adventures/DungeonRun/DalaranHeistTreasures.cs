@@ -39,9 +39,10 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
                     Restless = true, Condition = new SelfCondition(p => p.Controller.HandZone.Count > 0 && p.Controller.HandZone[0] == p) } }));
             register(54462, "DALA_733e2", card => Enchantment(card, Effects.ReduceCost(2)));
 
-            // Stargazing: You can use your Hero Power twice each turn. It costs (1) less.
+            // Stargazing: You can use your Hero Power twice each turn. The client's also makes it cost (1) less; the remix's does not since
+            // 0.1.5 (the user: the discounts are the smithy's and Justicar's Ring's).
             register(55869, "DALA_736", card => Passive(card, s => PlayerEnchant(s, "DALA_736e")));
-            register(55870, "DALA_736e", card => PlayerEnchantment(card, TwiceAndCheaperHeroPower()));
+            register(55870, "DALA_736e", card => PlayerEnchantment(card, TwiceHeroPower()));
 
             // Resourcefulness: At the start of the game, equip a random weapon (Blingtron 3000's pool). Give it +1/+1.
             register(54467, "DALA_737", card => Passive(card, s => s.Game.TaskQueue.Execute(ComplexTask.Create(
@@ -132,10 +133,10 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
             RelicFx.Register(card.Id);
         }
 
-        // "You can use your Hero Power twice each turn. It costs (1) less." (Stargazing, Monster Hunt's Cult of the Wolf): after
+        // "You can use your Hero Power twice each turn." (Stargazing; with "It costs (1) less", Monster Hunt's Cult of the Wolf): after
         // the turn's first use the power is ready again, as Garrison Commander's aura readies it.
-        internal static Power TwiceAndCheaperHeroPower() => new Power {
-            Aura = new Aura(AuraType.HEROPOWER, Effects.ReduceCost(1)),
+        internal static Power TwiceHeroPower(bool cheaper = false) => new Power {
+            Aura = cheaper ? new Aura(AuraType.HEROPOWER, Effects.ReduceCost(1)) : null,
             Trigger = new Trigger(TriggerType.INSPIRE) { TriggerSource = TriggerSource.FRIENDLY,
                 SingleTask = new CustomTask((game, controller, source, target, stack) => {
                     var power = controller.Hero?.HeroPower;

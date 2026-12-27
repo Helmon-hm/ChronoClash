@@ -34,8 +34,8 @@ internal static class RunShopCounter
             case "Lighten": return es ? "Elegí una carta: todas sus copias cuestan (1) menos para toda la run." : "Choose a card: all its copies cost (1) less for the whole run.";
             case "CampRemove": return es ? "Una sola elección: sacá una carta de tu mazo." : "One choice: take a card out of your deck.";
             case "CampPower": return es ? "Una sola elección: mejorá tu poder de héroe." : "One choice: upgrade your hero power.";
-            // remix 8.37: never below (1).
-            case "CampDiscount": return es ? "Tu poder de héroe cuesta (1) menos el resto de la run." : "Your Hero Power costs (1) less for the rest of the run.";
+            // remix 8.37: never below (1). 0.1.5: once a run.
+            case "CampDiscount": return es ? "Una vez por run: tu poder de héroe cuesta (1) menos el resto de la run." : "Once per run: your Hero Power costs (1) less for the rest of the run.";
             default: return es ? "Gastá el oro de la run. Lo que sobra queda para la próxima tienda." : "Spend the run's gold. What is left stays for the next shop.";
         }
     }

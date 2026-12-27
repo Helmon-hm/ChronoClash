@@ -68,6 +68,7 @@ namespace RunSim
                 Player2StartingBoard = setup.NpcBoard,
                 Player1StartingHand = setup.PlayerHand,
                 Player2StartingHandCards = botHand.Count > 0 ? botHand : null,
+                Player2StartingHandFromTurn = setup.NpcHandFromTurn,
                 Player1RunBossesDefeated = setup.PlayerBossesDefeated,
                 Player1OpeningHandDiscount = setup.PlayerOpeningDiscount,
                 Player1HeroPowerDiscount = setup.PlayerHeroPowerDiscount,
@@ -329,7 +330,11 @@ namespace RunSim
                     while (recent.Count > 12) recent.Dequeue();
                     if (options.Verbose) Console.Error.WriteLine(lastAction);
 
-                    if (isBoss && task is PlayCardTask && task.Source != null) record.BossPlayed.Add(task.Source.Card.Id);
+                    if (isBoss && task is PlayCardTask && task.Source != null)
+                    {
+                        record.BossPlayed.Add(task.Source.Card.Id);
+                        record.BossPlayedTurns.Add(game.HistoryFacts.Query.TurnsTaken(game.Player2.Id));
+                    }
                     bool done;
                     string refusal = null;
                     if (task is ChooseTask choose)
@@ -356,6 +361,7 @@ namespace RunSim
             }
 
             record.Turns = game.Turn;
+            record.BossChrono = SabberStoneCore.Actions.RunChronoRules.UsedBy(game.Player2) >= 0;
             record.Actions = actions;
             record.PlayerHealthEnd = game.Player1.Hero.Health;
             record.PlayerArmorEnd = game.Player1.Hero.Armor;

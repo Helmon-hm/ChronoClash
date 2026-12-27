@@ -27,9 +27,9 @@ namespace SabberStoneCore.Presentation
 
         // Retail 37.2 (#746): the Mage power's crystal volley is one no-target scope over its whole damage loop; each
         // Wisp gets its own Hop scope. A normal use is inside the power's own POWER block, and the source is the power.
-        // When a minion (Wisprider, Reckless Apprentice) invokes the same PowerTask, its block owns the source; a cue
-        // pointed at the off-block power entity is accepted by the engine but not played by the client. There the
-        // source has always been the hero (#109), as the old recipe did.
+        // Delegated uses (Wisprider, Reckless Apprentice) now enter the same POWER block through
+        // ImbueRules.InvokeDelegatedPower, so their cues are sourced from the power too. The hero fallback is for
+        // a caller that reaches the task without that block; a cue pointed at an off-block power is not played.
         internal static IDisposable Cue(Game game, HeroPower power, string prefab)
         {
             if (!game.History) return null;

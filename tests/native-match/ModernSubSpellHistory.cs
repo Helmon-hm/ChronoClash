@@ -197,6 +197,35 @@ internal static partial class Program
         SabberStoneCore.Presentation.AuthoredSubSpells.Client = id => id is "JAIL_443t" or "TIME_025t"
             ? new[] { new[] { "" }, new string[0], new string[0], new string[0], id == "TIME_025t" ? new[] { DrawnBlow } : new string[0] } : null;
         try { DelayedDamage(); } finally { SabberStoneCore.Presentation.AuthoredSubSpells.Client = null; }
+        SabberStoneCore.Presentation.AuthoredSubSpells.Client = id => id == "JAIL_386t"
+            ? new[] { new[] { "" }, new string[0], new string[0], new string[0], new string[0] } : null;
+        try { DrawnArmor(); } finally { SabberStoneCore.Presentation.AuthoredSubSpells.Client = null; }
+    }
+
+    // 0.1.5 (the user: Found Gear! shows nothing when drawn): the client keeps no effect for it, so its Armor shows the shield of Armor Up! on its
+    // drawer's hero, inside its own block, also when the hero already had Armor.
+    private static void DrawnArmor()
+    {
+        foreach (bool bot in new[] { false, true })
+        {
+            var (match, capture) = AnimationMatch(botTurn: bot); var owner = match.Game.CurrentPlayer;
+            foreach (var old in owner.DeckZone.ToArray()) owner.SetasideZone.Add(owner.DeckZone.Remove(old));
+            var gear = EngineEntity.FromCard(owner, Cards.FromId("JAIL_386t"), zone: owner.DeckZone);
+            owner.Hero.Armor = 1;
+            FlushFieldHistory(match);
+            InvokeProcess(match, owner.Options().First(t => t.PlayerTaskType == PlayerTaskType.END_TURN));
+            FlushFieldHistory(match); int cursor = capture.Packets.Count;
+            InvokeProcess(match, match.Game.CurrentPlayer.Options().First(t => t.PlayerTaskType == PlayerTaskType.END_TURN));
+            FlushFieldHistory(match); var entries = History(capture, cursor);
+            // Its draw finds the deck empty: 1 + 2, less 1 of fatigue.
+            Check(owner.Hero.Armor == 2, "Found Gear! bot=" + bot + ": 2 Armor when drawn, 1 lost to fatigue (" + owner.Hero.Armor + ")");
+            int begin = entries.FindIndex(e => e.HasPowerStart && e.PowerStart.Source == gear.Id && (int)e.PowerStart.Type == (int)BlockType.TRIGGER);
+            int armor = entries.FindIndex(e => e.HasTagChange && e.TagChange.Entity == owner.Hero.Id && e.TagChange.Tag == (int)GameTag.ARMOR && e.TagChange.Value == 3);
+            var shields = entries.Where(e => e.HasSubSpellStart).Select(e => e.SubSpellStart).ToArray();
+            Check(begin >= 0 && armor > begin && shields.Length == 1 && entries.FindIndex(e => e.HasSubSpellStart) is int at && at > begin && at < armor
+                && shields[0].SpellPrefabGuid.EndsWith(":1704ef60ef2adca459261f1d6aa8353f") && shields[0].SourceEntityId == owner.Hero.Id
+                && shields[0].TargetEntityIds.SequenceEqual(new[] { owner.Hero.Id }), "Found Gear! bot=" + bot + ": one shield on its drawer's hero, before the Armor");
+        }
     }
     private const string DrawnBlow = "ReuseFX_Shadow_DrawAndHold_Cast_Damage_Super:e6596bf1b5430d44ab78f3e608b081bd";
 

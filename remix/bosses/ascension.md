@@ -12,7 +12,7 @@ vida de `README.md` y el jefe final con su reliquia.
 | Nivel | Antes | Modificador | Campo en `ascension.json` |
 |---|---|---|---|
 | 1 | 3 | Los jefes de las rondas 6 y 7 arrancan con su reliquia | `bossRelicRounds: [6, 7]` |
-| 2 | 5 | La ronda 3 ya no ofrece tesoro activo | `dropRewards: [{round: 3, reward: activeTreasure}]` |
+| 2 | 5 | La ronda 3 ya no ofrece quitar una carta (hasta la 0.1.4, el tesoro activo, que ya no se regala) | `dropRewards: [{round: 3, reward: cardRemove}]` |
 | 3 | 6 | Los jefes tienen +25 % de vida (rondas 2 a 8) | `bossHealthPercent: 25` |
 | 4 | 8 | Los jefes de la ronda 5 arrancan con su reliquia | `bossRelicRounds: [5]` |
 | 5 | 8 | El jefe final tiene dos reliquias | `finalBossRelics: 2` |

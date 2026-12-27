@@ -4,8 +4,8 @@ apply_smithy agrega el bloque "smithy" a la variante: tres trabajos sobre una co
 visita: dorar (la copia pasa a dorada y tira afijos hasta 3), innata (empieza siempre en la mano inicial) y aligerar (cuesta 1
 menos). remix 8.56: un cuarto, que el poder de héroe cueste (1) menos el resto de la run, nunca por debajo de (1) (era del
 campamento, que ya no sale en el mapa de las runs nuevas). apply_camp agrega el bloque "camp": una sola elección, quitar una carta del mazo, mejorar el poder de héroe básico a su
-forma de Justicar (AT_132_*) o (remix 8.37) que el poder de héroe cueste (1) menos el resto de la run, en cada campamento y
-nunca por debajo de (1). Los dos nodos salen solo en el mapa de la run (filas de elección, layout 3 en adelante) y solo en
+forma de Justicar (AT_132_*) o (remix 8.37) que el poder de héroe cueste (1) menos el resto de la run, una sola vez
+por run (0.1.5) y nunca por debajo de (1). Los dos nodos salen solo en el mapa de la run (filas de elección, layout 3 en adelante) y solo en
 las runs empezadas con la opción, así una run guardada antes no cambia su mapa.
 
 Los precios se escriben enteros, escalados por price_pct (100 = los de RunSmithyOptions). Se miden con el simulador:
@@ -19,7 +19,7 @@ reporte, cuánto oro gasta en cada uno.
 GOLDEN = {"COMMON": 13, "RARE": 15, "EPIC": 20, "LEGENDARY": 25}
 INNATE = 10
 LIGHTEN = 12
-DISCOUNT = 10  # remix 8.84 (el usuario, 18/12): costaba 15
+DISCOUNT = 30  # 0.1.5 (el usuario, 26/12): como en Balance; costaba 10 (15 hasta el remix 8.84)
 
 
 def apply_smithy(run, price_pct=100, golden_affixes=3):

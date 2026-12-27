@@ -41,9 +41,13 @@ def curated_ids():
 
 
 def attach_core(run):
-    """Pone el núcleo de cada jefe curado en su fila de la variante ("core": ids), también en sus filas de otra ronda
-    (manhunter-ivan-r3). Así el recorte de bossDeckMatch, las doradas y los afijos épicos respetan primero su plan."""
-    cores = {p["id"]: [d["id"] for d in p["core"]] for p in mb.load_json(SPEC)["pilot"]}
+    """Pone el núcleo de cada jefe en su fila de la variante ("core": ids), también en sus filas de otra ronda
+    (manhunter-ivan-r3). Así la mejora, la curva y el recorte de su mazo no se lo sacan, y las doradas y los afijos épicos van
+    primero a él. El de un jefe curado sale de archetypes.json; el de los demás, de boss-decks.json (también los "fixed") o de su
+    archivo de aventura."""
+    cores = {row["id"]: [d["id"] for d in row["core"]] for path in mb.adventure_files() for row in mb.load_json(path)["bosses"] if row.get("core")}
+    cores.update((boss, row["core"]) for boss, row in mb.load_json(mb.BOSSES / "boss-decks.json")["bosses"].items())
+    cores.update((p["id"], [d["id"] for d in p["core"]]) for p in mb.load_json(SPEC)["pilot"])
     n = 0
     for b in run["bosses"]:
         core = cores.get(re.sub(r"-r\d$", "", b["id"]))
@@ -55,7 +59,7 @@ def attach_core(run):
             sys.exit(b["id"] + ": el núcleo nombra cartas que su mazo no tiene: " + ", ".join(missing))
         b["core"] = core
         n += 1
-    return ["  jefes con plan propio: núcleo en {} filas".format(n)]
+    return ["  núcleo en {} filas de jefes".format(n)]
 
 
 def deck_of(pilot, cards):

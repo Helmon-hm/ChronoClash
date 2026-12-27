@@ -5,6 +5,8 @@ make_remix.py --midrange-finals llama a apply_finals sobre la variante, después
   - deja a los seis jefes de "bosses" solo en la ronda 8 (borra sus copias por ronda), con la vida de "health", su mazo
     de finals.json, sus reliquias (si la variante tiene reliquias de jefe) y fuera de la mejora del mazo (bossDeckUpgrade.keep).
 
+Lo que solo tiene la final de Madness ("madness") lo pone apply_madness al final de make_remix.py y lo saca undo_madness en balance.py.
+
 Suelto, regenera los mazos de finals.json (semilla fija por jefe, pools de la variante del remix):
 
     python remix/tools/finals.py --decks [--variant remix/variants/loot-v1.remix.json]
@@ -176,6 +178,73 @@ def apply_finals(run, curve="full"):
         else:
             run["bossDeckUpgrade"]["keep"] = list(finals) + others
     return ["  finales de mitad de curva (ronda 8): {}; vida {}; fuera: {}".format(", ".join(finals), health, ", ".join(spec["drop"]))]
+
+
+def swapped(deck, swaps, what):
+    """El mazo con los cambios de "madness": las cartas que entran van al final."""
+    counts = {d["id"]: d["count"] for d in deck}
+    for s in swaps:
+        if counts.get(s["out"], 0) < s["count"] or s["in"] in counts:
+            sys.exit("{}: no se puede cambiar {}x {} por {}".format(what, s["count"], s["out"], s["in"]))
+        counts[s["out"]] -= s["count"]
+        counts[s["in"]] = s["count"]
+    return [{"id": c, "count": n} for c, n in counts.items() if n > 0]
+
+
+def own_relics(run, take, give):
+    """Cambia la reliquia propia de los jefes de "ownRelics" (finals.json), también en sus filas de otra ronda."""
+    n = 0
+    for boss, row in load_json(SPEC)["madness"]["ownRelics"]["bosses"].items():
+        for b in run["bosses"]:
+            if re.sub(r"-r\d$", "", b["id"]) == boss and row[take] in b.get("relics", []):
+                b["relics"] = [row[give] if r == row[take] else r for r in b["relics"]]
+                n += 1
+    return n
+
+
+def apply_madness(run):
+    """Lo que la final de Madness tiene de más ("madness" en finals.json): sus mazos y el bloque finalFight. Va al final de todo
+    (después de attach_core), para que balance.py pueda deshacerlo sin tocar nada más (undo_madness)."""
+    spec = load_json(SPEC)["madness"]
+    by_id = {b["id"]: b for b in run["bosses"]}
+    for boss, own in spec["decks"].items():
+        deck = [dict(d) for d in own["deck"]]
+        ids = [d["id"] for d in deck]
+        if boss in spec["swaps"] or sum(d["count"] for d in deck) != 30 or len(set(ids)) != len(ids) or not set(own["core"]) <= set(ids):
+            sys.exit(boss + ": 'decks' lleva 30 cartas sin repetir filas, su núcleo adentro, y no va también en 'swaps'")
+        by_id[boss]["deck"] = deck
+        by_id[boss]["core"] = list(own["core"])
+    for boss, swaps in spec["swaps"].items():
+        b = by_id[boss]
+        b["deck"] = swapped(b["deck"], swaps, boss)
+        left = {d["id"] for d in b["deck"]}
+        b["core"] = [c for c in b["core"] if c in left]
+    own_relics(run, "out", "in")
+    run["finalFight"] = dict(spec["finalFight"])
+    fixed = spec["fixedRelics"]
+    if fixed["on"]:
+        run["finalFight"]["treasures"] = {"drawn": fixed["drawn"], "notDrawn": [r["id"] for r in fixed["notDrawn"]],
+                                           "drawnBy": {boss: row["drawn"] for boss, row in fixed["bosses"].items() if "drawn" in row},
+                                           "notDrawnBy": {boss: [r["id"] for r in row["notDrawn"]] for boss, row in fixed["bosses"].items() if "notDrawn" in row},
+                                           "fixed": {boss: [r["id"] for r in row["relics"]] for boss, row in fixed["bosses"].items()}}
+    return ["  Madness: mazo propio en {} finales y cambios en {}, {} activas al azar, Chrono Event del jefe final{}".format(
+        len(spec["decks"]), len(spec["swaps"]), spec["finalFight"]["bossHand"]["draw"],
+        " y {} pasivas fijas más {} sorteadas".format(max(len(r["relics"]) for r in fixed["bosses"].values()), fixed["drawn"]) if fixed["on"] else "")]
+
+
+def undo_madness(run):
+    """Deshace apply_madness: los finales con el mazo base y el núcleo de siempre, sin finalFight."""
+    if run.pop("finalFight", None) is None:
+        return
+    own_relics(run, "in", "out")
+    from archetypes import SPEC as ARCHETYPES
+    spec = load_json(SPEC)
+    cores = {p["id"]: [d["id"] for d in p["core"]] for p in load_json(ARCHETYPES)["pilot"]}
+    decks = {row["id"]: row["deck"] for row in spec["bosses"]}
+    for b in run["bosses"]:
+        if b["id"] in spec["madness"]["decks"] or b["id"] in spec["madness"]["swaps"]:
+            b["deck"] = [dict(d) for d in decks[b["id"]]]
+            b["core"] = cores[b["id"]]
 
 
 def main():

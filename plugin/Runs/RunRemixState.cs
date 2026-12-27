@@ -49,8 +49,8 @@ public sealed class RunRemixState
     // remix 8.19: the run's map has the smithy's and the camp's nodes (RunEngineSmithy.cs), set when it starts on the map with the
     // definition's "smithy" and "camp" blocks: the map is built again on each load, so a run saved before keeps its own.
     public bool Smithy, Camp;
-    // remix 8.37: how much less the run's Hero Power costs, one (1) for each camp that chose it (RunShopTab.CampDiscount). The
-    // fights apply it, never below (1) (RunEngine.CampHeroPowerDiscount).
+    // remix 8.37: how much less the run's Hero Power costs (RunShopTab.CampDiscount): 0 or 1, more only in a run
+    // saved before 0.1.5, when it could be taken again. The fights apply it, never below (1) (RunEngine.CampHeroPowerDiscount).
     public int HeroPowerDiscount;
 
     // remix 8.19 (RunPlaces.cs): the run was started with the definition's places on its map (a run saved before keeps its map

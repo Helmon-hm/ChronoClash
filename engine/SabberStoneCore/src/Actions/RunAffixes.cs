@@ -603,6 +603,77 @@ namespace SabberStoneCore.Actions
             }
         }
 
+        /// <summary>The half a Shatter card splits into: with the affixes it can take and golden as its card is. It remembers that card, so
+        /// two halves of it join into the very same one (<see cref="JoinInto"/>), whatever a half could not take.</summary>
+        internal static Card SplitInto(Card whole, Card half)
+        {
+            if (!IsVariant(whole)) return half;
+            lock (Halves)
+            {
+                var byHalf = Halves.GetOrCreateValue(whole);
+                if (byHalf.TryGetValue(half, out Card made)) return made;
+                made = CarryOver(whole, half);
+                if (IsGoldenCard(whole)) made = Golden(made);
+                // No affix fits: a copy of the plain half, to remember its card.
+                if (ReferenceEquals(made, half)) made = Copy(half);
+                HalfOf.Add(made, whole);
+                byHalf[half] = made;
+                return made;
+            }
+        }
+
+        /// <summary>The card two Shatter halves join into. Halves of the same card: that card. Of two copies with different affixes: the
+        /// affixes of both, each once (as many times as the copy that has it most), golden when either is.</summary>
+        internal static Card JoinInto(Card left, Card right, Card whole)
+        {
+            Card a = WholeOf(left, whole), b = WholeOf(right, whole);
+            if (ReferenceEquals(a, b)) return a;
+            var kept = HeldBy(a).ToList();
+            var other = HeldBy(b);
+            foreach (string affix in other.Distinct())
+                while (kept.Count(x => x == affix) < other.Count(x => x == affix) && CanTake(whole, kept, affix)) kept.Add(affix);
+            var growth = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (Card copy in new[] { a, b })
+                if (VariantGrowth.TryGetValue(copy, out var grown))
+                    foreach (var pair in grown) growth[pair.Key] = Math.Max(pair.Value, growth.TryGetValue(pair.Key, out int n) ? n : 0);
+            Card made = Apply(whole, kept, growth, IsPlus(a) || IsPlus(b));
+            return IsGoldenCard(a) || IsGoldenCard(b) ? Golden(made) : made;
+        }
+
+        // The card a half came from; one that holds affixes of its own (given in hand) stands for a card with them.
+        private static Card WholeOf(Card half, Card whole)
+        {
+            if (HalfOf.TryGetValue(half, out Card from)) return from;
+            Card made = CarryOver(half, whole);
+            return IsGoldenCard(half) ? Golden(made) : made;
+        }
+
+        /// <summary>Marks <paramref name="made"/>, a copy of a run card with another printed value (AllTypesRules), as the same variant:
+        /// its affixes, their growth, golden and "+".</summary>
+        internal static Card SameVariant(Card card, Card made)
+        {
+            if (VariantAffixes.TryGetValue(card, out var affixes)) VariantAffixes.Add(made, affixes);
+            if (VariantGrowth.TryGetValue(card, out var grown)) VariantGrowth.Add(made, grown);
+            if (CarriedRunId.TryGetValue(card, out string runId)) CarriedRunId.Add(made, runId);
+            if (GoldenCards.TryGetValue(card, out _)) GoldenCards.Add(made, made);
+            if (IsPlus(card)) VariantPlus.Add(made, made);
+            if (HalfOf.TryGetValue(card, out Card whole)) HalfOf.Add(made, whole);
+            return made;
+        }
+
+        private static bool IsVariant(Card card) => HeldBy(card).Count > 0 || IsGoldenCard(card);
+
+        private static Card Copy(Card card)
+        {
+            var tags = new Dictionary<GameTag, int>(card.Tags);
+            tags.Remove(GameTag.CARDNAME);
+            tags.Remove(GameTag.CARDTEXT);
+            return Build(card, tags, card.Power, Array.Empty<string>());
+        }
+
+        private static readonly ConditionalWeakTable<Card, Dictionary<Card, Card>> Halves = new ConditionalWeakTable<Card, Dictionary<Card, Card>>();
+        private static readonly ConditionalWeakTable<Card, Card> HalfOf = new ConditionalWeakTable<Card, Card>();
+
         // The run's card id of a variant: the card it was carried over from for a carried form, else its own id.
         private static string RunIdOf(Card card) => CarriedRunId.TryGetValue(card, out string id) ? id : card.Id;
 
@@ -687,8 +758,9 @@ namespace SabberStoneCore.Actions
         private static readonly Dictionary<string, Card> PlainGoldens = new Dictionary<string, Card>();
 
         /// <summary>Whether the entity plays a golden copy made by <see cref="Golden"/>.</summary>
-        public static bool IsGolden(IEntity entity) => entity is IPlayable p && p.Card != null &&
-            (GoldenCards.TryGetValue(p.Card, out _) || RebuiltGolden(p.Card));
+        public static bool IsGolden(IEntity entity) => entity is IPlayable p && p.Card != null && IsGoldenCard(p.Card);
+
+        private static bool IsGoldenCard(Card card) => GoldenCards.TryGetValue(card, out _) || RebuiltGolden(card);
 
         // A snapshot (a Rewind baseline) rebuilds a run variant as a generated card and the registry above does not travel with it;
         // the variant still holds the PREMIUM tag Golden gave it, which no catalogue card holds, so that tag on a card that is not the

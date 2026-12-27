@@ -16,12 +16,14 @@ internal static class Balance
         check(fit != null, "bossPower.treasureFit is on");
         if (fit == null) return;
         check(def.Rounds.Where(r => r.Rewards.Contains(RunRewardKind.PassiveTreasure)).Select(r => r.Number).SequenceEqual(new[] { 1, 3, 5, 7 }), "the player picks a relic after fights 1, 3, 5 and 7");
-        check(!def.Round(3).Rewards.Contains(RunRewardKind.ActiveTreasure) && def.Remix.MaxAscension == 0, "Ascension 6's dropped active treasure is the base, and there is no Ascension table");
+        check(def.Rounds.All(r => !r.Rewards.Contains(RunRewardKind.ActiveTreasure)) && def.Remix.MaxAscension == 0, "no round gives an active treasure (only an enhanced boss does), and there is no Ascension table");
         check(def.Rounds.All(r => r.BossStartingMana == (r.Number >= 7 ? 2 : r.Number >= 4 ? 1 : 0)), "the bosses have 1 more mana from fight 4");
         check(def.Bosses.Where(b => b.Rounds.Contains(8)).All(b => b.Health == 125), "the final bosses have 125 Health");
         check(Enumerable.Range(1, 8).Select(r => RunSchedule.At(fit.Total, r)).SequenceEqual(new[] { 0, 0, 1, 2, 2, 3, 3, 4 }), "a boss carries 0, 0, 1, 2, 2, 3, 3 and 4 relics: from fight 3, as many as the player");
         check(Enumerable.Range(1, 8).Select(r => RunSchedule.At(fit.Extra, r)).SequenceEqual(new[] { 0, 0, 0, 0, 0, 1, 1, 1 }), "and one more in fights 6, 7 and 8");
-        check(!fit.Rows.Any(r => power.TreasureWithheld.Contains(r.Id) && !r.OwnOnly || Never.Contains(r.Id)), "no withheld relic in the list, but a boss's own");
+        // Grommash's Armguards and Starving (0.1.5): this list gave them to the bosses while they were the player's too, and still does.
+        string[] theirs = { "LOOTA_818", "PVPDR_SCH_Passive36" };
+        check(!fit.Rows.Any(r => power.TreasureWithheld.Contains(r.Id) && !r.OwnOnly && !theirs.Contains(r.Id) || Never.Contains(r.Id)), "no withheld relic in the list, but a boss's own and the two that left the player");
         var bad = new List<string>();
         var count = new Dictionary<string, int>();
         int bosses = 0, loudBosses = 0;

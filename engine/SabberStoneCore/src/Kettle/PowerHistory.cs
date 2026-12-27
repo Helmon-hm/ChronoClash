@@ -982,7 +982,8 @@ namespace SabberStoneCore.Kettle
                 && StandInImpact(source, target, phase) is SubSpellRecipe lands) recipe = lands;
             // remix 9.12 (the user: Underking's death does not show the Armor it gives): the client only draws the shield arriving when the
             // hero had none, so more Armor from a card with nothing to show just changed the number.
-            if (recipe == null && phase == VisualPhase.Armor && target is Hero armored && BlankHere(source))
+            // 0.1.5 (the user: Found Gear! shows nothing when drawn): also a card cast as it is drawn; the shield is on the hero, not on the card.
+            if (recipe == null && phase == VisualPhase.Armor && target is Hero armored && BlankHere(source, drawn: true))
                 recipe = new SubSpellRecipe(StandInMissiles.Shield, armored.Controller == source.Controller ? VisualSource.Hero : VisualSource.Rival, VisualTargets.Resolved);
             if (recipe == null || !recipe.Group && recipe.Targets == VisualTargets.Resolved && target == null) return null;
             int visualSource = lentBy != 0 ? lentBy : recipe.Source == VisualSource.Inherit ? 0
@@ -1003,11 +1004,12 @@ namespace SabberStoneCore.Kettle
         }
 
         // Whether the running block is this card's own and the client has nothing to show for the card in it.
-        private bool BlankHere(IPlayable source)
+        // A card cast as it is drawn is held up until it leaves and has a cue of its own for its damage (DrawnCue): it counts only when asked.
+        private bool BlankHere(IPlayable source, bool drawn = false)
         {
             var block = CurrentBlock;
             if (AuthoredSubSpells.Client == null || source.Id != block.Source || source is HeroPower
-                || block.BlockType != BlockType.POWER && block.BlockType != BlockType.TRIGGER || block.TriggerKeyword == (int)GameTag.TOPDECK) return false;
+                || block.BlockType != BlockType.POWER && block.BlockType != BlockType.TRIGGER || !drawn && block.TriggerKeyword == (int)GameTag.TOPDECK) return false;
             var card = source is Enchantment given ? given.Creator?.Card : source.Card;
             return card != null && card.Type != CardType.HERO_POWER && AuthoredSubSpells.Blank(block, card.Id, source is Enchantment);
         }

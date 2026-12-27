@@ -87,10 +87,11 @@ internal static class AdventureTreasuresProof
             Check(goggles.Player1.HandZone[0].Cost == 2 && goggles.Player1.HandZone.Skip(1).All(p => p.Cost == 4), "Emerald Goggles: the next left-most");
         }
 
-        // Stargazing: the Hero Power costs (1) less and can be used twice a turn, not three times.
+        // Stargazing: the Hero Power can be used twice a turn, not three times. Until 0.1.5 it also cost (1) less (the client's text); the
+        // user took that out: only the smithy and Justicar's Ring lower it.
         foreach (Game stars in Both("DALA_736"))
         {
-            Check(stars.Player1.Hero.HeroPower.Cost == 1, "Stargazing: (1) less");
+            Check(stars.Player1.Hero.HeroPower.Cost == 2, "Stargazing: at its own cost");
             Check(HeroPower(stars, stars.Player2.Hero) && HeroPower(stars, stars.Player2.Hero), "Stargazing: twice");
             Check(!HeroPower(stars, stars.Player2.Hero) && stars.Player2.Hero.Damage == 2, "Stargazing: not three times");
             End(stars); End(stars);

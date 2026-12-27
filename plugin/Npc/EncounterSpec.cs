@@ -55,6 +55,9 @@ public sealed class EncounterSpec
     // Cards the NPC gets in hand after the mulligans (remix 8.19: a run boss's extra cards, taken out of its deck); they play
     // with NpcAffixes and NpcGolden as its deck does (RunAffixCards.NpcCards).
     public IReadOnlyList<string> NpcHand;
+    // The cards of NpcHand the NPC cannot play before a turn of its own: card id -> that turn (GameConfig.Player2StartingHandFromTurn);
+    // null: none.
+    public IReadOnlyDictionary<string, int> NpcHandFromTurn;
     // Weapon equipped on the NPC hero at start of game (e.g. Captain Shivers' Kingsbane).
     public string NpcStartingWeapon;
     public int NpcStartingHealth, NpcStartingMana;

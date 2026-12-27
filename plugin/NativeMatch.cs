@@ -1073,6 +1073,7 @@ public sealed class NativeMatch
                 Player2StartingWeapon = setup?.NpcStartingWeapon,
                 Player1StartingHand = setup?.PlayerHand,
                 Player2StartingHandCards = botHand != null && botHand.Count > 0 ? botHand : null,
+                Player2StartingHandFromTurn = setup?.NpcHandFromTurn,
                 Player1RunBossesDefeated = setup?.PlayerBossesDefeated ?? 0,
                 Player1OpeningHandDiscount = setup?.PlayerOpeningDiscount ?? 0,
                 Player1HeroPowerDiscount = setup?.PlayerHeroPowerDiscount ?? 0,
@@ -8752,6 +8753,9 @@ public sealed class NativeMatch
         // The immutable grant/mark batch owns creation visibility, even if discard happened before flush.
         if ((zone == EngineZone.INVALID || zone == EngineZone.SETASIDE)
             && temporaryHandOrigins.TryGetValue(id, out int origin) && origin == BotPlayerId) return true;
+        // The opponent's cards staged for its starting hand (a final boss's treasures) are private from the start, not only once in hand.
+        if ((zone == EngineZone.INVALID || zone == EngineZone.SETASIDE) && stagedStartingHand.Contains(id)
+            && (hasController ? controller : Game.IdEntityDic[id].Controller.PlayerId) == BotPlayerId) return true;
 #endif
         if (resetEntities == null && (!hasController || !hasZone || zone == EngineZone.INVALID) && Game.IdEntityDic.ContainsKey(id))
         {

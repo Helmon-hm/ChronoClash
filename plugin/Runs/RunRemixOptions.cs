@@ -86,6 +86,8 @@ public sealed class RunRemixOptions
     public RunBossPower BossPower;
     // remix 9.13 (RunChronoOptions); null: no chronos.
     public RunChronoOptions Chronos;
+    // "finalFight" (RunFinalFight.cs): the run's final boss's treasures in hand and its own chrono; null: neither. Only Madness has it.
+    public RunFinalFight FinalFight;
     // remix 9.14 (RunCompanionOptions); null: no companions.
     public RunCompanionOptions Companions;
     // remix 9.17 (RunReinforcementOptions); null: no reinforcements.
@@ -101,7 +103,7 @@ public sealed class RunRemixOptions
     // gives above the last one is of the old scale: the level it is now, by the number each one had ("was").
     public int AscensionOf(int saved) => saved <= MaxAscension ? Math.Max(0, saved)
         : Ascension.Any(l => l.Was > 0) ? Ascension.Count(l => l.Was > 0 && l.Was <= saved) : MaxAscension;
-    public bool Any => Archetypes != null || TripleMerge || BossGolden.Count > 0 || BossPower != null || Anomalies != null || HeroPowers != null || Training != null || BossAffixes != null || Ascension.Count > 0
+    public bool Any => Archetypes != null || TripleMerge || BossGolden.Count > 0 || BossPower != null || FinalFight != null || Anomalies != null || HeroPowers != null || Training != null || BossAffixes != null || Ascension.Count > 0
         || BossRelicRounds.Count > 0 || Challenges != null || ClassShare.HasValue || ClassMix != null || OtherClasses || BossDeckMatch || BossDeckSize.Count > 0 || BossDeckUpgrade != null || Shop != null || Lab != null || Events != null || MapRules != null
         || Smithy != null || Camp != null || Places.Any;
 
@@ -175,6 +177,8 @@ public sealed class RunRemixOptions
             options.BossPower = RunBossPower.Parse(NpcWorldJson.Object(bossPower), rounds);
         if (root.TryGetValue("chronos", out object chronos) && chronos != null)
             options.Chronos = RunChronoOptions.Parse(NpcWorldJson.Object(chronos), rounds);
+        if (root.TryGetValue("finalFight", out object finalFight) && finalFight != null)
+            options.FinalFight = RunFinalFight.Parse(NpcWorldJson.Object(finalFight));
         if (root.TryGetValue("companions", out object companions) && companions != null)
             options.Companions = RunCompanionOptions.Parse(NpcWorldJson.Object(companions), rounds);
         if (root.TryGetValue("reinforcements", out object reinforcements) && reinforcements != null)

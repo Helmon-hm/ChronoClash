@@ -51,6 +51,15 @@ internal static class RunBossPilot
             search, wall, b.Brain);
     }
 
+    // A boss that starts with a card that makes its rival discard (Orb of Destruction) prices the cards the rival holds, each as an unseen
+    // card in its own hand (DeckPlanEvaluator.Hand): without it, only the mana such a card takes counted. Every other boss plays as before.
+    internal const double UnseenCard = 5.5;
+    internal static bool MakesRivalDiscard(string id)
+    {
+        string text = System.Text.RegularExpressions.Regex.Replace(Cards.FromId(id)?.Text ?? "", @"<[^>]*>|\[x\]", "").Replace('_', ' ').Replace('\n', ' ');
+        return text.IndexOf("they discard", StringComparison.OrdinalIgnoreCase) >= 0 || text.IndexOf("your opponent discards", StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
     internal static IFrameSlicedGoldenPilot Create(EncounterSpec encounter, int seed, string difficultyId,
         SkillCatalog catalog, out NpcProfile profile)
     {
@@ -63,7 +72,7 @@ internal static class RunBossPilot
             null, encounter.NpcDeck.Concat(encounter.NpcHand ?? Array.Empty<string>()).GroupBy(card => card, StringComparer.Ordinal).Select(cards => new NpcDeckCard(cards.Key, cards.Count())),
             Array.Empty<NpcDeckSideboard>());
         // With an empty deck, Derive supplies the same baseline weights and empty card rules.
-        DeckPlan plan = AutoDeckPlan.Derive(deck);
+        DeckPlan plan = AutoDeckPlan.DerivePricing(deck, (encounter.NpcHand ?? Array.Empty<string>()).Any(MakesRivalDiscard) ? UnseenCard : 0);
         SkillCatalog tiers = catalog ?? Shipped;
         SkillProfile skill = null;
         if (tiers?.Tiers.Count > 0)

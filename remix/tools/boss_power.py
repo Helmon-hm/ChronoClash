@@ -89,6 +89,9 @@ def apply_boss_power(run, affix_floor=False, deck_upgrade=False, hand="", comeba
         # remix 8.49: la primera ronda en que un jefe puede tener cada tesoro (Bronze Signet desde la 7).
         if spec["treasures"].get("minRound"):
             power["treasureMinRound"] = dict(spec["treasures"]["minRound"])
+        # 26/12: las odds de cada tesoro según el mazo del jefe (Madness; balance.py lo saca).
+        if spec["treasures"].get("suit"):
+            power["treasureSuit"] = {"rows": list(spec["treasures"]["suit"]["rows"])}
         if spec["treasures"].get("swarm"):
             power["treasureSwarm"] = dict(spec["treasures"]["swarm"])
         lines.append("  tesoros del jugador para el jefe: {}; el jefe final, {} más; primero {}; como mucho uno de {}; nunca {}".format(

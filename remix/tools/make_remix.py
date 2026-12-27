@@ -275,6 +275,8 @@ def archetypes_block(picks):
     # unless it discounts itself.
     costs = data.get("tagCosts", {})
     minions = minion_costs() if costs else {}
+    # 0.1.5 (a player: Travelmaster Dungar offered as "Resurrect"): big by its text alone, and nothing as a body of its own.
+    bringers = set()
     cards = {}
     for cls in CLASSES + ["NEUTRAL"]:
         for c in picks[cls]:
@@ -282,11 +284,13 @@ def archetypes_block(picks):
                           | {t for t, least in costs.items() if minions.get(c["id"], 0) >= least and worth_cheating(texts.get(c["id"], ""))})
             if tags:
                 cards[c["id"]] = tags
+            if "big" in tags and "big" not in c["tags"] and c["id"] in minions and not worth_cheating(texts.get(c["id"], "")):
+                bringers.add(c["id"])
     unknown = sorted({t for tags in cards.values() for t in tags} - set(data["tagWeights"]))
     if unknown:
         sys.exit("remix/pool/archetypes.json: tags sin peso en tagWeights: " + ", ".join(unknown))
     block = {"about": data["about"], "minStrength": data["minStrength"], "tagWeights": data["tagWeights"],
-             "keys": data["keys"], "cards": dict(sorted(cards.items()))}
+             "keys": [bodies_only(key, {i: minions[i] for i in bringers}) for key in data["keys"]], "cards": dict(sorted(cards.items()))}
     for key in ("tagMinStrength", "boardClear", "typeMix", "offers", "needs", "classBase"):
         if key in data:
             block[key] = data[key]
@@ -306,6 +310,16 @@ def archetypes_block(picks):
     if "asks" in data and "offers" in block:
         block["offers"] = dict(block["offers"], asks=asks_block(picks, texts or card_texts(), data["asks"], block["offers"].get("follow", {}).get("only", {})))
     return block
+
+
+def bodies_only(key, bringers):
+    """A key whose rules ask for big minions of (7) or more wants their bodies: "notCards" leaves out the ones that only bring others (RunCardRule)."""
+    def rule(row):
+        if row.get("tags") != ["big"] or row.get("type") != "MINION" or min(row.get("costs") or [0]) < 7:
+            return row
+        left = sorted(i for i, cost in bringers.items() if cost in row["costs"])
+        return dict(row, notCards=left) if left else row
+    return dict(key, **{side: [rule(row) for row in key[side]] for side in ("key", "support")})
 
 
 # A tribe word the card wants you to have: "the next Draenei", "another Murloc", "if you're holding a Dragon", "Pirates from your deck".
@@ -337,6 +351,12 @@ def asks_block(picks, texts, spec, only):
         asking = [i for i in pool if i not in makes and any(why_not(tribe, texts.get(i, ""), m) in (None, "cost") for m in word.finditer(texts.get(i, "")))
                   and ask.search(texts.get(i, "")) and not does_alone(texts.get(i, ""), ask, word)]
         rows[tribe] = {"cards": asking, "gives": gives, "classes": only.get(tribe, [])}
+    schools = card_schools() if "schools" in spec else {}
+    for name, school in SPELL_SCHOOLS.items() if schools else ():
+        ask, give = (re.compile(spec["schools"][key].replace("SPELLS", SCHOOL_SPELLS).replace("SCHOOL", name)) for key in ("ask", "gives"))
+        rows[name.lower()] = {"cards": [i for i in pool if ask.search(texts.get(i, "")) and not does_alone(texts.get(i, ""), ask, OF_SCHOOLS)
+                                        and not any(give.search(part) and not ask.search(part) for part in texts.get(i, "").split("."))],
+                              "gives": {i for i in pool if schools.get(i) == school or give.search(texts.get(i, ""))}, "classes": []}
     for name, row in spec["others"].items():
         ask, give = re.compile(row["ask"]), re.compile(row["gives"]) if "gives" in row else None
         gives = {i for i, cls in pool.items() if give and give.search(texts.get(i, "")) or "type" in row and kinds.get(i) == row["type"]
@@ -345,6 +365,24 @@ def asks_block(picks, texts, spec, only):
                       # "held": only the deck answers (a Quest the class has, and the deck does not, is none).
                       "classes": [] if row.get("held") else [cls for cls in CLASSES if cls in only.get(name, ()) or sum(pool[i] == cls for i in gives) >= spec["min"]], "always": row.get("always", [])}
     return {name: {key: sorted(value) for key, value in row.items() if value} for name, row in rows.items() if row["cards"]}
+
+
+# facts tag 1635 SPELL_SCHOOL. SCHOOL_SPELLS: "Arcane spell(s)", also as one of a list ("a Fire, Frost, or Arcane spell"); never "Spell Damage".
+SPELL_SCHOOLS = {"Arcane": 1, "Fire": 2, "Frost": 3, "Nature": 4, "Holy": 5, "Shadow": 6, "Fel": 7}
+ANY_SCHOOL = "(?:" + "|".join(SPELL_SCHOOLS) + ")"
+SCHOOL_SPELLS = (r"(?:\bANY,?\s+(?:(?:and|or)\s+)?(?:an?\s+)?)*\bSCHOOL(?:,?\s+(?:(?:and|or)\s+)?(?:an?\s+)?ANY)*\s+[Ss]pells?\b(?!\s+Damage)"
+                 .replace("ANY", ANY_SCHOOL))
+# What a card that asks for a school says with no other use: any school's spells (Radiance of Azshara rewards three), "Get a copy of it", a quest's reward.
+OF_SCHOOLS = re.compile(SCHOOL_SPELLS.replace("SCHOOL", ANY_SCHOOL) + r"|\bcopy\s+of\s+it\b|\bReward:")
+
+
+def card_schools():
+    """Each spell's school (facts tag 1635), base and overlay."""
+    facts = json.load(open(ROOT / "facts" / "violet-hold-2026-09.json", encoding="utf-8"))
+    schools = {}
+    for c in facts["cards"] + facts.get("overlay", {}).get("cards", []):
+        schools.setdefault(c["id"], dict(map(tuple, c.get("tags", []))).get(1635))
+    return schools
 
 
 def card_types():
@@ -852,6 +890,11 @@ def main():
                               enhancedChance=args.map_enhanced_chance, optionalFights=True if args.map_optional_fights else None)
         if args.boss_mana_even and "enhancedChance" in map_block:
             map_block["enhancedMana"] = 0
+        # 0.1.5 (el usuario, 26/12: "los activos solo después de los élite"): ninguna ronda regala un tesoro activo; lo paga
+        # solo ganarle a un jefe mejorado (RunEngineMap.EnhancedRelic lo agrega a lo que da la ronda).
+        if args.map_enhanced:
+            for r in run["rounds"]:
+                r["rewards"] = [k for k in r["rewards"] if k != "activeTreasure"]
 
     training = None
     if args.training:
@@ -937,6 +980,9 @@ def main():
         boss_lines += apply_finals(run, args.boss_curve)
     from archetypes import attach_core
     boss_lines += attach_core(run)
+    if args.midrange_finals:
+        from finals import apply_madness
+        boss_lines += apply_madness(run)
     if args.pilot_bosses:
         from archetypes import pilot_draw
         boss_lines += pilot_draw(run)

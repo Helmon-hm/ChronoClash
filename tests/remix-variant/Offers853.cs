@@ -280,6 +280,29 @@ internal static class Offers853
         check(engine.Unanswered(shaman, "GDB_444"), "Planetary Navigator asks a Shaman for Draenei it has not");
         shaman.Deck.Add(archetypes.Offers.Asks.First(a => a.Id == "draenei").Gives.OrderBy(id => id, StringComparer.Ordinal).First(id => id != "GDB_444"));
         check(!engine.Unanswered(shaman, "GDB_444"), "with another Draenei it may come");
+        // 0.1.5 (a player): the spell schools. Halduron came to a Hunter with no Arcane spell as "Hand Buff".
+        RunAsk School(string id) => archetypes.Offers.Asks.Single(a => a.Id == id);
+        foreach (var (cls, hero, card, school) in new[] { ("HUNTER", "HERO_05", "RLK_820", "arcane"), ("MAGE", "HERO_08", "RLK_541", "arcane"), ("DRUID", "HERO_06", "WC_006", "nature"),
+            ("PALADIN", "HERO_04", "WW_335", "holy"), ("WARLOCK", "HERO_07", "AV_286", "fel"), ("SHAMAN", "HERO_02", "AV_127", "frost"), ("MAGE", "HERO_08", "SW_112", "fire"), ("PRIEST", "HERO_09", "SW_445", "shadow") })
+        {
+            var run = engine.Start(cls, hero, 1);
+            run.Deck.Clear();
+            check(engine.Unanswered(run, card), card + " asks a " + cls + " for " + school + " spells it has not");
+            run.Deck.Add(School(school).Gives.OrderBy(id => id, StringComparer.Ordinal).First(id => id != card && engine.Admission.AffixCards.TypeOf(id) == "SPELL"));
+            check(!engine.Unanswered(run, card), "with one, " + card + " may come");
+        }
+        check(new[] { "arcane", "fire", "frost" }.All(s => School(s).Cards.Contains("SW_450")), "a card that rewards several schools asks for any of them");
+        check(!School("fel").Cards.Contains("FIR_952") && !School("holy").Cards.Contains("MIS_709"), "one that gets its own spell, or does something alone, asks for none");
+        check(new[] { "RLK_820", "RLK_826", "CATA_458", "DMF_121", "CFM_064", "GVG_063" }.All(id => !archetypes.TagsOf(id).Contains("handbuff")), "what grows nothing in the hand is no Hand Buff");
+        check(new[] { "WORK_024", "REV_338", "DMF_524", "WC_025", "TSC_957" }.All(id => archetypes.TagsOf(id).Contains("handbuff")), "what grows the hand still is");
+        // Travelmaster Dungar brings big minions: he is big, but nothing to resurrect or to cheat out himself.
+        RunKeyCard Key(string id) => archetypes.Keys.Single(k => k.Id == id);
+        // Rule by rule: RunCardMatch.Matches is false for any card when the rule has a "min" (big-bodies, big-draw).
+        bool Matches(RunCardMatch rules, string id) => rules.Rules.Any(r => r.Matches(archetypes, engine.Admission.AffixCards, id, null, null));
+        check(archetypes.TagsOf("WORK_043").Contains("big") && !Matches(Key("resurrect-helpers").Support, "WORK_043") && !Matches(Key("big-helpers").Support, "WORK_043") && !Matches(Key("big-bodies").Key, "WORK_043") && !Matches(Key("big-draw").Key, "WORK_043"),
+            "Travelmaster Dungar is no big body");
+        check(Matches(Key("resurrect-helpers").Support, "EX1_298") && Matches(Key("big-bodies").Key, "EX1_298") && Matches(Key("big-helpers").Support, "EX1_298") && Matches(Key("big-draw").Key, "EX1_298"), "Ragnaros is a big body");
+        check(def.Remix.RelicFaces.Any(f => f.Card == "DALA_736"), "Stargazing shows the remix's text");
         var warrior = engine.Start("WARRIOR", "HERO_01", 1);
         warrior.Deck.Clear();
         check(engine.Unanswered(warrior, "TRL_126", otherClass: true), "Captain Hooktusk asks a Warrior for Pirates in the deck");

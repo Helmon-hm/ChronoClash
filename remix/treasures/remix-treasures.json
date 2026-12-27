@@ -95,6 +95,17 @@
     "esES": "<b>Pasivo</b>\nTu poder de héroe cuesta (1) menos.",
     "esMX": "<b>Pasivo</b>\nTu Poder de héroe cuesta (1) menos."
    }
+  },
+  {
+   "id": "DALA_736",
+   "name": "Stargazing",
+   "textOnly": true,
+   "remix": "Your Hero Power twice each turn, at its own cost (0.1.5; the client also makes it cost (1) less).",
+   "text": {
+    "enUS": "<b>Passive</b>\nYou can use your Hero Power twice each turn.",
+    "esES": "<b>Pasivo</b>\nPuedes usar tu poder de héroe dos veces cada turno.",
+    "esMX": "<b>Pasivo</b>\nPuedes usar tu Poder de héroe dos veces por turno."
+   }
   }
  ],
  "relics": [
@@ -1002,7 +1013,7 @@
   {
    "id": "TOY_400t3",
    "name": "Twin Slice",
-   "remix": "Minions you summon without playing them from your hand have +1/+1.",
+   "remix": "The first time you summon a minion each turn without playing it from your hand, summon a copy of it.",
    "n": 174,
    "title": {
     "enUS": "Illidari Banner",
@@ -1010,9 +1021,9 @@
     "esMX": "Estandarte Illidari"
    },
    "text": {
-    "enUS": "<b>Passive</b>\nMinions you summon without playing them from your hand have +1/+1.",
-    "esES": "<b>Pasivo</b>\nLos esbirros que invocas sin jugarlos de la mano tienen +1/+1.",
-    "esMX": "<b>Pasivo</b>\nLos esbirros que invocas sin jugarlos de la mano tienen +1/+1."
+    "enUS": "<b>Passive</b>\nThe first time you summon a minion each turn without playing it from your hand, summon a copy of it.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que invocas un esbirro sin jugarlo de la mano, invoca una copia de él.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que invocas un esbirro sin jugarlo de la mano, invoca una copia de él."
    }
   },
   {
@@ -1077,6 +1088,210 @@
     "enUS": "<b>Passive</b>\nAfter you play an Undead that costs (5) or more, summon a 2/2 Undead with <b>Taunt</b>.",
     "esES": "<b>Pasivo</b>\nDespués de que juegues un no-muerto que cueste (5) o más, invoca un no-muerto 2/2 con <b>Provocar</b>.",
     "esMX": "<b>Pasivo</b>\nDespués de que juegues un no-muerto que cueste (5) o más, invoca un no-muerto 2/2 con <b>Provocación</b>."
+   }
+  },
+  {
+   "id": "PVPDR_SCH_Passive16",
+   "name": "Pillage the Fallen",
+   "remix": "Your weapons cost (1). When one breaks, equip another random one.",
+   "n": 181,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Endless Armory",
+    "esES": "Arsenal sin fin",
+    "esMX": "Arsenal sin fin"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nYour weapons cost (1). When one breaks, equip another random one.",
+    "esES": "<b>Pasivo</b>\nTus armas cuestan (1). Cuando una se rompe, te equipas otra aleatoria.",
+    "esMX": "<b>Pasivo</b>\nTus armas cuestan (1). Cuando una se rompe, equipas otra aleatoria."
+   }
+  },
+  {
+   "id": "BRMC_95h",
+   "name": "Core Hound Puppies",
+   "remix": "When your first Beast attacks each turn, summon a 1/1 Hound with Rush.",
+   "n": 182,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Hound at Heel",
+    "esES": "Sabueso fiel",
+    "esMX": "Sabueso fiel"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nWhen your first Beast attacks each turn, summon a 1/1 Hound with <b>Rush</b>.",
+    "esES": "<b>Pasivo</b>\nCuando ataca tu primera bestia de cada turno, invoca un sabueso 1/1 con <b>Embestir</b>.",
+    "esMX": "<b>Pasivo</b>\nCuando ataca tu primera bestia de cada turno, invoca un sabueso 1/1 con <b>Acometida</b>."
+   }
+  },
+  {
+   "id": "FB_Champs_LOOT_333",
+   "name": "Level Up!",
+   "remix": "The first Silver Hand Recruit you summon each turn has Divine Shield and Rush.",
+   "n": 183,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Silver Vanguard",
+    "esES": "Vanguardia de plata",
+    "esMX": "Vanguardia de plata"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first Silver Hand Recruit you summon each turn has <b>Divine Shield</b> and <b>Rush</b>.",
+    "esES": "<b>Pasivo</b>\nEl primer recluta Mano de Plata que invocas cada turno tiene <b>Escudo divino</b> y <b>Embestir</b>.",
+    "esMX": "<b>Pasivo</b>\nEl primer Recluta de la Mano de Plata que invocas cada turno tiene <b>Escudo divino</b> y <b>Acometida</b>."
+   }
+  },
+  {
+   "id": "PVPDR_AV_Passive15",
+   "name": "Guardian Light",
+   "remix": "The first time you give a friendly minion Attack or Health each turn, give another random friendly minion +2/+2.",
+   "n": 184,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Shared Blessing",
+    "esES": "Bendición compartida",
+    "esMX": "Bendición compartida"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time you give a friendly minion Attack or Health each turn, give another random friendly minion +2/+2.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que otorgas ataque o salud a un esbirro amistoso, otorga +2/+2 a otro esbirro amistoso aleatorio.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que otorgas Ataque o Salud a un esbirro aliado, otorga +2/+2 a otro esbirro aliado aleatorio."
+   }
+  },
+  {
+   "id": "BCON_016",
+   "name": "Smoke Bomb",
+   "remix": "The first time a friendly Stealth minion attacks each turn, draw a card.",
+   "n": 185,
+   "playerOnly": true,
+   "title": {
+    "enUS": "From the Shadows",
+    "esES": "Desde las sombras",
+    "esMX": "Desde las sombras"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time a friendly <b>Stealth</b> minion attacks each turn, draw a card.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que ataca un esbirro amistoso con <b>Sigilo</b>, roba una carta.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que ataca un esbirro aliado con <b>Sigilo</b>, roba una carta."
+   }
+  },
+  {
+   "id": "TB_SPT_DPromoSpell1",
+   "name": "Lightning",
+   "remix": "After you cast your first Nature spell each turn, deal 2 damage to two random enemies.",
+   "n": 186,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Stormcaller's Reach",
+    "esES": "Alcance del invocatormentas",
+    "esMX": "Alcance del invocatormentas"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nAfter you cast your first Nature spell each turn, deal 2 damage to two random enemies.",
+    "esES": "<b>Pasivo</b>\nDespués de que lances tu primer hechizo de Naturaleza de cada turno, inflige 2 p. de daño a dos enemigos aleatorios.",
+    "esMX": "<b>Pasivo</b>\nDespués de que lances tu primer hechizo de Naturaleza de cada turno, inflige 2 de daño a dos enemigos aleatorios."
+   }
+  },
+  {
+   "id": "PVPDR_AV_Passive17",
+   "name": "Imp-credible Trousers",
+   "remix": "Whenever a friendly Imp dies, deal 2 damage to the enemy hero.",
+   "n": 187,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Impish Vengeance",
+    "esES": "Venganza diablesca",
+    "esMX": "Venganza diablesca"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nWhenever a friendly Imp dies, deal 2 damage to the enemy hero.",
+    "esES": "<b>Pasivo</b>\nCada vez que muere un diablillo amistoso, inflige 2 p. de daño al héroe enemigo.",
+    "esMX": "<b>Pasivo</b>\nCada vez que muere un diablillo aliado, inflige 2 de daño al héroe enemigo."
+   }
+  },
+  {
+   "id": "PVPDR_AV_Passive33",
+   "name": "Heavy Armor",
+   "remix": "Whenever a friendly minion survives damage, give it +1 Attack.",
+   "n": 188,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Battle Scars",
+    "esES": "Cicatrices de batalla",
+    "esMX": "Cicatrices de batalla"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nWhenever a friendly minion survives damage, give it +1 Attack.",
+    "esES": "<b>Pasivo</b>\nCada vez que un esbirro amistoso sobrevive al daño, le otorga +1 p. de ataque.",
+    "esMX": "<b>Pasivo</b>\nCada vez que un esbirro aliado sobrevive al daño, le otorga +1 de Ataque."
+   }
+  },
+  {
+   "id": "PVPDR_AV_Passive21",
+   "name": "Draconic Dream",
+   "remix": "Your minions have all minion types.",
+   "n": 189,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Elixir of Many Forms",
+    "esES": "Elixir de las mil formas",
+    "esMX": "Elixir de las mil formas"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nYour minions have all minion types.",
+    "esES": "<b>Pasivo</b>\nTus esbirros son de todos los tipos.",
+    "esMX": "<b>Pasivo</b>\nTus esbirros son de todos los tipos."
+   }
+  },
+  {
+   "id": "PVPDR_SCH_Passive22",
+   "name": "Dragonbone Ritual",
+   "remix": "The first time a friendly Beast dies each turn, draw a card.",
+   "n": 190,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Starving",
+    "esES": "Muerto de hambre",
+    "esMX": "Muerto de hambre"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time a friendly Beast dies each turn, draw a card.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que muere una bestia amistosa, roba una carta.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que muere una bestia aliada, roba una carta."
+   }
+  },
+  {
+   "id": "PVPDR_SCH_Passive24",
+   "name": "From the Swamp",
+   "remix": "The first time a friendly minion dies each turn, give another random friendly minion its Attack.",
+   "n": 191,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Cannibalism",
+    "esES": "Canibalismo",
+    "esMX": "Canibalismo"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time a friendly minion dies each turn, give another random friendly minion its Attack.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que muere un esbirro amistoso, otorga su ataque a otro esbirro amistoso aleatorio.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que muere un esbirro aliado, otorga su Ataque a otro esbirro aliado aleatorio."
+   }
+  },
+  {
+   "id": "PVPDR_BAR_Passive07",
+   "name": "Open the Doorways",
+   "remix": "After your first Discover each turn, also add another of the offered cards to your hand.",
+   "n": 192,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Staking A Claim",
+    "esES": "Reclamar lo propio",
+    "esMX": "Reclamar lo propio"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nAfter your first <b>Discover</b> each turn, also add another of the offered cards to your hand.",
+    "esES": "<b>Pasivo</b>\nDespués de tu primer <b>Descubrir</b> de cada turno, añade también a tu mano otra de las cartas ofrecidas.",
+    "esMX": "<b>Pasivo</b>\nDespués de tu primer <b>Descubrir</b> de cada turno, agrega también a tu mano otra de las cartas ofrecidas."
    }
   }
  ],

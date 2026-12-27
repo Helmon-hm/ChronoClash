@@ -241,6 +241,13 @@ internal static partial class ClientBridge
                 postfix: new HarmonyMethod(typeof(ClientBridge), nameof(ForgetAlternateCostVisual)));
         }
         catch (Exception error) { log.LogWarning("alternate cost visual hook unavailable (a spell back in hand may show its mana gem): " + error); }
+        try
+        {
+            harmony.Patch(AccessTools.Method(typeof(Actor), "ActivateTaunt", Type.EmptyTypes)
+                ?? throw new MissingMethodException("Actor", "ActivateTaunt"),
+                prefix: new HarmonyMethod(typeof(ClientBridge), nameof(SkipHiddenTaunt)));
+        }
+        catch (Exception error) { log.LogWarning("hidden Taunt hook unavailable (a Rewind may leave an empty Taunt frame): " + error); }
         InstallTyphoonCleanup(harmony);
 #if ENGINE_SOURCE
         NativeMatch.CthunRitualPrefab = () =>
@@ -448,6 +455,10 @@ internal static partial class ClientBridge
         ___m_lastCardAlternateCostType = (TAG_CARD_ALTERNATE_COST)AlternateCostVisualRules.Mana;
         ___m_lastCardAlternateCostZone = (TAG_ZONE)AlternateCostVisualRules.NoZone;
     }
+
+    // Plain reference checks: a card out of every zone has a null m_zone (HiddenActorRules).
+    private static bool SkipHiddenTaunt(bool ___m_shown, Card ___m_card) =>
+        HiddenActorRules.MayShowTaunt(___m_shown, ___m_card is object, ___m_card is object && ___m_card.GetZone() is object);
 
     internal static void BindStartupProfile(string id) => BindStartupPath(
         ProfileCatalog.ProfilePathForId(launch.RootProfilePath, id), id);
