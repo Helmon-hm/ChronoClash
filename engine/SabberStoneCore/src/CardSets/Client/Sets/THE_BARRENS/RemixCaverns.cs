@@ -17,7 +17,7 @@ namespace SabberStoneCore.CardSets.Client.Sets
     // The Wailing Caverns mini-set.
     internal static partial class RemixBarrens
     {
-        private static Card Adventurer(Game game)
+        internal static Card Adventurer(Game game)
         {
             string[] adventurers = { "WC_034t", "WC_034t2", "WC_034t3", "WC_034t4", "WC_034t5", "WC_034t6", "WC_034t7", "WC_034t8" };
             return Cards.FromId(Pick(game, adventurers));

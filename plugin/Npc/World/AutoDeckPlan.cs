@@ -25,7 +25,10 @@ public static class AutoDeckPlan
     // Full derivation: CardRoleClassifier roles, curve, archetype -> aggression curve + evaluator weights,
     // mulligan keep rules (cheap on-curve cards, archetype-specific keeps vs Matchup), removal thresholds by damage/cost,
     // conservative holds (Finisher/Payoff held until ThreatOrLethal), no PlanHints (those are deck-specific, hand-written).
-    public static DeckPlan Derive(NpcDeckEntry deck)
+    public static DeckPlan Derive(NpcDeckEntry deck) => DerivePricing(deck, 0);
+
+    // rivalCard: EvaluatorWeights.RivalCard, for a pilot that has to price the cards its rival loses.
+    internal static DeckPlan DerivePricing(NpcDeckEntry deck, double rivalCard)
     {
         if (deck == null) throw new ArgumentNullException(nameof(deck));
         var archetype = deck.Tags.Archetype;
@@ -82,6 +85,9 @@ public static class AutoDeckPlan
         if (cards.Any(c => (c.Roles & CardRole.Aura) != 0))
             weights = new EvaluatorWeights(weights.OwnLife, weights.EnemyLife, weights.BoardAttack, weights.BoardHealth, weights.Hand,
                 weights.DivineShield, weights.HeldDragon, weights.WarptoothSetup, 3, weights.BoardSpace, weights.BattlecrySetup, weights.Herald);
+        if (rivalCard != 0)
+            weights = new EvaluatorWeights(weights.OwnLife, weights.EnemyLife, weights.BoardAttack, weights.BoardHealth, weights.Hand, weights.DivineShield,
+                weights.HeldDragon, weights.WarptoothSetup, weights.ActiveAura, weights.BoardSpace, weights.BattlecrySetup, weights.Herald, rivalCard);
         var derived = new DeckPlan(PlanIdFor(deck.Id), deck.Id, Matchups, mulligan, roles, holds, thresholds, AggressionFor(archetype),
             new PlanHint[0], new DiscoverPreference[0], new RewindPreference[0], weights);
         return deck.IsClassic ? Overlay(derived, DeckPlans.ClassicOverlay(deck.Id)) : derived;

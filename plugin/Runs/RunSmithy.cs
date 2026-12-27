@@ -20,14 +20,14 @@ using System.Linq;
 //   lists a number affix held twice, so the list is the counter (RunCopies.Lightened; a save from before holds it once: 1), and
 //   each earlier one on that copy adds LightenStep to its price.
 // remix 8.56 (the user: the camp left the map and its discount came here): the Hero Power costs (1) less for the rest of the run, on no
-// card, until one more would take it below (1).
+// card, once a run (0.1.5), never below (1).
 // The marks are affixes of the copy (RunCopy.Affixes), so the save, the screens, the match and the triple merge carry them;
 // they never count toward the affix cap (RunAffixRules.Allowed) and no pool lists them, so only the smithy gives them.
 //
 // The camp: one choice, then the visit ends: a copy of a deck card leaves the deck (free, as the card removal reward), or the
 // hero power is upgraded (RunCampOptions.Upgrade), or (remix 8.37) the Hero Power costs (1) less for the rest of the run
-// (RunRemixState.HeroPowerDiscount). The discount is offered at every camp while the power would still cost (1) or more with
-// one more: it never goes below (1) (RunEngine.CampDiscountOffered). No healing (the user, nodos 8.19).
+// (RunRemixState.HeroPowerDiscount). The discount is offered once a run (0.1.5; before, at every camp while the
+// power could take it) and never goes below (1) (RunEngine.CampDiscountOffered). No healing (the user, nodos 8.19).
 public static class RunPlaces
 {
     public const string Smithy = "smithy", Camp = "camp";

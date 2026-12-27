@@ -137,11 +137,11 @@ public sealed partial class RunEngine
         return entries;
     }
 
-    // remix 8.37 (the user: "tu poder de héroe cuesta (1) menos"): the camp's third choice. Each camp that takes it lowers the run's
-    // Hero Power by (1) (RunRemixState.HeroPowerDiscount), whatever power the run plays; the fights apply it through
-    // GameConfig.Player1HeroPowerDiscount. It is offered at every camp, but the power never goes below (1): the discount the fights
-    // get stops at its cost minus 1 (an upgrade or a hero power choice can change the power after the discounts were taken), and
-    // the camp no longer offers it once one more would take the power below (1).
+    // remix 8.37 (the user: "tu poder de héroe cuesta (1) menos"): the camp's third choice, the smithy's job since 8.56. It lowers the
+    // run's Hero Power by (1) (RunRemixState.HeroPowerDiscount), whatever power the run plays; the fights apply it through
+    // GameConfig.Player1HeroPowerDiscount. 0.1.5 (the user: "lo bajás 1 vez y desaparece para toda la run"): once a run, whatever the
+    // power costs, and only Justicar's Ring takes it further (RunProgressRules). A run saved with more keeps what it paid for. The power
+    // never goes below (1): the discount the fights get stops at its cost minus 1 (it can change after the discount was taken).
     public const int HeroPowerFloor = 1;
 
     // The Hero Power the run's fights start with: the served one (ServedHeroPower), else the hero's own; null when unknown.
@@ -162,11 +162,11 @@ public sealed partial class RunEngine
     public int CampHeroPowerDiscount(RunState state) =>
         state == null ? 0 : Math.Max(0, Math.Min(state.Remix.HeroPowerDiscount, HeroPowerCost(state) - HeroPowerFloor));
 
-    // Whether the camp offers the discount: the definition's camp has it and one more still leaves the power at (1) or more.
+    // Whether the camp offers the discount: the definition's camp has it and the run may still take it.
     public bool CampDiscountOffered(RunState state) => state != null && Definition.Remix.Camp?.Discount == true && DiscountLeft(state);
 
-    // Whether one discount more still leaves the power at (1) or more (the smithy's job asks this alone).
-    private bool DiscountLeft(RunState state) => HeroPowerCost(state) - state.Remix.HeroPowerDiscount - 1 >= HeroPowerFloor;
+    // Whether the run took none yet and one leaves the power at (1) or more (the smithy's job asks this alone).
+    private bool DiscountLeft(RunState state) => state.Remix.HeroPowerDiscount == 0 && HeroPowerCost(state) - 1 >= HeroPowerFloor;
 
     // The hero power the camp upgrades the run's to, or null (RunCampOptions.Upgrade; one the run cannot play is none).
     // None while HeroPowerChoiceOff: the run keeps the hero's own power and the camp offers its removal only.

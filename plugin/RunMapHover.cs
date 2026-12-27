@@ -16,7 +16,7 @@ internal static class RunMapHover
 
     // The card's height against what is seen of the map, and the sizes tried when it does not fit beside everything.
     internal const float High = .4f, Gap = .012f;
-    private static readonly float[] Sizes = { 1f, .85f, .7f };
+    private static readonly float[] Sizes = { 1f, .9f, .8f, .7f };
 
     // The coin's box: of what takes its click, the largest that holds its middle and is of a coin's size; else a box of that size.
     internal static ScreenBox Coin(float x, float y, IEnumerable<ScreenBox> parts, ScreenBox room)
@@ -30,9 +30,11 @@ internal static class RunMapHover
 
     // Where the card goes: beside the coin, at its height, on the side away from the middle of the map (the fewest coins and lines
     // are there), or on the other side when it has no room; over or under the coin last. Always whole inside `room`. It keeps off
-    // `avoid` (the coin's own text, the deck list), sliding past it or, if that is not enough, getting smaller.
-    internal static ScreenBox Place(ScreenBox coin, ScreenBox room, float aspect, IEnumerable<ScreenBox> avoid)
+    // `avoid` (the coin's own text, the deck list), sliding past it or, if that is not enough, getting smaller; and, when it can stay
+    // level with its coin, off the `coins` around it too (the user, 26/12: the left coins' card stood rows away from them).
+    internal static ScreenBox Place(ScreenBox coin, ScreenBox room, float aspect, IEnumerable<ScreenBox> avoid, IEnumerable<ScreenBox> coins = null)
     {
+        List<ScreenBox> near = (coins ?? new ScreenBox[0]).Where(b => !b.Empty).ToList();
         List<ScreenBox> others = (avoid ?? new ScreenBox[0]).Where(b => !b.Empty).ToList();
         float gap = room.H * Gap;
         ScreenBox best = default;
@@ -57,7 +59,10 @@ internal static class RunMapHover
             foreach (ScreenBox place in places)
             {
                 ScreenBox kept = Clamp(place, room);
-                float cost = Overlap(kept, coin) * 4f + others.Sum(other => Overlap(kept, other));
+                // Off its coin and `avoid` before anything; then level with its coin, on clear ground.
+                float astray = Math.Max(0, Math.Max(kept.Bottom - coin.CenterY, coin.CenterY - kept.Top));
+                float cost = (Overlap(kept, coin) * 4f + others.Sum(other => Overlap(kept, other))) * 1000f
+                    + astray * coin.H * 4f + near.Sum(other => Overlap(kept, other));
                 if (cost < bestCost - .5f) { best = kept; bestCost = cost; }
             }
             if (bestCost < 1f) break;

@@ -126,7 +126,7 @@ def adventure_file_bosses(spec, cards, by_dbf, name):
             sys.exit(name + ": " + row["id"] + ": sin mazo; correr make_bosses.py --adventure-decks")
         b = {"id": row["id"], "hero": row["hero"], "heroPower": power, "rounds": list(row["rounds"]),
              "health": row.get("health") or spec["baseHealth"][str(min(row["rounds"]))], "source": row["source"]}
-        # "core" de estos archivos queda en el archivo: en la variante, "core" quiere decir mazo semi-aleatorio.
+        # "core" de estos archivos no se copia acá: lo pone attach_core (archetypes.py), al final.
         for k in ("family", "weight", "board", "playerHand"):
             if k in row:
                 b[k] = row[k]

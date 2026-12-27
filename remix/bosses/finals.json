@@ -63,6 +63,192 @@
    "your minions"
   ]
  },
+ "madness": {
+  "about": "Solo Madness (la variante loot): lo que la pelea final tiene de más desde el 26/12 (el usuario: que las finales se sientan finales). make_remix.py lo pone al final (finals.py, apply_madness) y balance.py lo deshace (undo_madness): Balance juega los mazos de 'bosses' de acá arriba y nada de este bloque. 'decks': el mazo entero de un jefe, 30 cartas, con su núcleo ('core', las que no se recortan ni se cambian; 'plan' es para quien lo lee). Regla: si el poder invoca, el mazo no lleva fichas, lleva formas de gastar maná sin ocupar lugar. 'swaps': para los demás, cartas del mazo base que cambian (los que no están en ninguno juegan el suyo). 'finalFight' va tal cual a la raíz de la variante (plugin/Runs/RunFinalFight.cs).",
+  "decks": {
+   "the-lich-king": {
+    "plan": "The Scourge ya suma un Ghoul 2/2 por turno: el mazo no lleva fichas. Los Ghouls mueren, dejan Cadáveres y pagan Grave Strength y Marrow Manipulator, o se transforman (Dark Transformation) sin ocupar otro lugar.",
+    "core": ["ICCA08_017", "CORE_EDR_003", "RLK_223", "FP1_013", "CORE_RLK_706", "RLK_071", "RLK_707", "CORE_RLK_505", "RLK_057", "CORE_RLK_121", "TLC_443"],
+    "deck": [
+     {"id": "CORE_RLK_116", "name": "Necrotic Mortician", "count": 2},
+     {"id": "RLK_057", "name": "Dark Transformation", "count": 2},
+     {"id": "CORE_EDR_003", "name": "Falric", "count": 1},
+     {"id": "CORE_RLK_087", "name": "Asphyxiate", "count": 2},
+     {"id": "CORE_RLK_121", "name": "Acolyte of Death", "count": 2},
+     {"id": "ICCA08_017", "name": "Val'kyr Shadowguard", "count": 1},
+     {"id": "RLK_708", "name": "Chillfallen Baron", "count": 2},
+     {"id": "TLC_443", "name": "Reluctant Wrangler", "count": 2},
+     {"id": "RLK_223", "name": "Thassarian", "count": 1},
+     {"id": "RLK_707", "name": "Grave Strength", "count": 2},
+     {"id": "RLK_709", "name": "Remorseless Winter", "count": 2},
+     {"id": "DAL_039", "name": "Convincing Infiltrator", "count": 1},
+     {"id": "FP1_012", "name": "Sludge Belcher", "count": 2},
+     {"id": "FP1_030", "name": "Loatheb", "count": 1},
+     {"id": "RLK_035", "name": "Corpse Explosion", "count": 1},
+     {"id": "AV_325", "name": "Undying Disciple", "count": 1},
+     {"id": "CORE_RLK_505", "name": "Marrow Manipulator", "count": 2},
+     {"id": "CORE_RLK_706", "name": "Alexandros Mograine", "count": 1},
+     {"id": "RLK_071", "name": "Patchwerk", "count": 1},
+     {"id": "FP1_013", "name": "Kel'Thuzad", "count": 1}
+    ]
+   },
+   "nefarian": {
+    "plan": "Bone Minions ya suma dos 2/1 por turno: el mazo no lleva fichas. Dragones que se activan entre sí, limpiezas que cuentan los de la mano, y Bloodlust y Earthen Drake para cerrar.",
+    "core": ["BRMA17_7", "DRG_257", "EDR_844", "ONY_004", "CFM_806", "CS2_046", "CATA_999", "TOY_714", "DRG_307", "BRM_034", "KAR_033"],
+    "deck": [
+     {"id": "AT_116", "name": "Wyrmrest Agent", "count": 2},
+     {"id": "BRMA17_7", "name": "Chromatic Prototype", "count": 2},
+     {"id": "CORE_KAR_062", "name": "Netherspite Historian", "count": 2},
+     {"id": "DRG_081", "name": "Scalerider", "count": 2},
+     {"id": "DRG_307", "name": "Breath of the Infinite", "count": 2},
+     {"id": "RLK_915", "name": "Amber Whelp", "count": 2},
+     {"id": "TOY_714", "name": "Fly Off the Shelves", "count": 2},
+     {"id": "DRG_257", "name": "Frizz Kindleroost", "count": 1},
+     {"id": "BRM_034", "name": "Blackwing Corruptor", "count": 2},
+     {"id": "CATA_999", "name": "Earthen Drake", "count": 2},
+     {"id": "CFM_605", "name": "Drakonid Operative", "count": 1},
+     {"id": "CFM_662", "name": "Dragonfire Potion", "count": 1},
+     {"id": "CS2_046", "name": "Bloodlust", "count": 2},
+     {"id": "FP1_030", "name": "Loatheb", "count": 1},
+     {"id": "CFM_806", "name": "Wrathion", "count": 1},
+     {"id": "KAR_033", "name": "Book Wyrm", "count": 1},
+     {"id": "EDR_844", "name": "Naralex, Herald of the Flights", "count": 1},
+     {"id": "TRL_569", "name": "Crowd Roaster", "count": 1},
+     {"id": "DRG_213", "name": "Twin Tyrant", "count": 1},
+     {"id": "ONY_004", "name": "Raid Boss Onyxia", "count": 1}
+    ]
+   },
+   "captain-hooktusk-pirates-mark": {
+    "plan": "Piratas con Grito que se disparan dos veces: el arma llega a 3 de Ataque (Swarthy Swordshiner) y Luckydo Buccaneer sale enorme. Ocho legendarios para Disks of Legend; Sylvanas y Goliath dan vuelta una mesa, Smite y Hooktusk cierran.",
+    "core": ["TRL_126", "DED_006", "TOY_511", "NEW1_024", "DED_510", "MAW_033", "DED_525", "GVG_110", "CFM_342", "VAC_701", "CORE_NEW1_027", "BRM_008"],
+    "deck": [
+     {"id": "TOY_516", "name": "Bargain Bin Buccaneer", "count": 2},
+     {"id": "CORE_NEW1_027", "name": "Southsea Captain", "count": 2},
+     {"id": "TRL_071", "name": "Bloodsail Howler", "count": 2},
+     {"id": "VAC_701", "name": "Swarthy Swordshiner", "count": 2},
+     {"id": "TSC_085", "name": "Cutlass Courier", "count": 2},
+     {"id": "LOOT_033", "name": "Cavern Shinyfinder", "count": 1},
+     {"id": "TRL_124", "name": "Raiding Party", "count": 1},
+     {"id": "ICC_850", "name": "Shadowblade", "count": 2},
+     {"id": "DED_510", "name": "Edwin, Defias Kingpin", "count": 1},
+     {"id": "CFM_651", "name": "Naga Corsair", "count": 2},
+     {"id": "BAR_316", "name": "Oil Rig Ambusher", "count": 2},
+     {"id": "TOY_511", "name": "Shoplifter Goldbeard", "count": 1},
+     {"id": "NEW1_024", "name": "Captain Greenskin", "count": 1},
+     {"id": "BRM_008", "name": "Dark Iron Skulker", "count": 2},
+     {"id": "CFM_342", "name": "Luckydo Buccaneer", "count": 2},
+     {"id": "MAW_033", "name": "Sylvanas, the Accused", "count": 1},
+     {"id": "DED_006", "name": "Mr. Smite", "count": 1},
+     {"id": "GVG_110", "name": "Dr. Boom", "count": 1},
+     {"id": "TRL_126", "name": "Captain Hooktusk", "count": 1},
+     {"id": "DED_525", "name": "Goliath, Sneed's Masterpiece", "count": 1}
+    ]
+   },
+   "azari-the-devourer": {
+    "plan": "Su poder come la carta de arriba de su propio mazo y pega su costo: el mazo es caro y no lleva robo, que lo vacía antes. Demonios grandes antes de tiempo: el Scepter los deja en (5), Voidcaller y Possessed Lackey sacan dos con Totem of the Dead, Archwitch Willow otros dos, y Rocket Backpacks los hace pegar al salir. Imp Gang Stooge pone dos demonios de (8) abajo del mazo. Nada que le pegue a él.",
+    "core": ["GVG_021", "LOOT_368", "EDR_486", "CORE_SCH_181", "FP1_022", "LOOT_306", "BT_728", "DMF_533", "ICC_075", "JAIL_399"],
+    "deck": [
+     {"id": "BOT_443", "name": "Void Analyst", "count": 2},
+     {"id": "BRM_006", "name": "Imp Gang Boss", "count": 2},
+     {"id": "GDB_132", "name": "Relentless Wrathguard", "count": 2},
+     {"id": "AV_309", "name": "Piggyback Imp", "count": 2},
+     {"id": "JAIL_399", "name": "Imp Gang Stooge", "count": 2},
+     {"id": "FP1_022", "name": "Voidcaller", "count": 2},
+     {"id": "BT_728", "name": "Disguised Wanderer", "count": 2},
+     {"id": "FIR_924", "name": "Shadowflame Stalker", "count": 2},
+     {"id": "LOOT_306", "name": "Possessed Lackey", "count": 2},
+     {"id": "ICC_075", "name": "Despicable Dreadlord", "count": 2},
+     {"id": "SW_086", "name": "Shady Bartender", "count": 1},
+     {"id": "EX1_320", "name": "Bane of Doom", "count": 2},
+     {"id": "DMF_533", "name": "Ring Matron", "count": 2},
+     {"id": "EX1_614", "name": "Illidan Stormrage", "count": 1},
+     {"id": "CORE_SCH_181", "name": "Archwitch Willow", "count": 1},
+     {"id": "EDR_486", "name": "Scorching Observer", "count": 1},
+     {"id": "GVG_021", "name": "Mal'Ganis", "count": 1},
+     {"id": "LOOT_368", "name": "Voidlord", "count": 1}
+    ]
+   }
+  },
+  "swaps": {
+   "prince-malchezaar": [
+    {"out": "CORE_EX1_319", "in": "ICC_075", "count": 2},
+    {"out": "CS2_057", "in": "CFM_751", "count": 1},
+    {"out": "CORE_EX1_302", "in": "GDB_145", "count": 1}
+   ],
+   "general-husam": [
+    {"out": "RLK_117", "in": "CORE_OG_149", "count": 2},
+    {"out": "TRL_232", "in": "UNG_933", "count": 1},
+    {"out": "UNG_087", "in": "DINO_401", "count": 1},
+    {"out": "UNG_079", "in": "CORE_EX1_414", "count": 1}
+   ]
+  },
+  "ownRelics": {
+   "about": "La reliquia propia que un jefe cambia en Madness (el usuario, 26/12: ningún jefe con Scroll of Nonsense); Balance conserva la de relics.json.",
+   "bosses": {"lava-filled-chamber": {"out": "ULDA_117", "in": "LOOTA_825", "name": "Robe of the Magi"}}
+  },
+  "fixedRelics": {
+   "about": "Aprobado el 26/12 (el usuario). Con 'on' en true, cada jefe final lleva siempre sus 3 pasivas de 'bosses' (dos que se potencian y una que cubre lo que le falta) y 'drawn' sorteadas como siempre (treasureSuit, menos las de 'notDrawn': solo suman +1/+1), en lugar de las 8 sorteadas; su reliquia propia sigue aparte: 7 en total, tantas como el jugador. Un jefe puede tener su propio 'drawn' y su propio 'notDrawn', que se suma al de todos. Las reglas de siempre valen también para las fijas (withheld, de clase, sustain, swarm, RunDeathrattleLoops); solo se saltean la de no repetir una de la run, como la reliquia propia. finals.py lo pasa a finalFight.treasures.",
+   "on": true,
+   "drawn": 3,
+   "notDrawn": [{"id": "PVPDR_SW_Passive_04", "name": "Meek Mastery"}, {"id": "LOOTA_828", "name": "Captured Flag"}],
+   "bosses": {
+    "the-lich-king": {
+     "why": "Los Últimos alientos reviven y se disparan dos veces: más Cadáveres para sus remates. Rocket Backpacks es el tempo: el Ghoul de cada turno choca al salir, muere y deja lugar.",
+     "relics": [{"id": "ULDA_005", "name": "Mummy Magic"}, {"id": "LOOTA_845", "name": "Totem of the Dead"}, {"id": "DALA_731", "name": "Rocket Backpacks"}]
+    },
+    "ragnaros-the-firelord": {
+     "why": "18 de sus cartas son Gritos de batalla: se disparan dos veces y roban. Disks of Legend duplica a Ragnaros, Geddon y Therazane: es su remate.",
+     "relics": [{"id": "LOOTA_846", "name": "Battle Totem"}, {"id": "ULDA_014", "name": "Disks of Legend"}, {"id": "PVPDR_BAR_Passive01", "name": "Rally the Troops"}]
+    },
+    "nefarian": {
+     "why": "Dragones con Grito de batalla: más baratos y dobles. Rally es el robo.",
+     "relics": [{"id": "PVPDR_SCH_Passive20", "name": "Dragon Affinity"}, {"id": "LOOTA_846", "name": "Battle Totem"}, {"id": "PVPDR_BAR_Passive01", "name": "Rally the Troops"}]
+    },
+    "prince-malchezaar": {
+     "why": "El Abyssal 6/6 de cada turno pega en el acto. Sus 9 cartas con Provocar cuestan (2) menos y también salen pegando. Small Backpacks es el robo.",
+     "relics": [{"id": "DALA_731", "name": "Rocket Backpacks"}, {"id": "PVPDR_BAR_Passive05", "name": "Endurance Training"}, {"id": "LOOTA_804", "name": "Small Backpacks"}]
+    },
+    "general-husam": {
+     "why": "Su poder da Embestida, así que Special Delivery copia siempre; la copia sale con 1 de vida, herida, y Scarred Veterans le suma 2 de Ataque. Small Backpacks es el robo.",
+     "relics": [{"id": "PVPDR_BAR_Passive11", "name": "Special Delivery"}, {"id": "DALA_907", "name": "Scarred Veterans"}, {"id": "LOOTA_804", "name": "Small Backpacks"}]
+    },
+    "captain-hooktusk-pirates-mark": {
+     "why": "Piratas con Grito de batalla: más baratos y dobles. Disks of Legend duplica a sus 8 legendarios, Hooktusk entre ellos.",
+     "relics": [{"id": "PVPDR_BAR_Passive02", "name": "All Together Now"}, {"id": "LOOTA_846", "name": "Battle Totem"}, {"id": "ULDA_014", "name": "Disks of Legend"}]
+    },
+    "azari-the-devourer": {
+     "notDrawn": [{"id": "LOOTA_804", "name": "Small Backpacks"}, {"id": "DALA_747", "name": "Elixir of Vim"}, {"id": "PVPDR_BAR_Passive01", "name": "Rally the Troops"}],
+     "why": "Con su Scepter of Summoning los demonios grandes salen temprano y pegan en el acto; Voidcaller saca dos de la mano y Voidlord deja seis Voidwalkers. Elixir of Vigor repone el mazo que su poder se come; por lo mismo, ninguna reliquia de robo.",
+     "relics": [{"id": "DALA_731", "name": "Rocket Backpacks"}, {"id": "LOOTA_845", "name": "Totem of the Dead"}, {"id": "DALA_746", "name": "Elixir of Vigor"}]
+    }
+   }
+  },
+  "finalFight": {
+   "about": "bossHand: cartas de tesoro que el jefe final suma a su mano después del mulligan. 'always' van siempre y primero; 'draw' es cuántas salen de 'pool', sin repetir, sorteadas por la semilla de la run y el jefe. 'fromTurn': no se puede jugar antes de ese turno suyo. 'notBoss' y 'notWith': nunca para ese jefe, ni junto a esa reliquia. Lo que no entra en la mano (Small Backpacks) va arriba del mazo. ownChrono: el jefe final tiene su Chrono Event aunque la run ya haya usado los suyos ('chronos'), con los mismos criterios.",
+   "ownChrono": true,
+   "bossHand": {
+    "always": [
+     {"id": "LOOTA_806", "name": "Wand of Disintegration", "fromTurn": 3}
+    ],
+    "draw": 3,
+    "pool": [
+     {"id": "LOOTA_843", "name": "THE CANDLE"},
+     {"id": "LOOTA_827", "name": "Embers of Ragnaros", "fromTurn": 4, "notWith": ["GILA_913"]},
+     {"id": "LOOTA_838", "name": "Dr. Boom's Boombox"},
+     {"id": "DALA_721", "name": "Mirror Legion"},
+     {"id": "LOOTA_813", "name": "Magic Mirror"},
+     {"id": "LOOTA_837", "name": "Horn of Cenarius", "fromTurn": 3},
+     {"id": "LOOTA_840", "name": "Wax Rager", "fromTurn": 3, "notWith": ["LOOTA_845"]},
+     {"id": "LOOT_998l", "name": "Wondrous Wand"},
+     {"id": "LOOTA_823", "name": "Bag of Stuffing", "notBoss": ["azari-the-devourer"]},
+     {"id": "LOOTA_819", "name": "Archmage Staff", "notBoss": ["captain-hooktusk-pirates-mark"]},
+     {"id": "LOOTA_841", "name": "Portable Forge"},
+     {"id": "LOOTA_821", "name": "Vorpal Dagger"},
+     {"id": "LOOTA_811", "name": "Orb of Destruction"}
+    ]
+   }
+  }
+ },
  "bosses": [
   {
    "id": "the-lich-king",

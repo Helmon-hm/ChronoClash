@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using SabberStoneCore.CardSets.Client.Adventures.DungeonRun;
 using SabberStoneCore.Enums;
 using SabberStoneCore.Model;
 
@@ -17,7 +18,7 @@ namespace SabberStoneCore.Loader
         // Far above any client card number. Append only: an id keeps its number for good.
         public const int FirstAssetId = 900_000_000;
 
-        private static readonly (string Id, CardType Type)[] Definitions = {
+        private static readonly (string Id, CardType Type)[] Definitions = new (string Id, CardType Type)[] {
             // Duels passive treasures (remix/treasures/passives-inventory.md, "Duels"), each with its player enchantment, then its other enchantments.
             ("PVPDR_SCH_Passive11", CardType.SPELL), ("PVPDR_SCH_Passive11e1", CardType.ENCHANTMENT), ("PVPDR_SCH_Passive11e2", CardType.ENCHANTMENT),
             ("PVPDR_SCH_Passive39", CardType.SPELL), ("PVPDR_SCH_Passive39e", CardType.ENCHANTMENT), ("PVPDR_SCH_Passive39e2", CardType.ENCHANTMENT),
@@ -92,7 +93,8 @@ namespace SabberStoneCore.Loader
             // remix 9.2, the Druid relics Jade Reflection and Ancient Bark (RemixRelics902.cs), and Overtime's enchantment.
             ("PVPDR_AV_Passive35", CardType.SPELL), ("PVPDR_AV_Passive35e1", CardType.ENCHANTMENT),
             ("PVPDR_AV_Passive08", CardType.SPELL), ("PVPDR_AV_Passive08e1", CardType.ENCHANTMENT), ("PVPDR_AV_Passive21e1", CardType.ENCHANTMENT),
-        };
+        // Later ones, listed with their effects.
+        }.Concat(DuelsPassives.CodeCards).Concat(RemixTreasures.CodeCards015).ToArray();
 
         private static readonly Dictionary<string, int> ByIdMap =
             Definitions.Select((d, i) => (d.Id, AssetId: FirstAssetId + i)).ToDictionary(d => d.Id, d => d.AssetId, StringComparer.Ordinal);

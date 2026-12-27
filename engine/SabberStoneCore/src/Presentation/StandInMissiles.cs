@@ -24,8 +24,9 @@ namespace SabberStoneCore.Presentation
             Arrow = "ReuseFX_Generic_Missile_Arrow_Super_Simultaneous:bbd7f9a5ebabd8e45b0a22cb4446f1d9",
             Blow = "ReuseFX_Physical_Missile_Generic_Super_Simultaneous:6ff0a03c3b353254d887e154c0f94e33";
 
-        // Armor: the client's shared shield on the hero, the one Master Scheme and Mountainfire Armor use.
-        internal const string Shield = "ReuseFX_Physical_BuffImpact_Armor_Super_SourceHero:bf7e3e26888c9d94894b6d54a3ac6ba6";
+        // Armor: the one Armor Up! and Shield Block play (0.1.5, the user: it has to be the traditional Armor animation). The client also starts
+        // it as a sub-spell for Defend the Squirrels, under a name of its own.
+        internal const string Shield = "Generic_Untargeted_FX:1704ef60ef2adca459261f1d6aa8353f";
 
         // Stats on a minion: the client's shared impacts, which land on the minions themselves.
         private static readonly Dictionary<string, string> Buffs = new Dictionary<string, string> {

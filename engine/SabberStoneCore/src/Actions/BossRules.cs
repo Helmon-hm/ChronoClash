@@ -28,10 +28,11 @@ namespace SabberStoneCore.Actions
         // and PartnerDown is set once he has been defeated. Private: never sent to the client.
         private const GameTag PartnerDamage = (GameTag)34700, PartnerArmor = (GameTag)34701, PartnerDown = (GameTag)34702;
         // 34703: RunProgressRules.Progress (the run's defeated bosses, on the player). 34704: RunBlessingRules.FirstMinionShield. 34705-34708
-        // and 34712 (remix 8.37, ManaBehind): RunBossTempoRules. 34713-34714 (remix 8.52): RunProgressRules' Hero Power discount.
+        // and 34712 (remix 8.37, ManaBehind): RunBossTempoRules. 34713-34714 (remix 8.52) and 34726-34727: RunProgressRules' Hero Power discounts.
         // 34715-34719 (remix 9.13): RunChronoRules. 34720-34723: RunCompanionRules. 34724-34725: RunReinforcementRules.
+        // 34728: RunHeldCardRules (on a card).
         public static bool IsInternalTag(GameTag tag) => (int)tag >= 34700 && (int)tag <= 34708 || tag == RunBossTempoRules.ManaBehind
-            || RunProgressRules.IsInternalTag(tag) || RunChronoRules.IsInternalTag(tag) || RunCompanionRules.IsInternalTag(tag) || RunReinforcementRules.IsInternalTag(tag) || Model.Rewind.TimeResetRules.IsInternalTag(tag);
+            || RunProgressRules.IsInternalTag(tag) || RunChronoRules.IsInternalTag(tag) || RunCompanionRules.IsInternalTag(tag) || RunReinforcementRules.IsInternalTag(tag) || RunHeldCardRules.IsInternalTag(tag) || Model.Rewind.TimeResetRules.IsInternalTag(tag);
 
         // The hero plays no cards before its Nth turn (A. F. Kay: none before her sixth; Tad: never).
         internal static void HoldCardsUntilTurn(Card hero, int turn) => HoldUntilTurn[hero.AssetId] = turn;

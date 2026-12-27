@@ -368,6 +368,11 @@ namespace SabberStoneCore.Config
 		[field: NonSerialized]
 		public IReadOnlyList<Card> Player2StartingHandCards { get; set; }
 
+		/// <summary>Cards of Player 2's starting hand it cannot play before a turn of its own: card id -> that turn (a run's final
+		/// boss, RunHeldCardRules); null = none.</summary>
+		[field: NonSerialized]
+		public IReadOnlyDictionary<string, int> Player2StartingHandFromTurn { get; set; }
+
 		/// <summary>Bosses Player 1 has defeated in its run before this fight: the count its run-scaled cards use (Dungeon
 		/// Run's "for each Boss you've defeated this run").</summary>
 		[field: NonSerialized]

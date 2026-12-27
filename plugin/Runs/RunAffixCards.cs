@@ -9,7 +9,7 @@ using EngineCards = SabberStoneCore.Model.Cards;
 
 // The engine's answers for run affixes (SabberStoneCore.Actions.RunAffixes), and the run deck as the engine plays it: every
 // copy of an affixed card id is the one variant card. Builds against a prebuilt engine have no affixes.
-public sealed class RunAffixCards : IRunAffixCards, IRunCardClasses, IRunClassMechanics, IRunCardRarity, IRunCardDeckClass, IRunCardNames, IRunHeroPowers, IRunCardCompanions
+public sealed class RunAffixCards : IRunAffixCards, IRunCardClasses, IRunClassMechanics, IRunCardRarity, IRunCardDeckClass, IRunCardNames, IRunHeroPowers, IRunCardCompanions, IRunCardQuests
 {
     public static readonly RunAffixCards Engine = new RunAffixCards();
 
@@ -47,6 +47,8 @@ public sealed class RunAffixCards : IRunAffixCards, IRunCardClasses, IRunClassMe
     }
 
     public int CostOf(string cardId) => Find(cardId)?.Cost ?? 0;
+
+    public bool IsQuest(string cardId) => Find(cardId) is EngineCard card && (card.IsQuest || card[QuestRules.QuestlineTag] != 0);
 
     public IReadOnlyList<string> CompanionsOf(string cardId) => FabledRules.Bundle(cardId);
 

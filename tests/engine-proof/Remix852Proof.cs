@@ -43,7 +43,8 @@ internal static class Remix852Proof
         foreach (string id in ids) Stored(p, id);
     }
 
-    // The run's Hero Power discount is the player's: every power they get costs less, once, and never below (1).
+    // The run's Hero Power discount is the player's: every power they get costs less, once, and never below (1) by itself. Since 0.1.5
+    // Justicar's Ring takes it to (0) from there (remix-015-hero-power-cost).
     [GroupProof("remix-852-hero-power-discount")]
     internal static void HeroPowerDiscount()
     {
@@ -69,7 +70,7 @@ internal static class Remix852Proof
         Ok(game.Player2.Hero.HeroPower.Cost == 2, "the boss never has it");
         var second = BasicHeroPowerRules.InstallSecondary(p, p.Hero, "CS2_083b");
         Ok(second != null && second.Cost == 1, "a second power costs (1) too");
-        foreach (var tag in new[] { (GameTag)34713, (GameTag)34714 }) Ok(BossRules.IsInternalTag(tag), tag + " is never sent");
+        foreach (var tag in new[] { (GameTag)34713, (GameTag)34714, (GameTag)34726, (GameTag)34727 }) Ok(BossRules.IsInternalTag(tag), tag + " is never sent");
     }
 
     // Invoke upgrades Galakrond wherever the player has it: in the hand and in the deck, for the five classes.

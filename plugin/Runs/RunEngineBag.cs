@@ -342,7 +342,7 @@ public sealed partial class RunEngine
 
     // A relic that would do nothing: the deck has none of what it asks for (a Starship's discount without Starships).
     public bool IdleRelic(RunState state, string relic) => Definition.Relics.Suits.TryGetValue(relic, out RunRelicSuit suit)
-        && suit.Must && !suit.Always.Contains(state.Class) && SuitCount(state, suit) == 0;
+        && suit.Must && !suit.Always.Contains(state.Class) && !suit.With.Any(state.Passives.Contains) && SuitCount(state, suit) == 0;
 
     private void NoteRelics(RunState state, RunOffer offer, RunOption taken)
     {

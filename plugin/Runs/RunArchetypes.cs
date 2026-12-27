@@ -371,7 +371,8 @@ public sealed class RunCardMatch
 
 public sealed class RunCardRule
 {
-    public IReadOnlyList<string> Cards = new string[0], Tags = new string[0];
+    // NotCards (0.1.5): cards the rule never takes (make_remix.py's bodies_only: a minion that only brings big ones is no big body).
+    public IReadOnlyList<string> Cards = new string[0], NotCards = new string[0], Tags = new string[0];
     public Regex Text, Name;
     public string Keyword, Type, Parity;
     public IReadOnlyList<int> Costs = new int[0];
@@ -379,7 +380,7 @@ public sealed class RunCardRule
     // Key rules only (RunCardMatch.Holders): how many deck cards of the rule it takes.
     public int Min = 1;
 
-    private static readonly string[] Fields = { "min", "cards", "tags", "text", "name", "keyword", "type", "costs", "parity", "fresh", "ownTags" };
+    private static readonly string[] Fields = { "min", "cards", "notCards", "tags", "text", "name", "keyword", "type", "costs", "parity", "fresh", "ownTags" };
     private static readonly Regex Markup = new Regex("<[^>]*>|[\\[\\]$#@_]");
 
     internal static RunCardRule Parse(IDictionary<string, object> row, string what)
@@ -393,7 +394,7 @@ public sealed class RunCardRule
             catch (ArgumentException error) { throw new InvalidDataException(what + "." + key + ": " + error.Message); }
         }
         var rule = new RunCardRule {
-            Cards = NpcWorldJson.Strings(row, "cards"), Tags = NpcWorldJson.Strings(row, "tags"), Text = Pattern("text"), Name = Pattern("name"),
+            Cards = NpcWorldJson.Strings(row, "cards"), NotCards = NpcWorldJson.Strings(row, "notCards"), Tags = NpcWorldJson.Strings(row, "tags"), Text = Pattern("text"), Name = Pattern("name"),
             Keyword = row.ContainsKey("keyword") ? NpcWorldJson.Text(row, "keyword") : null,
             Type = row.ContainsKey("type") ? NpcWorldJson.Text(row, "type") : null,
             Parity = row.ContainsKey("parity") ? NpcWorldJson.Text(row, "parity") : null,
@@ -415,7 +416,7 @@ public sealed class RunCardRule
     // type, cost) does not hold.
     public bool Matches(RunArchetypes archetypes, IRunAffixCards cards, string card, IReadOnlyCollection<string> deck, IReadOnlyCollection<string> ownTags)
     {
-        if (Cards.Count > 0 && !Cards.Contains(card)) return false;
+        if (Cards.Count > 0 && !Cards.Contains(card) || NotCards.Contains(card)) return false;
         var tags = archetypes.TagsOf(card);
         if (Tags.Count > 0 && !Tags.Any(tags.Contains)) return false;
         if (OwnTags && (ownTags == null || !tags.Any(ownTags.Contains))) return false;

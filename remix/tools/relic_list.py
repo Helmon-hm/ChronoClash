@@ -33,6 +33,8 @@ def load(path=RELICS):
             sys.exit(str(path) + ": " + r["id"] + ": clase desconocida " + ", ".join(bad))
         if r["kind"] == "active" and r.get("classes"):
             sys.exit(str(path) + ": " + r["id"] + ": las activas son todas neutrales")
+        if r.get("bossOnly") and (r["kind"] != "passive" or r.get("classes")):
+            sys.exit(str(path) + ": " + r["id"] + ": bossOnly es para una pasiva neutral (los jefes no llevan reliquias de clase)")
     for row in data["odds"]:
         total = sum(row.get(k, 0) for k in RARITIES)
         if total != 100:
@@ -77,7 +79,9 @@ def apply_relic_list(run, available, path=RELICS):
     if "doubleStartingHealth" in treasures:
         treasures["doubleStartingHealth"] = [t for t in treasures["doubleStartingHealth"] if t in passive]
     classes = {r["id"]: r["classes"] for r in relics if r.get("classes")}
-    neutral = [t for t in passive if t not in classes]
+    # bossOnly: queda en "passive", de donde sortean los jefes, pero en el pool de ninguna clase (lo que se le ofrece al jugador).
+    boss_only = {r["id"] for r in relics if r.get("bossOnly")}
+    neutral = [t for t in passive if t not in classes and t not in boss_only]
     treasures["passiveByClass"] = {c["class"]: neutral + [t for t in passive if c["class"] in classes.get(t, [])]
                                    for c in run["classes"]}
     treasures["rarity"] = {r["id"]: r["rarity"] for r in relics}

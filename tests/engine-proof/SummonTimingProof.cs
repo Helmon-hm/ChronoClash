@@ -220,11 +220,11 @@ internal static class SummonTimingProof
 
     internal static IEnumerable<Trigger> Triggers(Trigger trigger) => AttackTriggerSweepProof.Triggers(trigger);
 
-    // Reactors that act at most N times a turn: Everlasting Devotion (TRLA_805e, the remix's treasure) copies two summons a turn.
+    // Reactors that act at most N times a turn: Everlasting Devotion (TRLA_805e, the remix's treasure) copies two summons a turn, Illidari Banner (DALA_BOSS_52ex, 0.1.5) one.
     // TRLA_801e2 is War Echoes (RemixRelics.cs): 5 a turn, and the Battlecry it triggers can kill the next summon (an echoed
     // Elven Archer shoots the other resummoned 1/1), so its count depends on the target; its own group counts it.
     // TOY_512e (Coveted Crystals) and REV_955e (Stewart the Steward) wait for one summon and are then spent.
-    private static readonly HashSet<string> PerTurnLimited = new(StringComparer.Ordinal) { "TRLA_805e", "TRLA_801e2", "TOY_512e", "REV_955e",
+    private static readonly HashSet<string> PerTurnLimited = new(StringComparer.Ordinal) { "DALA_BOSS_52ex", "TRLA_805e", "TRLA_801e2", "TOY_512e", "REV_955e",
         // VAC_531 (Bayfin Bodybuilder) kills the sweep's own carriers as they arrive, so their deaths never happen;
         // its Deathrattle-summon case is proved in BehaviorProof.
         "VAC_531" };

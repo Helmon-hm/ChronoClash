@@ -61,6 +61,17 @@ internal static class RunMapHoverTests
         Check(On(1800, 540).Right < 1730 && On(100, 540).Left > 170, "at an edge it goes to the side with room");
         Check(On(1200, 1040).Top <= 1080 && On(1200, 40).Bottom >= 0 && On(1200, 40).Left > 1270, "at the top and bottom rows it slides to stay on the screen, still beside the coin");
 
+        // The user, 26/12, from his log (3440x1440): the left coins have no room on their left, and their card went two rows away.
+        ScreenBox his = new ScreenBox(837, 17, 1757, 1405);
+        float[] rows = { 318, 715, 1112 };
+        var all = rows.SelectMany(y => new[] { new ScreenBox(1085, y, 212, 211), new ScreenBox(1625, y, 212, 211) }).ToList();
+        foreach (ScreenBox one in all)
+        {
+            ScreenBox at = RunMapHover.Place(one, his, 377f / 563f, new[] { new ScreenBox(17, 129, 392, 1203) }, all.Where(b => b.X != one.X || b.Y != one.Y));
+            Check(at.Inside(his) && at.Bottom <= one.CenterY && at.Top >= one.CenterY && at.Left > one.Right && at.Left - one.Right < 30
+                && at.H >= his.H * RunMapHover.High * .79f && all.All(b => RunMapHover.Overlap(at, b) < 1f), "his " + one + ": beside its coin, over no other " + at);
+        }
+
         ScreenBox sized = RunMapHover.Coin(500, 500, new[] { new ScreenBox(440, 440, 120, 120), new ScreenBox(0, 0, 1920, 1080), new ScreenBox(480, 480, 60, 60), new ScreenBox(700, 440, 120, 120) }, map);
         Check(sized.X == 440 && sized.W == 120, "the coin is its largest part of a coin's size, not a line's or another's");
         ScreenBox guessed = RunMapHover.Coin(500, 500, new ScreenBox[0], map);

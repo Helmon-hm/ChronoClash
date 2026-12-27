@@ -14,6 +14,7 @@ using SabberStoneCore.Triggers;
 using static SabberStoneCore.CardSets.Client.Adventures.DungeonRun.DalaranHeistTreasures;
 using static SabberStoneCore.CardSets.Client.Adventures.DungeonRun.DungeonRunTreasures;
 using RemixKit = SabberStoneCore.CardSets.Client.Sets.RemixKit;
+using EnchantmentEntity = SabberStoneCore.Model.Entities.Enchantment;
 
 namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
 {
@@ -256,10 +257,13 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
         // A random enemy minion effects can see or the enemy hero, alive; null when none.
         private static ICharacter RandomEnemy(Controller controller)
         {
-            var enemies = controller.Opponent.BoardZone.Interactable.Where(m => !m.ToBeDestroyed).Cast<ICharacter>()
-                .Append(controller.Opponent.Hero).Where(c => !c.ToBeDestroyed && c.Health > 0).ToList();
+            var enemies = LivingEnemies(controller);
             return enemies.Count == 0 ? null : enemies[DungeonRunCards.Pick(controller.Game, enemies.Count)];
         }
+
+        private static List<ICharacter> LivingEnemies(Controller controller) =>
+            controller.Opponent.BoardZone.Interactable.Where(m => !m.ToBeDestroyed).Cast<ICharacter>()
+                .Append(controller.Opponent.Hero).Where(c => !c.ToBeDestroyed && c.Health > 0).ToList();
 
         // Firekeeper's Idol: a Flame Elemental with +1 Attack and Rush that can attack at once (RemixKit.GainRush).
         internal static void FirekeeperElemental(Game game, Controller controller, IEntity source, IPlayable target, TaskStack stack)
@@ -327,15 +331,25 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
         // Explorer's Satchel (Generic.ChoicePick, a Discover that put its pick in the hand): a random other offer to the hand.
         internal static void Satchel(Controller controller, Choice choice, int chosen)
         {
-            var actor = Actor(controller, SatchelEnchant);
-            if (actor == null || choice.ChoiceAction != ChoiceAction.HAND || controller.HandZone.IsFull) return;
+            if (choice.ChoiceAction != ChoiceAction.HAND) return;
             var game = controller.Game;
             var others = choice.Choices.Where(id => id != chosen && game.IdEntityDic.ContainsKey(id)).ToList();
-            if (others.Count == 0) return;
-            var offer = game.IdEntityDic[others[DungeonRunCards.Pick(game, others.Count)]];
+            KeepOther(controller, Actor(controller, SatchelEnchant), others);
+            // Staking A Claim (RemixRelics015.cs): one more, on the first Discover of the turn.
+            if (Actor(controller, ClaimEnchant) is EnchantmentEntity claim && Left(claim, 1) && KeepOther(controller, claim, others)) Spend(claim, 1);
+        }
+
+        private static bool KeepOther(Controller controller, EnchantmentEntity actor, List<int> others)
+        {
+            if (actor == null || others.Count == 0 || controller.HandZone.IsFull) return false;
+            var game = controller.Game;
+            int at = DungeonRunCards.Pick(game, others.Count);
+            var offer = game.IdEntityDic[others[at]];
+            others.RemoveAt(at);
             var copy = Entity.FromCard(controller, offer.Card, new EntityData {
                 [GameTag.CREATOR] = actor.Id, [GameTag.DISPLAYED_CREATOR] = actor.Id });
             Generic.AddHandPhase(controller, copy);
+            return true;
         }
 
         private static void Mirror(Game game, Controller controller, IEntity source, IPlayable target, TaskStack stack)
