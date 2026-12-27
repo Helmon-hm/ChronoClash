@@ -63,8 +63,9 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
             register(46924, "LOOTA_818e", card => Enchantment(card, Effects.SetCost(1)));
 
             // Justicar's Ring: Your Hero Power costs (1) less, and nothing else (the user, twice: "debería ser cost 1 less y listo").
-            // The client's also upgrades it. Until 9.22 it was set to (1) or (0), until 0.1.3 it still upgraded the power.
-            register(46408, "LOOTA_802", card => Passive(card, s => Generic.AddEnchantmentBlock(s.Game, Cards.FromId("LOOTA_802e"), s, s.Controller.Hero.HeroPower)));
+            // The client's also upgrades it. Until 9.22 it was set to (1) or (0), until 0.1.3 it still upgraded the power. 0.1.5: it adds to the
+            // smithy's discount and follows the powers the player gets in the fight (RunProgressRules.PowerRing).
+            register(46408, "LOOTA_802", card => Passive(card, s => RunProgressRules.PowerRing(s, Cards.FromId("LOOTA_802e"))));
             register(47443, "LOOTA_802e", card => {
                 card.Power = new Power { Enchant = new Enchant(Effects.ReduceCost(1)) };
                 DungeonRunCards.Plain(card);

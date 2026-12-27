@@ -96,6 +96,7 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
             ApplyRelics899(register);
             ApplyRelics902(register);
             ApplyRelicsDhDk(register);
+            ApplyRelics015(register);
         }
 
         // A treasure whose effect is a controller aura of its own, kept on the set-aside treasure (Battle Totem's form).

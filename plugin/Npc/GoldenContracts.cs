@@ -232,12 +232,14 @@ public sealed class EvaluatorWeights
     public double BoardSpace { get; }
     public double BattlecrySetup { get; }
     public double Herald { get; }
+    // What each card in the rival's hand costs the position; 0 for every plan but a run boss's that can make it discard (RunBossPilot).
+    public double RivalCard { get; }
     public EvaluatorWeights(double ownLife, double enemyLife, double boardAttack, double boardHealth, double hand,
         double divineShield, double heldDragon, double warptoothSetup, double activeAura, double boardSpace,
-        double battlecrySetup, double herald)
+        double battlecrySetup, double herald, double rivalCard = 0)
     { OwnLife = ownLife; EnemyLife = enemyLife; BoardAttack = boardAttack; BoardHealth = boardHealth; Hand = hand;
       DivineShield = divineShield; HeldDragon = heldDragon; WarptoothSetup = warptoothSetup;
-      ActiveAura = activeAura; BoardSpace = boardSpace; BattlecrySetup = battlecrySetup; Herald = herald; }
+      ActiveAura = activeAura; BoardSpace = boardSpace; BattlecrySetup = battlecrySetup; Herald = herald; RivalCard = rivalCard; }
 }
 
 public sealed class DeckPlan

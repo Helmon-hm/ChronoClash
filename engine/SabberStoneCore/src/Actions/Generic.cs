@@ -577,6 +577,7 @@ namespace SabberStoneCore.Actions
                 if (p.Zone is HandZone) newCard = PayloadRules.CoinDefinition(p.Controller, newCard);
                 // A run card (SoloStone remix) that changes into one of its own forms in hand or deck keeps its affixes.
                 if (p.Zone is HandZone || p.Zone is DeckZone) newCard = RunAffixes.CarryOver(p.Card, newCard);
+                newCard = AllTypesRules.For(p.Controller, newCard);
                 if ((p is BoardObject || newCard.Type == CardType.LOCATION) &&
                     !(p.Zone is HandZone || p.Zone is DeckZone || p.Zone is BoardZone)) return p;
                 // Cross-type board transforms need replacement rules; refuse before changing either entity.

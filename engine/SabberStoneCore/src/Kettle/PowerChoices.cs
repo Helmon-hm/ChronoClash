@@ -37,7 +37,8 @@ namespace SabberStoneCore.Kettle
 	public class PowerEntityChoices
 	{
 
-		private static int _index = 1;
+		// Shared by every game of the process, and games may run on several threads: always taken atomically.
+		private static int _index;
 		public int Index { get; set; }
 
 		public ChoiceType ChoiceType { get; set; }
@@ -50,7 +51,7 @@ namespace SabberStoneCore.Kettle
 
 		public PowerEntityChoices(Game game)
 		{
-			Index = _index++;
+			Index = System.Threading.Interlocked.Increment(ref _index);
 			game.EntityChoicesMap.Add(Index, this);
 		}
 

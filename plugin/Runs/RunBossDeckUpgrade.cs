@@ -67,7 +67,7 @@ public sealed class RunBossDeckUpgrade
         var theme = Theme(definition, admission, boss.Deck, ThemeBuckets);
         if (theme.Count == 0) return null;
         var filler = new HashSet<string>(buckets.SelectMany(admission.Pool), StringComparer.Ordinal);
-        var kept = new HashSet<string>((core ?? new string[0]).Concat(boss.Board ?? new string[0]), StringComparer.Ordinal);
+        var kept = new HashSet<string>(Kept(cards, boss.Deck, core).Concat(boss.Board ?? new string[0]), StringComparer.Ordinal);
         // remix 9.21: no card that loops on its Deathrattle while the boss's Hero Power doubles them (RunDeathrattleLoops).
         bool doubled = RunDeathrattleLoops.Doubles(new[] { boss.HeroPower });
         var candidates = theme.SelectMany(admission.Pool).Distinct().Where(id => !deckIds.Contains(id) && admission.CanPlay(id) && cards.TypeOf(id) != null
@@ -112,6 +112,11 @@ public sealed class RunBossDeckUpgrade
         }
         return changed ? deck : null;
     }
+
+    // The cards no step may take from a boss's deck (the upgrade, RunBossPower.Shape, RunEngine.BossDeck): its Quests, then its core
+    // in order. A player met Thaddock the Thief without The Caverns Below.
+    internal static List<string> Kept(IRunAffixCards cards, IReadOnlyList<string> deck, IReadOnlyList<string> core) =>
+        deck.Where(id => (cards as IRunCardQuests)?.IsQuest(id) == true).Concat((core ?? new string[0]).Where(deck.Contains)).Distinct().ToList();
 
     // A boss deck's theme: the admitted buckets that list the most of its cards (their own lists, not a class pool's whole
     // class), of the class of the best one, `count` of them at most; empty when no bucket lists any. The class is the first

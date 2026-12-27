@@ -124,7 +124,7 @@ internal static class NativeRunMapPower
         if (room.Empty) room = new ScreenBox(0, 0, Screen.width, Screen.height);
         room = room.Inset(room.H * RunMapHover.Gap);
         ScreenBox text = withText ? TextBox(view) : default;
-        ScreenBox box = RunMapHover.Coin(at.x, at.y, Parts(view), room);
+        ScreenBox box = RunMapHover.Coin(at.x, at.y, Parts(view, coin), room);
 
         // A map's camera that does not draw the tooltip layer draws its Play button's.
         int layer = LayerMask.NameToLayer("Tooltip");
@@ -137,7 +137,7 @@ internal static class NativeRunMapPower
         it.position = view.ScreenToWorldPoint(new Vector3(room.CenterX, room.CenterY, NativeRunMapCounters.Near));
         ScreenBox got = Whole(view);
         if (got.Empty) throw new InvalidOperationException("the card draws nothing to measure");
-        ScreenBox want = RunMapHover.Place(box, room, got.W / got.H, new[] { text, NativeMatchTracker.MapPanel });
+        ScreenBox want = RunMapHover.Place(box, room, got.W / got.H, new[] { text, NativeMatchTracker.MapPanel }, Around(view, room));
         it.localScale = natural * RunVisitLayout.FitScale(got, want, "inside");
         got = Whole(view);
         Vector3 middle = view.WorldToScreenPoint(it.position);
@@ -162,10 +162,24 @@ internal static class NativeRunMapPower
         return whole;
     }
 
-    // What takes the coin's click, on screen: its colliders, but for its lines' and its text's.
-    private static IEnumerable<ScreenBox> Parts(Camera view)
+    // The other coins on the seen map.
+    private static List<ScreenBox> Around(Camera view, ScreenBox room)
     {
-        foreach (Collider part in coin.GetComponentsInChildren<Collider>(false))
+        var boxes = new List<ScreenBox>();
+        foreach (LettuceMapCoin other in UnityEngine.Object.FindObjectsOfType<LettuceMapCoin>())
+        {
+            if (other == coin || !other.gameObject.activeInHierarchy) continue;
+            Vector3 at = view.WorldToScreenPoint(other.transform.position);
+            ScreenBox box = RunMapHover.Coin(at.x, at.y, Parts(view, other), room);
+            if (RunMapHover.Overlap(box, room) > 0) boxes.Add(box);
+        }
+        return boxes;
+    }
+
+    // What takes the coin's click, on screen: its colliders, but for its lines' and its text's.
+    private static IEnumerable<ScreenBox> Parts(Camera view, LettuceMapCoin of)
+    {
+        foreach (Collider part in of.GetComponentsInChildren<Collider>(false))
         {
             if (!part.enabled || part.GetComponentInParent<LettuceMapLine>() != null || part.GetComponentInParent<TooltipPanel>() != null) continue;
             Rect? on = ProfileFormKit.ScreenRect(part.bounds, view);

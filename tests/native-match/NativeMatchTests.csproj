@@ -10,6 +10,7 @@
   <ItemGroup>
     <Compile Include="../shared/ClientTestInputs.cs" />
     <Compile Include="../../plugin/NativeStallClock.cs" Link="NativeStallClock.cs" />
+    <Compile Include="../../plugin/HiddenActorRules.cs" Link="HiddenActorRules.cs" />
     <Compile Include="../../plugin/ClientBridge.Reconnect.cs" />
     <Compile Include="../../plugin/BlockingDiagnostics.cs" />
     <Compile Include="../../plugin/NativeLocalReconnect.cs" Link="NativeLocalReconnect.cs" />

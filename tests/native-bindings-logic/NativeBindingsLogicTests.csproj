@@ -23,6 +23,7 @@
     <Compile Include="../../plugin/LoadingScreenRules.cs" Link="LoadingScreenRules.cs" />
     <Compile Include="../../plugin/CardFxSpeedRules.cs" Link="CardFxSpeedRules.cs" />
     <Compile Include="../../plugin/AlternateCostVisualRules.cs" Link="AlternateCostVisualRules.cs" />
+    <Compile Include="../../plugin/HiddenActorRules.cs" Link="HiddenActorRules.cs" />
     <Compile Include="../../plugin/HeroPowerInputRules.cs" Link="HeroPowerInputRules.cs" />
     <Compile Include="../../plugin/QuestRewardStallRules.cs" Link="QuestRewardStallRules.cs" />
     <Compile Include="../../plugin/TrackerSizing.cs" Link="TrackerSizing.cs" />

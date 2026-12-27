@@ -16,9 +16,9 @@ using System.Linq;
 //                 absent); with fewer of it left in the class pool, the rest of the slots draw by the round's odds;
 //   "guaranteedActiveSlotsAfterElite": 0  the same for the active treasure offer the elite pays (0: the plain odds).
 //   "suits": { "chance": 80, "passed": 40, "relics": { card id: { "match": [ RunCardRule, ... ], "share": 25, "must": true,
-//                 "always": [ CLASS ] } } }  (remix 8.68) what a passive treasure rewards. From 3 such cards and that share of the deck
+//                 "always": [ CLASS ], "with": [ card id ] } } }  (remix 8.68) what a passive treasure rewards. From 3 such cards and that share of the deck
 //                 on, an offer has one that suits it, `chance` times in 100 (`passed` after one was passed over); with "must" the
-//                 deck needs one such card for the treasure to be offered at all, but for the classes of "always".
+//                 deck needs one such card for the treasure to be offered at all, but for the classes of "always" and for whoever holds a treasure of "with".
 // An offer of passive or active treasures draws each option's rarity by the round's odds among the rarities that still have
 // a treasure to give (a rarity with none left gives its share to the others, in proportion), then a treasure of that rarity.
 // Without "rarity" the offers draw as before (every treasure the same). Pure model, no client or engine types.
@@ -167,7 +167,7 @@ public sealed class RunRelicRules
                 map[pair.Key] = new RunRelicSuit {
                     Match = RunCardMatch.Parse(entry.TryGetValue("match", out object match) ? match : null, what + ".match"),
                     Share = RunRemixOptions.Int(entry, "share", 0, 100, what), Must = NpcWorldJson.Boolean(entry, "must", false),
-                    Always = NpcWorldJson.Strings(entry, "always").ToList(),
+                    Always = NpcWorldJson.Strings(entry, "always").ToList(), With = NpcWorldJson.Strings(entry, "with").ToList(),
                 };
             }
             rules.Suits = map;
@@ -197,6 +197,8 @@ public sealed class RunRelicSuit
     public int Share;
     public bool Must;
     public IReadOnlyList<string> Always = new string[0];
+    // Relics that make use of this one: whoever holds one of them may be offered it whatever the deck.
+    public IReadOnlyList<string> With = new string[0];
 }
 
 public sealed class RunRelicOdds

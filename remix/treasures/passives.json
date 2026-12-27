@@ -228,6 +228,11 @@
    "name": "Meek Mastery"
   },
   {
+   "id": "PVPDR_SW_Passive_01",
+   "adventure": "Duels",
+   "name": "Party Replacement"
+  },
+  {
    "id": "PVPDR_BAR_Passive11",
    "adventure": "Duels",
    "name": "Special Delivery"

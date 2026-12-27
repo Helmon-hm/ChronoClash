@@ -118,7 +118,9 @@ namespace SabberStoneCore.Model.Entities
                 bool residence=_controller!=null && value!=null && !ReferenceEquals(_controller,value)
                     && this is IPlayable && Zone!=null && (Zone.Type==Enums.Zone.HAND || Zone.Type==Enums.Zone.DECK);
                 if(residence) Game.Facts.Residence((IPlayable)this,Zone.Type,false);
+                bool changed=_controller!=null && value!=null && !ReferenceEquals(_controller,value);
                 _controller=value;
+                if(changed && this is Minion minion) Actions.AllTypesRules.ChangedSides(minion);
                 if(residence) Game.Facts.Residence((IPlayable)this,Zone.Type,true);
             }
         }
@@ -377,7 +379,7 @@ namespace SabberStoneCore.Model.Entities
 					break;
 
 				case CardType.MINION:
-					Card minionDefinition = game.CardForHistoricalReplay(card);
+					Card minionDefinition = Actions.AllTypesRules.For(controller, game.CardForHistoricalReplay(card));
 					result = new Minion(in controller, in minionDefinition, in tags, in id);
 					break;
 

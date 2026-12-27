@@ -28,6 +28,8 @@ public sealed class RunEncounter
     // remix 8.19 ("bossPower", RunBossPower): the boss's extra starting hand, out of BossDeck (null for none), and the run's
     // passive treasures it starts with on top of BossRelics (null for none).
     public IReadOnlyList<string> BossHand, BossTreasures;
+    // "finalFight" (RunFinalFight): the cards of BossHand the boss cannot play before a turn of its own (card id -> turn); null: none.
+    public IReadOnlyDictionary<string, int> BossHandFromTurn;
     // remix 8.23 ("bossPower" manaSpread, refill, noHandDiscount): mana crystals the boss gets later (one at the start of each of its
     // own turns from the 3rd), what it holds in hand at most for the refill and how many cards it draws then, and the affixes of
     // its extra hand where they differ from BossAffixes. 0 / null: off.
@@ -261,8 +263,12 @@ public sealed partial class RunEngine
         var bossGolden = BossGolden(state, fought, core, bossDeck ?? fought.Deck, bossAffixes, GoldenCardsOff ? 0 : remix.BossGoldenAt(round));
         // remix 8.37: the run's final boss (its last round, never the optional fight before it) takes the final's extra treasures.
         bool finalBoss = state.Round == Definition.Rounds.Count && node != RunMapKind.Optional && node != RunMapKind.Elite;
+        RunFinalFight final = finalBoss ? remix.FinalFight : null;
+        IReadOnlyList<string> always = null;
+        final?.FixedTreasures.TryGetValue(boss.Id, out always);
         var treasures = power?.TakeTreasures(Definition, Admission, boss,
-            state.Passives.Concat(relics ?? new string[0]).Concat(bossRelics), round, state.Seed, finalBoss, bossDeck ?? fought.Deck);
+            state.Passives.Concat(relics ?? new string[0]).Concat(bossRelics).Concat(final?.NotDrawnFor(boss.Id) ?? new string[0]), round, state.Seed, finalBoss, bossDeck ?? fought.Deck,
+            always?.Where(id => !bossRelics.Contains(id)).ToList(), final?.DrawnFor(boss.Id) ?? 0);
         List<string> bossHand = null;
         if (power != null && power.HandAt(round) > 0)
         {
@@ -272,6 +278,9 @@ public sealed partial class RunEngine
                 bossRelics.Concat(treasures ?? new List<string>()));
             if (bossHand.Count > 0) bossDeck = rest;
         }
+        // The final boss's treasures ("finalFight", Madness) go first in its hand; BossDeck, their deck, never held them.
+        if (final != null)
+            bossHand = final.Hand(boss.Id, bossRelics.Concat(treasures ?? new List<string>()).ToList(), state.Seed, Admission.CanPlay).Concat(bossHand ?? new List<string>()).ToList();
         var handAffixes = power?.HandAffixes(AffixRules, Admission.AffixCards, bossHand, affixView, round, state.Seed, boss);
         return new RunEncounter {
             Boss = boss, Round = state.Round, PlayerHealth = PlayerHealth(state),
@@ -285,8 +294,10 @@ public sealed partial class RunEngine
             BossManaBehind = Definition.Round(round).BossManaBehind,
             BossRefillHand = power?.RefillHandAt(round) ?? 0, BossRefillCards = power?.RefillCardsAt(round) ?? 0,
             BossHandAffixes = handAffixes,
+            BossHandFromTurn = final?.FromTurn(bossHand),
             PlayerChronos = remix.Chronos?.Allows(state.Round, state.Remix.PlayerChronos) ?? false,
-            BossChronos = remix.Chronos?.Allows(state.Round, state.Remix.BossChronos) ?? false,
+            // The final boss of Madness has one of its own besides the run's (RunFinalFight.OwnChrono).
+            BossChronos = remix.Chronos != null && (final?.OwnChrono == true || remix.Chronos.Allows(state.Round, state.Remix.BossChronos)),
             PlayerCompanion = remix.Companions?.PlayerAt(state.Seed, state.Round), BossCompanion = remix.Companions?.BossAt(state.Seed, state.Round),
             PlayerReinforcement = remix.Reinforcements?.PlayerAt(state.Seed, state.Class, state.Round), BossReinforcement = remix.Reinforcements?.BossAt(state.Seed, fought.Hero, state.Round),
             BossHealthBonus = enhanced ? map.EnhancedHealthPercent : 0,
@@ -343,7 +354,7 @@ public sealed partial class RunEngine
     }
 
     // The deck the boss fights with: the round's number of cards (remix 8.90, "bossDeckSize"), or as many as the player's run deck when
-    // it holds more (remix 8.92); as many as the player's alone with "bossDeckMatch" (remix.8.3). Never more than its own. Its core cards first, then its affixed ones, then the rest drawn from
+    // it holds more (remix 8.92); as many as the player's alone with "bossDeckMatch" (remix.8.3). Never more than its own. Its Quests and core cards first, then its affixed ones, then the rest drawn from
     // the run's seed (no step of the run's sequence, so the bosses and offers stay the same), each from the cost tier the smaller
     // deck is shortest of, so it keeps the whole deck's curve (remix 8.90; before, the rest was any card). Null without an option
     // or when the whole deck fits: its own deck.
@@ -368,9 +379,14 @@ public sealed partial class RunEngine
                 if (wanted(rest[i])) { kept.Add(rest[i]); rest.RemoveAt(i); }
                 else i++;
         }
-        if (core != null) Keep(core.Contains);
-        foreach (string id in keep ?? new string[0])
+        // A core with more copies than the round's cards: one of each card first (its Quest, then in the core's order), and the other
+        // copies only after the board clears.
+        var own = RunBossDeckUpgrade.Kept(Admission.AffixCards, boss.Deck, core);
+        bool fits = boss.Deck.Count(own.Contains) <= size;
+        if (fits) Keep(own.Contains);
+        foreach (string id in (fits ? new List<string>() : own).Concat(keep ?? new string[0]))
             if (kept.Count < size && rest.Remove(id)) kept.Add(id);
+        if (!fits) Keep(own.Contains);
         if (affixes != null) Keep(affixes.ContainsKey);
         for (int i = rest.Count - 1; i > 0; i--) { int j = random.Next(i + 1); string s = rest[i]; rest[i] = rest[j]; rest[j] = s; }
         var missing = BossDeckCurve(boss.Deck, size);

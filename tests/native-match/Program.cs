@@ -111,6 +111,7 @@ internal static partial class Program
         if (args.Contains("--classic-profile-only")) { ClassicProfileProof(); return; }
         if (args.Contains("--classic-match-only")) { ClassicMatchProof(); return; }
         if (args.Contains("--local-reconnect-only")) { NativeMatch.ClockFreeBot = true; RubySanctumLocalTimeout(); return; }
+        if (args.Contains("--final-fight-only")) { NativeMatch.ClockFreeBot = true; FinalFightHand(); return; }
         if (args.Contains("--choice-timeout-only")) { NativeMatch.ClockFreeBot = true; TimedChoiceCompletionNative(); return; }
         if (args.Contains("--softlock-only")) { NativeMatch.ClockFreeBot = true; ForefatherGuessNative(); AnnouncerRewindDeathKnightNative(); ForefatherFromDiscoverNative(); ForefatherNpcGuessNative(); NpcGuessForcedPicksNative(); NpcGuessTwoHeldNative(); NpcGuessHeldThenHumanGuessNative(); GlimmerrootGuessNative(); TimedChoiceCompletionNative(); return; }
         if (args.Contains("--ledgerline-only")) { NativeMatch.ClockFreeBot = true; NpcWorldIntegrationTests.LedgerlineForefatherGuess(); return; }
@@ -139,6 +140,7 @@ internal static partial class Program
         if (args.Contains("--hero-skin-only")) { HeroSkinPresentationTests(); return; }
         if (args.Contains("--board-identity-only")) { NativeMatch.ClockFreeBot = true; BoardIdentityHistory(); return; }
         if (args.Contains("--rewind-presentation-only")) { RewindPresentationTags(); return; }
+        if (args.Contains("--rewind-set-aside-only")) { NativeMatch.ClockFreeBot = true; RewindSetAsideTaunt(); return; }
         if (args.Contains("--opposing-burn-rewind-only")) { NativeMatch.ClockFreeBot = true; RewindAfterOpposingBurn(); RewindAfterAttemptBurn(); return; }
         if (args.Contains("--announcer-rewind-only")) { NativeMatch.ClockFreeBot = true; AnnouncerRewindHistory(); return; }
         if (args.Contains("--hidden-hand-only")) { NativeMatch.ClockFreeBot = true; HiddenHandCardHistory(); return; }
@@ -211,6 +213,7 @@ internal static partial class Program
         PlayerTurnTimerTests();
         LossRewardParticipationNative();
         RewindPresentationTags();
+        RewindSetAsideTaunt();
         CoinFlipTests();
         DebugScenarioTests();
         SandboxStageNative();
@@ -294,6 +297,7 @@ internal static partial class Program
         HiddenHandCardHistory();
         OptionRefusalRecovery();
         ClientSync839();
+        FinalFightHand();
         HeroPowerReplacementContract();
         EnchantmentVisibilityHistory();
         BoardPositionContract();

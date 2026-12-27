@@ -63,7 +63,7 @@ class LocalizationCatalogTests(unittest.TestCase):
     def test_each_remix_treasure_has_chinese_text(self):
         source = json.loads(TREASURES.read_text(encoding='utf-8'))
         rows = source['passive'] + source['relics'] + source['bossCards']
-        self.assertEqual(len(rows), 9 + 65 + 9)
+        self.assertEqual(len(rows), 10 + 77 + 9)
         for row in rows:
             self.assertIn('zhCN', row['text'], row['id'])
             self.assertTrue(row['text']['zhCN'].strip(), row['id'])
@@ -76,7 +76,7 @@ class LocalizationCatalogTests(unittest.TestCase):
         loot = json.loads(LOOT.read_text(encoding='utf-8'))
         texts = {row['id']: row['text'] for section in ('passive', 'relics', 'bossCards') for row in source[section]}
         titles = {row['id']: row['title'] for row in source['relics']}
-        self.assertEqual(len(loot['relicFaces']), 62)
+        self.assertEqual(len(loot['relicFaces']), 75)
         self.assertEqual(len(loot['bossFaces']), 9)
         for face in loot['relicFaces']:
             self.assertEqual(face['text'], texts[face['id']], face['id'])

@@ -141,6 +141,14 @@ internal static class Program
         var raw = Obj(MiniJSON.Json.Deserialize(text));
         RunAdmission admission = RunAdmission.Evaluate(def, Playable, Labelled, ClassCards, RunAffixCards.Engine);
 
+        // --offers-only: Offers853's checks alone.
+        if (args.Contains("--offers-only"))
+        {
+            Offers853.Run(def, admission, (condition, message) => Check(condition, "offers-853", message));
+            foreach (var p in problems) Console.WriteLine("PROBLEM [" + p.Key + "] " + p.Value);
+            return problems.Count == 0 ? 0 : 1;
+        }
+
         // --balance-only: its check alone, with every boss's relics.
         bool only = args.Contains("--balance-only");
         RunDefinition balance = RunDefinition.Parse(File.ReadAllText(PathOf("variant", "balance.json")));
@@ -157,13 +165,21 @@ internal static class Program
         Treasures(def);
         Bosses(def, raw, admission);
         Finals(def, admission);
+        FinalFight.Run(def, admission, balance, RunAdmission.Evaluate(balance, Playable, Labelled, ClassCards, RunAffixCards.Engine), (condition, message) => Check(condition, "final-fight", message));
         BossRebalance(def, admission);
+        foreach (RunDefinition mode in new[] { def, balance })
+            BossCore.Run(mode, RunAdmission.Evaluate(mode, Playable, Labelled, ClassCards, RunAffixCards.Engine), id => Find(id) is EngineCard card && (card.IsQuest || card[QuestRules.QuestlineTag] != 0),
+                (condition, message) => Check(condition, "boss-core " + mode.Id, message));
         Archetypes847(def, admission);
         Archetypes848(def, admission);
         HeroPowers(def);
         Anomalies(def);
         RelicSets(raw);
         RelicList(def, raw, text, admission);
+        PlayerRelics015(def, admission);
+        ClassRelics015(def, admission);
+        PlayerRelics015(balance, RunAdmission.Evaluate(balance, Playable, Labelled, ClassCards, RunAffixCards.Engine));
+        ClassRelics015(balance, RunAdmission.Evaluate(balance, Playable, Labelled, ClassCards, RunAffixCards.Engine));
         Challenges(def);
         Lab(def, admission);
         Places(def, admission);
@@ -366,8 +382,8 @@ internal static class Program
         // remix 8.19 ("bossPower"): the curve fix from round 4, board clears, extra hand cards and the run's passive treasures.
         RunBossPower power = r8.BossPower;
         Check(power != null && power.CurveFixAt(4) && !power.CurveFixAt(3) && Steps(power.Comeback) == "4:1,6:2" && power.Hand.Count == 0
-            && Steps(power.Treasures) == "4:2,5:3,6:4,7:5,8:6", area,
-            "remix 8.19: bossPower is curve fix 4, comeback 4:1,6:2, no extra hand (remix 8.76); remix 8.37: treasures 4:2,5:3,6:4,7:5,8:6");
+            && Steps(power.Treasures) == "3:1,4:3,5:4,6:5,7:6", area,
+            "remix 8.19: bossPower is curve fix 4, comeback 4:1,6:2, no extra hand (remix 8.76); since 26/12, treasures 3:1,4:3,5:4,6:5,7:6");
         Check(power != null && new[] { "aoe", "removal", "burn", "charge" }.All(t => power.Tags.TryGetValue(t, out var ids) && ids.Count > 0), area,
             "remix 8.19: bossPower carries the pool's aoe, removal, burn and charge tags");
         Check(power != null && new[] { "GILA_852b", "TRLA_807", "DALA_738", "GILA_901", "ULDA_045", "LOOTA_800", "DALA_748", "LOOTA_802",
@@ -633,6 +649,94 @@ internal static class Program
 
     private static string Plain(string id) => Regex.Replace(Regex.Replace(Find(id)?.Text ?? "", @"<[^>]+>|\[x\]|[$#@]", "").Replace('_', ' '), @"\s+", " ").Trim();
 
+    // Madness (the user, 27/12): from the fourth fight a boss carries as many passives as the player, its own relic included, and before it 0, 0
+    // and 1; an enhanced one,
+    // as many or more. Runs on the map, the enhanced fight of a row first in half of them.
+    private static void Parity(RunDefinition def, RunAdmission admission, int last)
+    {
+        const string area = "boss-relics-parity";
+        var bad = new List<string>();
+        var seen = new SortedDictionary<string, SortedDictionary<string, int>>(StringComparer.Ordinal);
+        for (long seed = 1; seed <= 60; seed++)
+        {
+            var engine = new RunEngine(admission, allowIncomplete: false) { MapRuns = true, AffixesOff = true, GoldenCardsOff = true, HeroPowerChoiceOff = true };
+            void Leave(RunState s) { while (s.Offer != null) { if (s.Offer.Kind == RunRewardKind.Shop) engine.Skip(s); else engine.Choose(s, 0); } }
+            RunState run = engine.Start(new[] { "MAGE", "WARRIOR", "DRUID" }[seed % 3], new[] { "HERO_08", "HERO_01", "HERO_06" }[seed % 3], seed);
+            Leave(run);
+            RunMapLayout map = engine.MapLayout(run);
+            for (int guard = 0; guard < 60 && run.Status == RunStatus.Active; guard++)
+            {
+                var open = engine.MapStates(run).Where(p => p.Value == RunMapNodeState.Unlocked).Select(p => map.ById(p.Key)).ToList();
+                RunMapNode pick = open.FirstOrDefault(n => n.IsFight && (n.Kind == RunMapKind.Enhanced) == (seed % 2 == 0)) ?? open.FirstOrDefault(n => n.IsFight) ?? open.First();
+                if (pick.IsVisit) { engine.VisitMapNode(run, pick.Id); Leave(run); continue; }
+                engine.SelectMapFight(run, pick.Id);
+                RunEncounter e = engine.NextEncounter(run);
+                bool enhanced = pick.Kind == RunMapKind.Enhanced;
+                int has = (e.BossRelics?.Count ?? 0) + (e.BossTreasures?.Count ?? 0);
+                // Before the last fight an enhanced boss without a relic of its own ties with the plain ones.
+                if (enhanced ? has < Math.Min(run.Round, last - 2) || has > last - 1 : has != (run.Round < 4 ? Math.Max(0, run.Round - 2) : run.Round - 1))
+                    bad.Add(e.Boss.Id + " s" + seed + " r" + run.Round + (enhanced ? " enhanced: " : ": ") + has);
+                string row = "fight " + run.Round + (enhanced ? " enhanced" : ""), cell = has + " against " + run.Passives.Count;
+                if (!seen.TryGetValue(row, out var cells)) seen[row] = cells = new SortedDictionary<string, int>(StringComparer.Ordinal);
+                cells[cell] = cells.TryGetValue(cell, out int times) ? times + 1 : 1;
+                engine.ResolveFight(run, RunFightResult.Won);
+                Leave(run);
+            }
+        }
+        foreach (var row in seen) Console.WriteLine("boss relics against the player's, " + row.Key + ": " + string.Join(", ", row.Value.Select(c => c.Key + " x" + c.Value)));
+        Check(seen.Count(r => r.Key.EndsWith("enhanced")) >= 4 && bad.Count == 0, area, "none in the first two fights, one in the third, then as many as the player; an enhanced boss never fewer than the player: " + string.Join("; ", bad.Take(12)));
+    }
+
+    // Madness (the user, 26/12: relics that go with the boss's deck): never one that does nothing for the deck, more
+    // often the ones that do most, and not always the same.
+    private static void Suits(RunDefinition def, RunAdmission admission, RunBossPower power, int last)
+    {
+        const string area = "boss-relics-suit";
+        Check(power.Suit != null && power.Fit == null, area, "Madness draws a boss's treasures by its deck");
+        if (power.Suit == null) return;
+        // The user, 26/12: +10 Spell Damage killed on turn 1. The player keeps it.
+        const string scroll = "ULDA_117";
+        Check(power.TreasureWithheld.Contains(scroll) && def.Remix.BossRelics.Values.All(own => !own.Contains(scroll)) && def.PassiveTreasures.Contains(scroll), area,
+            "no Madness boss holds Scroll of Nonsense");
+        Check(power.Suit.Rows.All(r => def.PassiveTreasures.Contains(r.Id) && !power.TreasureWithheld.Contains(r.Id) && !def.Relics.IsClassRelic(r.Id)), area,
+            "every row is a treasure a boss may take: " + string.Join(", ", power.Suit.Rows.Where(r => !def.PassiveTreasures.Contains(r.Id) || power.TreasureWithheld.Contains(r.Id) || def.Relics.IsClassRelic(r.Id)).Select(r => r.Id)));
+        var bad = new List<string>();
+        int all = 0, suiting = 0, bosses = 0, varied = 0, fixedOne = 0, none = 0;
+        foreach (RunBoss boss in def.Bosses.Where(b => admission.Bosses.Contains(b.Id) && b.Deck.Count > 0 && b.Rounds.Any(r => r >= 2)))
+            foreach (int round in boss.Rounds.Where(r => r >= 2))
+            {
+                var score = power.Suit.Scores(def, admission, boss, boss.Deck);
+                int count = power.TreasuresAt(round) + (round == last ? power.FinalTreasures : 0);
+                var draws = Enumerable.Range(1, 30).Select(seed => power.TakeTreasures(def, admission, boss, new string[0], round, seed, round == last)).ToList();
+                if (count == 0)
+                {
+                    none++;
+                    if (round != 2 || draws.Any(d => d.Count > 0)) bad.Add(boss.Id + " r" + round + ": not the none of fight 2");
+                    continue;
+                }
+                bosses++;
+                // With one treasure to take (fight 3), a swarm deck with enough spells always takes the one that replaces Band of Bees.
+                if (draws.Select(d => string.Join(",", d.OrderBy(t => t))).Distinct().Count() > 1) varied++;
+                else if (count == 1 && draws.All(d => power.SwarmInstead.Contains(d.Single())) && power.IsSwarm(def, admission, boss.Deck)) fixedOne++;
+                all += draws.Sum(d => d.Count);
+                suiting += draws.Sum(d => d.Count(t => score.TryGetValue(t, out int s) && s > 0));
+                foreach (var taken in draws)
+                    if (taken.Count != count || taken.Distinct().Count() != count || taken.Any(t => score.TryGetValue(t, out int s) && s <= 0)) { bad.Add(boss.Id + " r" + round + ": " + string.Join("+", taken)); break; }
+                if (round == last)
+                    Console.WriteLine("suit " + boss.Id + ": " + string.Join(", ", draws.SelectMany(d => d).GroupBy(t => t).OrderByDescending(g => g.Count()).Take(12)
+                        .Select(g => (power.Suit.Rows.FirstOrDefault(r => r.Id == g.Key) == null ? "(" + g.Key + ")" : g.Key + " " + score[g.Key]) + " x" + g.Count())));
+            }
+        foreach (string id in new[] { "the-lich-king", "nefarian" })
+        {
+            RunBoss tokens = def.Bosses.First(b => b.Id == id);
+            Check(power.Suit.Scores(def, admission, tokens, tokens.Deck)["ULDA_046"] == 0, area, id + ": no Band of Bees beside a Hero Power that summons small minions");
+        }
+        Check(bad.Count == 0, area, "as many as the round gives, and none that does nothing for the deck: " + string.Join("; ", bad.Take(8)));
+        Check(varied + fixedOne == bosses, area, "a boss's treasures change from run to run (" + varied + " and " + fixedOne + " swarm decks of fight 3, of " + bosses + ")");
+        Check(suiting * 10 >= all * 9, area, "nine in ten do something for the deck (" + suiting + " of " + all + ")");
+        Console.WriteLine("boss relics that suit: " + suiting + " of " + all + " in " + bosses + " bosses; " + fixedOne + " swarm decks of fight 3 always take the same one; " + none + " bosses of fight 2 take none");
+    }
+
     private static void Finals(RunDefinition def, RunAdmission admission)
     {
         const string area = "finals";
@@ -658,7 +762,8 @@ internal static class Program
             if (signature.TryGetValue(id, out var own))
                 Check(own.All(c => boss.Deck.Contains(c) || (boss.Board ?? new string[0]).Contains(c)), area, id + ": keeps " + string.Join(", ", own));
             Check(def.Remix.BossDeckUpgrade == null || def.Remix.BossDeckUpgrade.Keep.Contains(id), area, id + ": left out of the deck upgrade");
-            foreach (string card in boss.Deck.Distinct())
+            // Madness' finals wipe on purpose since 26/12 (the user): only the cards finals.json's "madness" brings in may.
+            foreach (string card in boss.Deck.Distinct().Where(c => !FinalFight.Brings(id, c)))
             {
                 string text = Regex.Replace(Find(card)?.Text ?? "", @"<[^>]+>|\[x\]|[$#@]", "").Replace('_', ' ').Replace('\n', ' ').ToLowerInvariant();
                 string hit = FinalDenyText.FirstOrDefault(text.Contains);
@@ -689,7 +794,7 @@ internal static class Program
     // not): Shadowcasting 101 and Ring of Refreshment are never a boss's; of the sustain ones (heal, armor, defence) a boss
     // takes one at most.
     internal static readonly string[] StallTreasures = { "PVPDR_AV_Passive04", "PVPDR_AV_Passive30" };
-    internal static readonly string[] SustainTreasures = { "DALA_728", "GILA_506", "PVPDR_BAR_Passive24", "ULDA_208", "PVPDR_BAR_Passive06" };
+    internal static readonly string[] SustainTreasures = { "DALA_728", "GILA_506", "ULDA_208", "PVPDR_BAR_Passive06" };
 
     private static void BossRebalance(RunDefinition def, RunAdmission admission)
     {
@@ -701,9 +806,8 @@ internal static class Program
             area, "bossPower.plan weighs the tags, chaos below 0");
         Check(def.Remix.Archetypes != null, area, "the archetypes block is there: the plan reads a deck's tags");
 
-        // Treasures: one more from round 4 on, and the final boss's extra ones put it clearly above the hardest elite (an elite
-        // of round 7 fights at the tier of round 8, its own relic included).
-        Check(power.FinalTreasures == 2, area, "the final boss takes 2 more treasures (" + power.FinalTreasures + ")");
+        // Treasures (the user, 26/12): as many as the player's passives at the fight; the final's are RunFinalFight's (FinalFight.cs).
+        Check(power.FinalTreasures == 2, area, "without its fixed relics the final boss takes 2 more treasures (" + power.FinalTreasures + ")");
         Check(power.TreasurePrefer.Count > 0 && !power.TreasurePrefer.Any(power.TreasureWithheld.Contains)
             && power.TreasurePrefer.All(def.PassiveTreasures.Contains), area,
             "the preferred treasures are passive treasures of the run and none is withheld");
@@ -715,12 +819,12 @@ internal static class Program
         Check(SustainTreasures.All(power.TreasureSustain.Contains) && !power.TreasureSustain.Any(power.TreasurePrefer.Contains), area,
             "the sustain treasures are listed and none is preferred (" + string.Join(", ", power.TreasureSustain) + ")");
         int last = def.Rounds.Count;
-        // No boss of rounds 4 to 8, the final included, ever takes a stall treasure or two sustain ones (a few seeds; the run's
+        // No boss of rounds 2 to 8, the final included, ever takes a stall treasure or two sustain ones (a few seeds; the run's
         // own passives none).
         int given = 0;
         var stalls = new List<string>();
         foreach (RunBoss boss in def.Bosses.Where(b => admission.Bosses.Contains(b.Id)))
-            foreach (int round in Enumerable.Range(4, last - 3))
+            foreach (int round in Enumerable.Range(2, last - 1))
                 foreach (long seed in new long[] { 3, 77, 2027, 90210 })
                     foreach (bool isFinal in round == last ? new[] { false, true } : new[] { false })
                     {
@@ -730,11 +834,12 @@ internal static class Program
                         if (taken.Count(power.TreasureSustain.Contains) > 1)
                             stalls.Add(boss.Id + " r" + round + ": " + string.Join("+", taken.Where(power.TreasureSustain.Contains)));
                     }
-        Check(given > 0 && stalls.Count == 0, area, given + " boss treasures of rounds 4-8, none a stall one, one sustain at most" + (stalls.Count == 0 ? "" : ": " + string.Join("; ", stalls.Take(12))));
-        int final = 1 + power.TreasuresAt(last) + power.FinalTreasures, elite = 1 + power.TreasuresAt(last);
-        Check(final >= elite + 2, area, "the final boss carries " + final + " relics and treasures, the hardest elite " + elite);
-        Console.WriteLine("boss treasures by round: " + string.Join(", ", Enumerable.Range(1, last).Select(r => r + ":" + power.TreasuresAt(r)))
-            + "; the final +" + power.FinalTreasures);
+        Check(given > 0 && stalls.Count == 0, area, given + " boss treasures of rounds 2-8, none a stall one, one sustain at most" + (stalls.Count == 0 ? "" : ": " + string.Join("; ", stalls.Take(12))));
+        Check(Enumerable.Range(1, last - 1).Select(power.TreasuresAt).SequenceEqual(new[] { 0, 0, 1, 3, 4, 5, 6 }), area, "a boss takes no treasure in fights 1 and 2, one in the third, then as many as the player");
+        Console.WriteLine("boss treasures by round: " + string.Join(", ", Enumerable.Range(1, last).Select(r => r + ":" + power.TreasuresAt(r))));
+        Parity(def, admission, last);
+
+        Suits(def, admission, power, last);
 
         // Trades stay on plan: every boss of rounds 4 to 8, at its rounds and its elite tier, a few seeds.
         IRunAffixCards cards = admission.AffixCards;
@@ -1043,8 +1148,8 @@ internal static class Program
         Func<IDictionary<string, object>, string> kind = r => r["kind"] as string;
         var passive = rows.Where(r => kind(r) == "passive").Select(r => r["id"] as string).ToList();
         var active = rows.Where(r => kind(r) == "active").Select(r => r["id"] as string).ToList();
-        Check(rows.Count == 168 && passive.Count == 138 && active.Count == 30, area,
-            "relics.json: 168 relics (138 passive, 30 active; nine of Demon Hunter and Death Knight; remix 9.21 Grave Echoes): " + rows.Count + " (" + passive.Count + ", " + active.Count + ")");
+        Check(rows.Count == 180 && passive.Count == 150 && active.Count == 30, area,
+            "relics.json: 180 relics (150 passive, nine of them not the player's any more, and 30 active): " + rows.Count + " (" + passive.Count + ", " + active.Count + ")");
         Check(def.PassiveTreasures.SequenceEqual(passive), area, "the variant's passive pool is the list's passives, in order");
         Check(def.ActiveTreasures.SequenceEqual(active), area, "the variant's active pool is the list's actives, in order");
         foreach (string id in passive.Concat(active))
@@ -1072,17 +1177,20 @@ internal static class Program
         }
         Check(relics.OddsAt(1).Of("common") == 65 && relics.OddsAt(3).Of("legendary") == 7 && relics.OddsAt(8).Of("epic") == 28, area,
             "the decided odds: R1-2 65/25/8/2, R3-5 45/30/18/7, R6-8 25/30/28/17");
+        var bossOnly = rows.Where(r => r.TryGetValue("bossOnly", out object b) && b is bool on && on).Select(r => r["id"] as string).ToList();
         foreach (RunClassStart c in def.Classes)
         {
             var own = passive.Where(id => relics.ClassesOf(id).Contains(c.Class)).ToList();
-            Check(own.Count == 6, area, c.Class + " has 6 class relics: " + own.Count);
+            // Warrior has a place the user left free (0.1.5).
+            Check(own.Count == (c.Class == "WARRIOR" ? 5 : 6), area, c.Class + " has 6 class relics, Warrior 5: " + own.Count);
             Check(own.Any(id => relics.RarityOf(id) == "epic"), area, c.Class + " has an epic class relic");
             Check(own.All(id => relics.RarityOf(id) != "legendary"), area, c.Class + " has no legendary class relic");
             var pool = def.PassiveTreasuresFor(c.Class);
             var foreign = pool.Where(id => relics.IsClassRelic(id) && !relics.ClassesOf(id).Contains(c.Class)).ToList();
             Check(foreign.Count == 0, area, c.Class + "'s pool holds no other class's relic: " + Short(foreign));
-            Check(own.All(pool.Contains) && passive.Where(id => !relics.IsClassRelic(id)).All(pool.Contains), area,
+            Check(own.All(pool.Contains) && passive.Where(id => !relics.IsClassRelic(id) && !bossOnly.Contains(id)).All(pool.Contains), area,
                 c.Class + "'s pool is the neutral relics and its own");
+            Check(!pool.Any(bossOnly.Contains), area, c.Class + "'s pool holds no relic that is only the bosses': " + Short(pool.Where(bossOnly.Contains)));
         }
         // remix 8.57: a run saved with a relic that left the list keeps it: the next fight starts with it, beside the new ones.
         string[] left = { "PVPDR_SCH_Passive21", "PVPDR_BAR_Passive19" }, added = { "PVPDR_REV_Passive4", "DALA_716" };
@@ -1132,7 +1240,11 @@ internal static class Program
             {
                 var taken = power.TakeTreasures(def, admission, disidra, new string[0], round, 1234 + round, round == def.Rounds.Count);
                 Check(!taken.Contains("ULDA_046"), area, "Disidra Stormglory never takes Band of Bees (round " + round + ")");
-                Check(taken.Count == 0 || taken[0] == "LOOTA_824", area, "Disidra Stormglory takes Khadgar's Scrying Orb first (round " + round + ")");
+                // Since 26/12 a relic has to suit the deck: her three spells are too few for it, eight more bring it first again.
+                Check(!taken.Contains("LOOTA_824"), area, "Disidra Stormglory has too few spells for Khadgar's Scrying Orb (round " + round + ")");
+                var spells = disidra.Deck.Concat(Enumerable.Repeat("CS2_045", 8)).ToList();
+                taken = power.TakeTreasures(def, admission, disidra, new string[0], round, 1234 + round, round == def.Rounds.Count, spells);
+                Check(power.IsSwarm(def, admission, spells) && taken.Count > 0 && taken[0] == "LOOTA_824", area, "with spells she takes Khadgar's Scrying Orb first (round " + round + ")");
                 Check(!taken.Any(relics.IsClassRelic), area, "a boss takes no class relic (round " + round + ")");
             }
         // remix 9.21 (the user: Greybough with Totem of the Dead made Chronomancer Inara's board endless): never both a Deathrattle
@@ -1141,14 +1253,16 @@ internal static class Program
         Check(power != null && inara != null, area, "Chronomancer Inara is in the variant");
         if (power != null && inara != null)
         {
-            var looping = inara.Deck.Concat(new[] { "DMF_734" }).ToList();
+            // A deck of Deathrattles: with none, no boss draws Totem of the Dead (26/12, "treasureSuit").
+            var rattles = def.Bosses.First(b => b.Id == "the-lich-king").Deck;
+            var looping = rattles.Concat(new[] { "DMF_734" }).ToList();
             int plain = 0;
             for (int round = 4; round <= def.Rounds.Count; round++)
                 for (long seed = 1; seed <= 60; seed++)
                 {
                     Check(!power.TakeTreasures(def, admission, inara, new string[0], round, seed, round == def.Rounds.Count, looping).Contains("LOOTA_845"),
                         area, "a deck with Greybough takes no Totem of the Dead (round " + round + ", seed " + seed + ")");
-                    if (power.TakeTreasures(def, admission, inara, new string[0], round, seed, round == def.Rounds.Count).Contains("LOOTA_845")) plain++;
+                    if (power.TakeTreasures(def, admission, inara, new string[0], round, seed, round == def.Rounds.Count, rattles).Contains("LOOTA_845")) plain++;
                 }
             Check(plain > 0, area, "without Greybough the same draws do give Totem of the Dead sometimes (" + plain + ")");
         }
@@ -1164,6 +1278,129 @@ internal static class Program
                     Check(!RunDeathrattleLoops.HasLoop(upgraded) && !RunDeathrattleLoops.HasLoop(shaped), area,
                         boss.Id + " takes no looping card into its deck (round " + round + ", seed " + seed + ")");
                 }
+        }
+    }
+
+    // 0.1.5 (the user, 26/12: neutral relics that do nothing): Resourcefulness and Meek Mastery are no longer offered to the player and
+    // Party Replacement is, in both modes. The bosses keep Meek Mastery and never get Party Replacement. A run saved with either of
+    // the two, held or in the offer on screen, plays on with it.
+    private static void PlayerRelics015(RunDefinition def, RunAdmission admission)
+    {
+        string area = "relics-0.1.5 " + def.Id;
+        const string weapon = "DALA_737", meek = "PVPDR_SW_Passive_04", party = "PVPDR_SW_Passive_01";
+        string[] gone = { weapon, meek };
+        Check(def.Relics.RarityOf(party) == "rare" && !def.Relics.IsClassRelic(party) && admission.PassiveTreasures.Contains(party), area, "Party Replacement is a neutral rare relic");
+        Check(def.PassiveTreasures.Contains(meek) && !def.PassiveTreasures.Contains(weapon), area, "Meek Mastery stays in the bosses' pool; Resourcefulness, which no boss ever took, left it");
+
+        var engine = new RunEngine(admission, allowIncomplete: true) { MapRuns = false, AffixesOff = true, GoldenCardsOff = true, HeroPowerChoiceOff = true };
+        int offers = 0, shown = 0;
+        var bad = new List<string>();
+        foreach (RunClassStart c in def.Classes)
+        {
+            Check(!def.PassiveTreasuresFor(c.Class).Any(gone.Contains) && def.PassiveTreasuresFor(c.Class).Contains(party), area, c.Class + "'s pool: Party Replacement in, the two others out");
+            for (long seed = 1; seed <= 25; seed++)
+            {
+                RunState run = engine.Start(c.Class, c.Hero ?? "HERO_08", seed);
+                for (int guard = 0; guard < 400 && run.Status == RunStatus.Active && run.BossesDefeated < 7; guard++)
+                {
+                    if (run.Offer?.Kind == RunRewardKind.Shop) { engine.Skip(run); continue; }
+                    if (run.Offer == null) { engine.ResolveFight(run, RunFightResult.Won); continue; }
+                    if (run.Offer.Kind == RunRewardKind.PassiveTreasure || run.Offer.Kind == RunRewardKind.BossRelic)
+                    {
+                        var ids = run.Offer.Options.SelectMany(o => o.Cards).ToList();
+                        offers++;
+                        if (ids.Contains(party)) shown++;
+                        if (ids.Any(gone.Contains)) bad.Add(c.Class + " seed " + seed);
+                    }
+                    engine.Choose(run, 0);
+                }
+            }
+        }
+        Check(offers > 500 && shown > 0 && bad.Count == 0, area, offers + " relic offers, " + shown + " with Party Replacement, none with the two that left: " + Short(bad));
+
+        RunBossPower power = def.Remix.BossPower;
+        int meeks = 0, parties = 0;
+        foreach (RunBoss boss in def.Bosses.Where(b => admission.Bosses.Contains(b.Id) && b.Deck.Count > 0))
+            foreach (int round in boss.Rounds)
+                for (long seed = 1; seed <= 10; seed++)
+                {
+                    var taken = power.TakeTreasures(def, admission, boss, new string[0], round, seed, round == def.Rounds.Count);
+                    if (taken.Contains(meek)) meeks++;
+                    if (taken.Contains(party) || taken.Contains(weapon)) parties++;
+                }
+        Check(meeks > 0 && parties == 0 && !def.Remix.BossRelics.Values.Any(r => r.Contains(party)), area,
+            "the bosses still take Meek Mastery (" + meeks + ") and never Party Replacement (" + parties + ")");
+
+        foreach (string id in gone)
+        {
+            RunState saved = engine.Start("MAGE", "HERO_08", 15);
+            saved.PendingRewards.Clear();
+            saved.Offer = new RunOffer { Kind = RunRewardKind.PassiveTreasure, Options = new List<RunOption> { new RunOption { Cards = new List<string> { id } } } };
+            engine.Choose(saved, 0);
+            saved.Offer = null;
+            saved.PendingRewards.Clear();
+            Check(admission.CanPlay(id) && saved.Passives.Contains(id) && engine.NextEncounter(saved).ToSpec(def).PlayerLoadout.Contains(id), area,
+                id + ": taken from an offer saved before, it enters the next fight");
+            for (int guard = 0; guard < 400 && saved.Status == RunStatus.Active; guard++)
+                if (saved.Offer?.Kind == RunRewardKind.Shop) engine.Skip(saved); else if (saved.Offer != null) engine.Choose(saved, 0); else engine.ResolveFight(saved, RunFightResult.Won);
+            Check(saved.Status == RunStatus.Won && saved.Passives.Contains(id), area, id + ": the saved run goes on to its end with it (" + saved.Status + ")");
+        }
+    }
+
+    // 0.1.5 (the user, 26/12: the class relics gone over class by class): twelve new relics for the player only; eight are offered no
+    // more, and the bosses have and draw what they did.
+    private static void ClassRelics015(RunDefinition def, RunAdmission admission)
+    {
+        string area = "class-relics-0.1.5 " + def.Id;
+        const string forms = "PVPDR_AV_Passive21", starving = "PVPDR_SCH_Passive22", banner = "TOY_400t3";
+        var added = new Dictionary<string, string[]> {
+            { "PVPDR_SCH_Passive16", new[] { "ROGUE", "WARRIOR" } }, { "BRMC_95h", new[] { "HUNTER" } }, { "FB_Champs_LOOT_333", new[] { "PALADIN" } },
+            { "PVPDR_AV_Passive15", new[] { "PALADIN" } }, { "BCON_016", new[] { "ROGUE" } }, { "TB_SPT_DPromoSpell1", new[] { "SHAMAN" } },
+            { "PVPDR_AV_Passive17", new[] { "WARLOCK" } }, { "PVPDR_AV_Passive33", new[] { "WARRIOR" } }, { forms, new string[0] },
+            { starving, new[] { "DRUID", "HUNTER" } }, { "PVPDR_SCH_Passive24", new string[0] }, { "PVPDR_BAR_Passive07", new string[0] } };
+        // Of the ones that left: the three every boss may still draw, and the ones none draws (they were class relics). Balance fits its
+        // bosses with a list of its own, which has two of the latter and none of the former.
+        string[] drawn = { "PVPDR_SCH_Passive19", "PVPDR_SCH_Passive34", "PVPDR_SCH_Passive10" },
+            kept = { "LOOTA_818", "GILA_607", "PVPDR_SCH_Passive36", "PVPDR_BAR_Passive24", "DALA_706" };
+        foreach (var pair in added)
+        {
+            Check(admission.PassiveTreasures.Contains(pair.Key) && def.Relics.ClassesOf(pair.Key).OrderBy(c => c).SequenceEqual(pair.Value), area, pair.Key + ": admitted, for " + string.Join(", ", pair.Value));
+            Check(def.Remix.RelicFaces.Any(f => f.Card == pair.Key && f.PlayerOnly && f.Name != null && f.Text != null), area, pair.Key + ": its own name and text, the player's only");
+        }
+        Check(def.Relics.ClassesOf("RLK_214t").SequenceEqual(new[] { "DEMONHUNTER", "HUNTER" }) && def.Relics.ClassesOf("ICCA08_022").SequenceEqual(new[] { "DEATHKNIGHT", "ROGUE" })
+            && def.Relics.RarityOf(banner) == "epic" && def.Relics.ClassesOf(banner).SequenceEqual(new[] { "DEMONHUNTER" }), area, "Soul Cage and Grave Whispers are shared, Illidari Banner is epic");
+        foreach (RunClassStart c in def.Classes)
+        {
+            var pool = def.PassiveTreasuresFor(c.Class);
+            Check(!drawn.Concat(kept).Any(pool.Contains) && added.All(a => pool.Contains(a.Key) == (a.Value.Length == 0 || a.Value.Contains(c.Class))), area, c.Class + "'s pool");
+        }
+
+        RunBossPower power = def.Remix.BossPower;
+        var taken = new HashSet<string>();
+        foreach (RunBoss boss in def.Bosses.Where(b => admission.Bosses.Contains(b.Id) && b.Deck.Count > 0))
+            foreach (int round in boss.Rounds)
+                for (long seed = 1; seed <= 10; seed++)
+                    taken.UnionWith(power.TakeTreasures(def, admission, boss, new string[0], round, seed, round == def.Rounds.Count));
+        Check((power.Fit != null ? taken.Overlaps(new[] { "LOOTA_818", "PVPDR_SCH_Passive36" }) && !taken.Overlaps(drawn) : taken.Overlaps(drawn) && !taken.Overlaps(kept)) && !taken.Overlaps(added.Keys) && !def.Remix.BossRelics.Values.Any(r => r.Any(added.ContainsKey)), area,
+            "the bosses draw the old ones they drew and none of the player's (" + string.Join(", ", taken.Intersect(drawn.Concat(kept))) + ")");
+
+        // Every type: only with a card or a relic that asks for one.
+        var engine = new RunEngine(admission, allowIncomplete: true);
+        bool Idle(string[] deck, params string[] relics) => engine.IdleRelic(new RunState { Class = "MAGE", Deck = deck.ToList(), Passives = relics.ToList() }, forms);
+        Check(Idle(new[] { "CS2_182", "CS2_029", "CS2_172" }), area, "Elixir of Many Forms: not for a deck that asks for no type, a plain Beast in it");
+        Check(!Idle(new[] { "CS2_182", "EX1_507" }), area, "Elixir of Many Forms: for a deck with Murloc Warleader");
+        Check(!Idle(new[] { "CS2_182" }, starving) && Idle(new[] { "CS2_182" }, banner), area, "Elixir of Many Forms: for whoever holds a relic of a type");
+
+        var runs = new RunEngine(admission, allowIncomplete: true) { MapRuns = false, AffixesOff = true, GoldenCardsOff = true, HeroPowerChoiceOff = true };
+        foreach (string id in drawn.Concat(kept))
+        {
+            RunState saved = runs.Start("WARRIOR", "HERO_01", 15);
+            saved.PendingRewards.Clear();
+            saved.Offer = new RunOffer { Kind = RunRewardKind.PassiveTreasure, Options = new List<RunOption> { new RunOption { Cards = new List<string> { id } } } };
+            runs.Choose(saved, 0);
+            saved.Offer = null;
+            saved.PendingRewards.Clear();
+            Check(admission.CanPlay(id) && saved.Passives.Contains(id) && runs.NextEncounter(saved).ToSpec(def).PlayerLoadout.Contains(id), area, id + ": a saved run plays on with it");
         }
     }
 
@@ -1490,7 +1727,7 @@ internal static class Program
         var treasureSpec = Obj(Json("remix", "treasures", "remix-treasures.json"));
         var relicRows = ((treasureSpec.TryGetValue("relics", out object rr) ? rr as IList : null) ?? new List<object>()).Cast<object>().Select(Obj).ToList();
         var relicIds = relicRows.Select(x => x.TryGetValue("id", out object v) ? v as string : null).ToList();
-        Check(relicRows.Count == 65, area, "remix-treasures.json lists the 13 relics of remix 8.4 (remix 9.21: Grave Echoes), the 31 of remix 8.44, the 5 of remix 8.57, Radiant Aegis, the 3 of remix 8.99, the 2 of remix 9.2 with Overtime, and the 9 of Demon Hunter and Death Knight: " + relicRows.Count);
+        Check(relicRows.Count == 77, area, "remix-treasures.json lists the 13 relics of remix 8.4 (remix 9.21: Grave Echoes), the 31 of remix 8.44, the 5 of remix 8.57, Radiant Aegis, the 3 of remix 8.99, the 2 of remix 9.2 with Overtime, the 9 of Demon Hunter and Death Knight, and the 12 of 0.1.5: " + relicRows.Count);
         Check(Duplicates(relicIds.Where(x => x != null)).Count() == 0, area, "remix-treasures.json: a relic is listed twice");
         var passiveIds = ((treasureSpec.TryGetValue("passive", out object mp) ? mp as IList : null) ?? new List<object>()).Cast<object>()
             .Select(o => Obj(o).TryGetValue("id", out object v) ? v as string : null).ToList();
@@ -1532,7 +1769,7 @@ internal static class Program
             bool playerOnly = row.TryGetValue("playerOnly", out object po) && po is bool b && b;
             Check(face.PlayerOnly == playerOnly, area, "relic " + id + ": the face's playerOnly matches remix-treasures.json");
         }
-        Check(relicRows.Count(r => r.TryGetValue("playerOnly", out object po) && po is bool b && b) == 2, area, "two player-only relics (War Echoes, Grave Echoes)");
+        Check(relicRows.Count(r => r.TryGetValue("playerOnly", out object po) && po is bool b && b) == 14, area, "fourteen player-only relics (War Echoes, Grave Echoes and the 12 of 0.1.5)");
         Check(faces.All(f => relicIds.Contains(f.Card) || passiveIds.Contains(f.Card)), area, "every face is a remix treasure's");
         foreach (var pair in def.Remix.BossRelics)
             Check(RunRelicFace.PlayerOnlyOf(faces, pair.Value) == null, area, "boss " + pair.Key + " holds no player-only relic");

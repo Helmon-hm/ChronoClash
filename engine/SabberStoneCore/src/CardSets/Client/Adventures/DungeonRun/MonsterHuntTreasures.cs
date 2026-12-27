@@ -19,6 +19,15 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
     {
         private static readonly ISimpleTask PillageWeapon = ComplexTask.Create(new RandomCardTask(CardType.WEAPON, CardClass.INVALID), new WeaponTask());
 
+        // "When your weapon breaks, equip a random one" (Pillage the Fallen; the remix's Endless Armory).
+        internal static Trigger AnotherWeapon() => new Trigger(TriggerType.DEATH) {
+            TriggerSource = TriggerSource.FRIENDLY, Condition = new SelfCondition(p => p is Weapon),
+            SingleTask = new CustomTask((game, controller, source, target, stack) => {
+                var held = controller.Hero.Weapon;
+                if (held != null && held != target && !held.ToBeDestroyed) return;
+                game.TaskQueue.Execute(PillageWeapon, controller, (IPlayable)source, null);
+            }) };
+
         internal static void Apply(Action<int, string, Action<Card>> register)
         {
             // Lunar Signet: After you play a minion, trigger its Deathrattle.
@@ -39,19 +48,13 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
 
             // Cult of the Wolf: You can use your Hero Power twice each turn. It costs (1) less (Stargazing's text).
             register(49313, "GILA_513", card => Passive(card, s => PlayerEnchant(s, "GILA_513e")));
-            register(49312, "GILA_513e", card => PlayerEnchantment(card, TwiceAndCheaperHeroPower()));
+            register(49312, "GILA_513e", card => PlayerEnchantment(card, TwiceHeroPower(cheaper: true)));
 
             // Pillage the Fallen: Whenever your weapon is destroyed, equip a random weapon (Blingtron 3000's pool). Only when the
             // hero is left without one: a weapon replaced by a newly equipped one is destroyed too, and equipping on that would
             // replace the new weapon in turn, without end.
             register(47983, "GILA_607", card => Passive(card, s => PlayerEnchant(s, "GILA_607e2")));
-            register(47985, "GILA_607e2", card => PlayerEnchantment(card, new Power {
-                Trigger = new Trigger(TriggerType.DEATH) { TriggerSource = TriggerSource.FRIENDLY, Condition = new SelfCondition(p => p is Weapon),
-                    SingleTask = new CustomTask((game, controller, source, target, stack) => {
-                        var held = controller.Hero.Weapon;
-                        if (held != null && held != target && !held.ToBeDestroyed) return;
-                        game.TaskQueue.Execute(PillageWeapon, controller, (IPlayable)source, null);
-                    }) } }));
+            register(47985, "GILA_607e2", card => PlayerEnchantment(card, new Power { Trigger = AnotherWeapon() }));
 
             // Entrenchment: Your minions have +2 Health.
             register(48357, "GILA_805", card => Passive(card, s => PlayerEnchant(s, "GILA_805e")));

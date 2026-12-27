@@ -11,6 +11,7 @@ using SabberStoneCore.Model.Entities;
 using SabberStoneCore.Tasks;
 using SabberStoneCore.Tasks.SimpleTasks;
 using SabberStoneCore.Triggers;
+using SabberStoneCore.CardSets.Client.Sets;
 using static SabberStoneCore.CardSets.Client.Adventures.DungeonRun.DalaranHeistTreasures;
 using static SabberStoneCore.CardSets.Client.Adventures.DungeonRun.DungeonRunTreasures;
 
@@ -25,6 +26,12 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
     {
         private static void Register(Action<int, string, Action<Card>> register, string id, Action<Card> configure) =>
             register(RemixCodeCards.AssetId(id), id, configure);
+
+        // Code cards added since the core's card-id limit was reached (core-coupling): RemixCodeCards numbers them after its own
+        // table. Append only.
+        internal static readonly (string Id, CardType Type)[] CodeCards = {
+            ("PVPDR_SW_Passive_01", CardType.SPELL), ("PVPDR_SW_Passive_01e1", CardType.ENCHANTMENT),
+        };
 
         internal static void Apply(Action<int, string, Action<Card>> register)
         {
@@ -114,6 +121,15 @@ namespace SabberStoneCore.CardSets.Client.Adventures.DungeonRun
                 Aura = MinionsAnywhere("PVPDR_SW_Passive_04e2", p => p.Card.Class == CardClass.NEUTRAL) }));
             Register(register, "PVPDR_SW_Passive_04e2", card => Enchantment(card, Effects.AttackHealth_N(1)));
             Register(register, "PVPDR_SW_Passive_04e3", card => Enchantment(card, Effects.ReduceCost(1)));
+
+            // Party Replacement: At the start of your turn, summon a 2/2 Adventurer with a random bonus effect (Party Up!'s eight).
+            Register(register, "PVPDR_SW_Passive_01", card => Passive(card, s => PlayerEnchant(s, "PVPDR_SW_Passive_01e1")));
+            Register(register, "PVPDR_SW_Passive_01e1", card => PlayerEnchantment(card, new Power {
+                Trigger = new Trigger(TriggerType.TURN_START) { TriggerSource = TriggerSource.FRIENDLY,
+                    SingleTask = new CustomTask((game, controller, source, target, stack) => {
+                        // No room: nothing is drawn, so the game's luck stays the same.
+                        if (!controller.BoardZone.IsFull) RemixKit.Summon(game, controller, source, RemixBarrens.Adventurer(game));
+                    }) } }));
 
             // Special Delivery: After you play your first Rush minion in a turn, summon a copy with 1 Health.
             Register(register, "PVPDR_BAR_Passive11", card => Passive(card, s => PlayerEnchant(s, "PVPDR_BAR_Passive11e1")));

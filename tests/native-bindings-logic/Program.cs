@@ -22,6 +22,7 @@ Fx842Tests.Run(root);
 Shop847Tests.Run(root);
 Ui848Tests.Run(root);
 AlternateCostVisualTests.Run(root);
+HiddenActorTests.Run(root);
 HeroPowerInputTests.Run(root);
 QuestRewardStallTests.Run(root);
 TrackerSizingTests.Run();

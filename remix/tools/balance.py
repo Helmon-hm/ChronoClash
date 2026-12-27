@@ -8,6 +8,7 @@ import pathlib
 import sys
 
 from boss_power import schedule
+from finals import undo_madness
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SPEC = ROOT / "remix" / "bosses" / "balance.json"
@@ -19,6 +20,7 @@ def apply_balance(run):
         if key not in run:
             sys.exit("balance.py necesita el bloque " + key)
     run["id"] = "balance"
+    undo_madness(run)
     rounds = len(run["rounds"])
 
     keep = set(spec["playerRelicRounds"])
@@ -56,6 +58,8 @@ def apply_balance(run):
     fit.pop("about")
     for key in ("total", "extra", "extraLoudMax"):
         fit[key] = schedule(fit[key], "balance.json " + key, rounds, 10)
+    run["bossPower"].pop("treasureSuit", None)
+    run["bossPower"]["treasures"] = schedule(spec["bossTreasures"], "balance.json bossTreasures", rounds, 10)
     run["bossPower"]["treasureFit"] = fit
     return ["  Balance: reliquias del jugador en las rondas {}; jefes con {} en total, a medida de su mazo; vida de jefe +{}%, maná {}; "
             "biblioteca de {}, laboratorio sin crear, herrería de a {}, poder de héroe a {}".format(

@@ -49,7 +49,6 @@
    "round": 3,
    "rewards": [
     "passiveTreasure",
-    "activeTreasure",
     "lootPick",
     "lootPick",
     "lootPick",
@@ -96,7 +95,6 @@
    "round": 7,
    "rewards": [
     "passiveTreasure",
-    "activeTreasure",
     "lootPick",
     "lootPick",
     "lootPick",
@@ -1351,6 +1349,14 @@
      "id": "EX1_586",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_581",
+    "CS2_076",
+    "GVG_075",
+    "BRM_008",
+    "NEW1_004",
+    "EX1_586"
    ]
   },
   {
@@ -1435,6 +1441,14 @@
      "id": "EX1_586",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_581",
+    "CS2_076",
+    "GVG_075",
+    "BRM_008",
+    "NEW1_004",
+    "EX1_586"
    ]
   },
   {
@@ -1511,6 +1525,13 @@
      "id": "UNG_083",
      "count": 2
     }
+   ],
+   "core": [
+    "GVG_052",
+    "EX1_407",
+    "UNG_927",
+    "OG_276",
+    "EX1_604"
    ]
   },
   {
@@ -1587,6 +1608,13 @@
      "id": "UNG_083",
      "count": 2
     }
+   ],
+   "core": [
+    "GVG_052",
+    "EX1_407",
+    "UNG_927",
+    "OG_276",
+    "EX1_604"
    ]
   },
   {
@@ -1915,6 +1943,13 @@
      "id": "EX1_085",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_005",
+    "EX1_048",
+    "EX1_564",
+    "EX1_085",
+    "GVG_056"
    ]
   },
   {
@@ -1995,6 +2030,13 @@
      "id": "EX1_085",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_005",
+    "EX1_048",
+    "EX1_564",
+    "EX1_085",
+    "GVG_056"
    ]
   },
   {
@@ -2075,6 +2117,13 @@
      "id": "CFM_668",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_161",
+    "EX1_166",
+    "UNG_111",
+    "ICC_054",
+    "CFM_668"
    ]
   },
   {
@@ -2155,6 +2204,13 @@
      "id": "CFM_668",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_161",
+    "EX1_166",
+    "UNG_111",
+    "ICC_054",
+    "CFM_668"
    ]
   },
   {
@@ -2217,6 +2273,11 @@
      "id": "LOE_010",
      "count": 2
     }
+   ],
+   "core": [
+    "LOOTA_BOSS_20t",
+    "CS2_203",
+    "LOEA_01"
    ]
   },
   {
@@ -2279,6 +2340,11 @@
      "id": "LOE_010",
      "count": 2
     }
+   ],
+   "core": [
+    "LOOTA_BOSS_20t",
+    "CS2_203",
+    "LOEA_01"
    ]
   },
   {
@@ -2363,6 +2429,14 @@
      "id": "EX1_572",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_166",
+    "EX1_161",
+    "LOOT_048",
+    "LOOT_051",
+    "CFM_308",
+    "UNG_852"
    ]
   },
   {
@@ -2447,6 +2521,14 @@
      "id": "EX1_572",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_166",
+    "EX1_161",
+    "LOOT_048",
+    "LOOT_051",
+    "CFM_308",
+    "UNG_852"
    ]
   },
   {
@@ -2531,6 +2613,14 @@
      "id": "CFM_344",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_246",
+    "EX1_245",
+    "EX1_507",
+    "UNG_201",
+    "CFM_344",
+    "EX1_509"
    ]
   },
   {
@@ -2615,6 +2705,14 @@
      "id": "CFM_344",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_246",
+    "EX1_245",
+    "EX1_507",
+    "UNG_201",
+    "CFM_344",
+    "EX1_509"
    ]
   },
   {
@@ -2699,6 +2797,13 @@
      "id": "GVG_118",
      "count": 1
     }
+   ],
+   "core": [
+    "LOOTA_109",
+    "GVG_068",
+    "CFM_669",
+    "GVG_118",
+    "EX1_246"
    ]
   },
   {
@@ -2783,6 +2888,13 @@
      "id": "GVG_118",
      "count": 1
     }
+   ],
+   "core": [
+    "LOOTA_109",
+    "GVG_068",
+    "CFM_669",
+    "GVG_118",
+    "EX1_246"
    ]
   },
   {
@@ -2863,6 +2975,14 @@
      "id": "LOOT_519",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_407",
+    "CS2_108",
+    "EX1_410",
+    "LOOT_365",
+    "LOOT_519",
+    "LOOT_044"
    ]
   },
   {
@@ -2943,6 +3063,14 @@
      "id": "LOOT_519",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_407",
+    "CS2_108",
+    "EX1_410",
+    "LOOT_365",
+    "LOOT_519",
+    "LOOT_044"
    ]
   },
   {
@@ -3091,6 +3219,13 @@
      "id": "OG_300",
      "count": 1
     }
+   ],
+   "core": [
+    "LOOTA_107",
+    "CFM_620",
+    "EX1_622",
+    "LOOT_167",
+    "LOOT_394"
    ]
   },
   {
@@ -3167,6 +3302,13 @@
      "id": "OG_300",
      "count": 1
     }
+   ],
+   "core": [
+    "LOOTA_107",
+    "CFM_620",
+    "EX1_622",
+    "LOOT_167",
+    "LOOT_394"
    ]
   },
   {
@@ -3244,6 +3386,13 @@
      "id": "NEW1_041",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_581",
+    "NEW1_005",
+    "NEW1_041",
+    "LOOT_503",
+    "EX1_044"
    ]
   },
   {
@@ -3321,6 +3470,13 @@
      "id": "NEW1_041",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_581",
+    "NEW1_005",
+    "NEW1_041",
+    "LOOT_503",
+    "EX1_044"
    ]
   },
   {
@@ -3413,6 +3569,14 @@
      "id": "OG_133",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_626",
+    "EX1_016",
+    "OG_133",
+    "UNG_900",
+    "ICC_214",
+    "EX1_622"
    ]
   },
   {
@@ -3505,6 +3669,14 @@
      "id": "OG_133",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_626",
+    "EX1_016",
+    "OG_133",
+    "UNG_900",
+    "ICC_214",
+    "EX1_622"
    ]
   },
   {
@@ -3589,6 +3761,14 @@
      "id": "UNG_845",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_581",
+    "NEW1_005",
+    "UNG_067",
+    "NEW1_004",
+    "EX1_144",
+    "CFM_693"
    ]
   },
   {
@@ -3673,6 +3853,14 @@
      "id": "UNG_845",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_581",
+    "NEW1_005",
+    "UNG_067",
+    "NEW1_004",
+    "EX1_144",
+    "CFM_693"
    ]
   },
   {
@@ -3761,6 +3949,15 @@
      "id": "OG_133",
      "count": 1
     }
+   ],
+   "core": [
+    "CS2_084",
+    "EX1_564",
+    "EX1_016",
+    "OG_133",
+    "EX1_534",
+    "OG_309",
+    "EX1_611"
    ]
   },
   {
@@ -3849,6 +4046,15 @@
      "id": "OG_133",
      "count": 1
     }
+   ],
+   "core": [
+    "CS2_084",
+    "EX1_564",
+    "EX1_016",
+    "OG_133",
+    "EX1_534",
+    "OG_309",
+    "EX1_611"
    ]
   },
   {
@@ -3929,6 +4135,13 @@
      "id": "UNG_806",
      "count": 2
     }
+   ],
+   "core": [
+    "LOOT_184",
+    "EX1_407",
+    "CS2_108",
+    "GVG_052",
+    "UNG_806"
    ]
   },
   {
@@ -4009,6 +4222,13 @@
      "id": "UNG_806",
      "count": 2
     }
+   ],
+   "core": [
+    "LOOT_184",
+    "EX1_407",
+    "CS2_108",
+    "GVG_052",
+    "UNG_806"
    ]
   },
   {
@@ -4089,6 +4309,13 @@
      "id": "CFM_668",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_161",
+    "EX1_166",
+    "UNG_111",
+    "ICC_054",
+    "CFM_668"
    ]
   },
   {
@@ -4169,6 +4396,13 @@
      "id": "CFM_668",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_161",
+    "EX1_166",
+    "UNG_111",
+    "ICC_054",
+    "CFM_668"
    ]
   },
   {
@@ -4253,6 +4487,13 @@
      "id": "GVG_118",
      "count": 1
     }
+   ],
+   "core": [
+    "LOOTA_109",
+    "GVG_068",
+    "CFM_669",
+    "GVG_118",
+    "EX1_246"
    ]
   },
   {
@@ -4337,6 +4578,13 @@
      "id": "GVG_118",
      "count": 1
     }
+   ],
+   "core": [
+    "LOOTA_109",
+    "GVG_068",
+    "CFM_669",
+    "GVG_118",
+    "EX1_246"
    ]
   },
   {
@@ -4425,6 +4673,15 @@
      "id": "OG_133",
      "count": 1
     }
+   ],
+   "core": [
+    "CS2_084",
+    "EX1_564",
+    "EX1_016",
+    "OG_133",
+    "EX1_534",
+    "OG_309",
+    "EX1_611"
    ]
   },
   {
@@ -4513,6 +4770,15 @@
      "id": "OG_133",
      "count": 1
     }
+   ],
+   "core": [
+    "CS2_084",
+    "EX1_564",
+    "EX1_016",
+    "OG_133",
+    "EX1_534",
+    "OG_309",
+    "EX1_611"
    ]
   },
   {
@@ -4601,6 +4867,14 @@
      "id": "UNG_071",
      "count": 1
     }
+   ],
+   "core": [
+    "CS2_084",
+    "EX1_617",
+    "DS1_178",
+    "UNG_919",
+    "EX1_543",
+    "OG_211"
    ]
   },
   {
@@ -4689,6 +4963,14 @@
      "id": "UNG_071",
      "count": 1
     }
+   ],
+   "core": [
+    "CS2_084",
+    "EX1_617",
+    "DS1_178",
+    "UNG_919",
+    "EX1_543",
+    "OG_211"
    ]
   },
   {
@@ -4780,6 +5062,12 @@
      "id": "OG_042",
      "count": 1
     }
+   ],
+   "core": [
+    "CS2_022",
+    "KARA_00_05",
+    "KARA_00_07",
+    "LOEA_01H"
    ]
   },
   {
@@ -4855,6 +5143,12 @@
      "id": "EX1_590",
      "count": 1
     }
+   ],
+   "core": [
+    "LOOTA_BOSS_110",
+    "EX1_619",
+    "CS2_093",
+    "GVG_060"
    ]
   },
   {
@@ -4930,6 +5224,13 @@
      "id": "LOOT_153",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_604",
+    "EX1_399",
+    "LOOT_153",
+    "ICC_029",
+    "FP1_021"
    ]
   },
   {
@@ -5005,6 +5306,13 @@
      "id": "LOOT_149",
      "count": 2
     }
+   ],
+   "core": [
+    "FP1_019",
+    "UNG_087",
+    "EX1_155",
+    "ICC_099",
+    "OG_151"
    ]
   },
   {
@@ -5085,6 +5393,13 @@
      "id": "GVG_016",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_161",
+    "GVG_031",
+    "CFM_790",
+    "GVG_016",
+    "OG_338"
    ]
   },
   {
@@ -5165,6 +5480,13 @@
      "id": "GVG_016",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_161",
+    "GVG_031",
+    "CFM_790",
+    "GVG_016",
+    "OG_338"
    ]
   },
   {
@@ -5178,7 +5500,7 @@
    "health": 75,
    "source": "https://hearthstone.wiki.gg/wiki/Lava-Filled_Chamber",
    "relics": [
-    "ULDA_117"
+    "LOOTA_825"
    ],
    "deck": [
     {
@@ -5245,6 +5567,13 @@
      "id": "EX1_298",
      "count": 1
     }
+   ],
+   "core": [
+    "UNG_955",
+    "EX1_279",
+    "CS2_032",
+    "UNG_025",
+    "EX1_298"
    ]
   },
   {
@@ -5258,7 +5587,7 @@
    "health": 80,
    "source": "https://hearthstone.wiki.gg/wiki/Lava-Filled_Chamber",
    "relics": [
-    "ULDA_117"
+    "LOOTA_825"
    ],
    "deck": [
     {
@@ -5325,6 +5654,13 @@
      "id": "EX1_298",
      "count": 1
     }
+   ],
+   "core": [
+    "UNG_955",
+    "EX1_279",
+    "CS2_032",
+    "UNG_025",
+    "EX1_298"
    ]
   },
   {
@@ -5455,6 +5791,12 @@
      "id": "OG_318",
      "count": 1
     }
+   ],
+   "core": [
+    "LOOTA_104",
+    "ICCA07_004",
+    "LOOTA_107",
+    "FP1_003"
    ]
   },
   {
@@ -5579,6 +5921,16 @@
      "id": "EX1_080",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_274",
+    "EX1_080",
+    "EX1_594",
+    "CFM_620",
+    "EX1_287",
+    "LOOT_101",
+    "LOE_027",
+    "EX1_611"
    ]
   },
   {
@@ -5703,6 +6055,16 @@
      "id": "EX1_080",
      "count": 2
     }
+   ],
+   "core": [
+    "EX1_274",
+    "EX1_080",
+    "EX1_594",
+    "CFM_620",
+    "EX1_287",
+    "LOOT_101",
+    "LOE_027",
+    "EX1_611"
    ]
   },
   {
@@ -5787,6 +6149,14 @@
      "id": "GVG_114",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_048",
+    "EX1_005",
+    "LOE_019",
+    "LOOT_161",
+    "ICC_257",
+    "EX1_016"
    ]
   },
   {
@@ -5871,6 +6241,14 @@
      "id": "GVG_114",
      "count": 1
     }
+   ],
+   "core": [
+    "EX1_048",
+    "EX1_005",
+    "LOE_019",
+    "LOOT_161",
+    "ICC_257",
+    "EX1_016"
    ]
   },
   {
@@ -13726,6 +14104,9 @@
      "id": "LOOT_535",
      "count": 1
     }
+   ],
+   "core": [
+    "ICCA07_004"
    ]
   },
   {
@@ -13823,6 +14204,9 @@
      "id": "LOOT_535",
      "count": 1
     }
+   ],
+   "core": [
+    "ICCA07_004"
    ]
   },
   {
@@ -14154,6 +14538,9 @@
      "id": "GIL_190",
      "count": 1
     }
+   ],
+   "core": [
+    "ICCA05_003"
    ]
   },
   {
@@ -14251,6 +14638,9 @@
      "id": "GIL_190",
      "count": 1
     }
+   ],
+   "core": [
+    "ICCA05_003"
    ]
   },
   {
@@ -14352,6 +14742,9 @@
      "id": "EX1_279",
      "count": 1
     }
+   ],
+   "core": [
+    "ICCA04_002"
    ]
   },
   {
@@ -14453,6 +14846,9 @@
      "id": "EX1_279",
      "count": 1
     }
+   ],
+   "core": [
+    "ICCA04_002"
    ]
   },
   {
@@ -14566,6 +14962,9 @@
      "id": "DAL_070",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_13_03"
    ]
   },
   {
@@ -14679,6 +15078,9 @@
      "id": "DAL_070",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_13_03"
    ]
   },
   {
@@ -15010,6 +15412,9 @@
      "id": "DAL_070",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_04_05"
    ]
   },
   {
@@ -15123,6 +15528,9 @@
      "id": "DAL_070",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_04_05"
    ]
   },
   {
@@ -15240,6 +15648,9 @@
      "id": "TRL_542",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_05_02"
    ]
   },
   {
@@ -15357,6 +15768,9 @@
      "id": "TRL_542",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_05_02"
    ]
   },
   {
@@ -15474,6 +15888,13 @@
      "id": "DAL_561",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_07_03",
+    "KARA_07_05",
+    "KARA_07_06",
+    "KARA_07_07",
+    "KARA_07_08"
    ]
   },
   {
@@ -15591,6 +16012,13 @@
      "id": "DAL_561",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_07_03",
+    "KARA_07_05",
+    "KARA_07_06",
+    "KARA_07_07",
+    "KARA_07_08"
    ]
   },
   {
@@ -15692,6 +16120,11 @@
      "id": "TRL_541",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_08_03",
+    "CS2_105",
+    "KARA_08_05"
    ]
   },
   {
@@ -15793,6 +16226,11 @@
      "id": "TRL_541",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_08_03",
+    "CS2_105",
+    "KARA_08_05"
    ]
   },
   {
@@ -15890,6 +16328,13 @@
      "id": "DAL_561",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_09_03a",
+    "KARA_09_03",
+    "KARA_09_05",
+    "KARA_09_06",
+    "KARA_09_07"
    ]
   },
   {
@@ -15987,6 +16432,13 @@
      "id": "DAL_561",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_09_03a",
+    "KARA_09_03",
+    "KARA_09_05",
+    "KARA_09_06",
+    "KARA_09_07"
    ]
   },
   {
@@ -16092,6 +16544,9 @@
      "id": "KAR_711",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_12_03"
    ]
   },
   {
@@ -16197,6 +16652,9 @@
      "id": "KAR_711",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_12_03"
    ]
   },
   {
@@ -16496,6 +16954,13 @@
      "id": "EX1_279",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_00_05",
+    "KARA_00_07",
+    "KARA_00_08",
+    "KARA_00_09",
+    "KARA_00_11"
    ]
   },
   {
@@ -16609,6 +17074,13 @@
      "id": "EX1_279",
      "count": 1
     }
+   ],
+   "core": [
+    "KARA_00_05",
+    "KARA_00_07",
+    "KARA_00_08",
+    "KARA_00_09",
+    "KARA_00_11"
    ]
   },
   {
@@ -16717,6 +17189,9 @@
      "id": "LOOT_511",
      "count": 1
     }
+   ],
+   "core": [
+    "LOEA01_12"
    ]
   },
   {
@@ -16825,6 +17300,9 @@
      "id": "LOOT_511",
      "count": 1
     }
+   ],
+   "core": [
+    "LOEA01_12"
    ]
   },
   {
@@ -17354,6 +17832,10 @@
      "id": "OG_173",
      "count": 2
     }
+   ],
+   "core": [
+    "LOEA09_6",
+    "LOEA09_8"
    ]
   },
   {
@@ -17463,6 +17945,10 @@
      "id": "OG_173",
      "count": 2
     }
+   ],
+   "core": [
+    "LOEA09_6",
+    "LOEA09_8"
    ]
   },
   {
@@ -17560,6 +18046,9 @@
      "id": "LOOT_521",
      "count": 1
     }
+   ],
+   "core": [
+    "LOEA06_03"
    ]
   },
   {
@@ -17657,6 +18146,9 @@
      "id": "LOOT_521",
      "count": 1
     }
+   ],
+   "core": [
+    "LOEA06_03"
    ]
   },
   {
@@ -18855,6 +19347,11 @@
      "id": "LOEA16_5",
      "count": 2
     }
+   ],
+   "core": [
+    "LOEA16_3",
+    "LOEA16_4",
+    "LOEA16_5"
    ]
   },
   {
@@ -27740,6 +28237,9 @@
      "id": "LOOT_511",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX1_05"
    ]
   },
   {
@@ -27861,6 +28361,9 @@
      "id": "LOOT_511",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX1_05"
    ]
   },
   {
@@ -28200,6 +28703,9 @@
      "id": "TRL_542",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX3_03"
    ]
   },
   {
@@ -28313,6 +28819,9 @@
      "id": "TRL_542",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX3_03"
    ]
   },
   {
@@ -28430,6 +28939,9 @@
      "id": "DAL_724",
      "count": 2
     }
+   ],
+   "core": [
+    "NAX4_05"
    ]
   },
   {
@@ -28547,6 +29059,9 @@
      "id": "DAL_724",
      "count": 2
     }
+   ],
+   "core": [
+    "NAX4_05"
    ]
   },
   {
@@ -28640,6 +29155,9 @@
      "id": "ICC_090",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX5_03"
    ]
   },
   {
@@ -28733,6 +29251,9 @@
      "id": "ICC_090",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX5_03"
    ]
   },
   {
@@ -28850,6 +29371,10 @@
      "id": "ICC_085",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX6_03",
+    "NAX6_04"
    ]
   },
   {
@@ -28967,6 +29492,10 @@
      "id": "ICC_085",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX6_03",
+    "NAX6_04"
    ]
   },
   {
@@ -29072,6 +29601,9 @@
      "id": "TRL_513",
      "count": 2
     }
+   ],
+   "core": [
+    "NAX7_02"
    ]
   },
   {
@@ -29177,6 +29709,9 @@
      "id": "TRL_513",
      "count": 2
     }
+   ],
+   "core": [
+    "NAX7_02"
    ]
   },
   {
@@ -29278,6 +29813,11 @@
      "id": "DAL_724",
      "count": 2
     }
+   ],
+   "core": [
+    "NAX8_03",
+    "NAX8_04",
+    "NAX8_05"
    ]
   },
   {
@@ -29379,6 +29919,11 @@
      "id": "DAL_724",
      "count": 2
     }
+   ],
+   "core": [
+    "NAX8_03",
+    "NAX8_04",
+    "NAX8_05"
    ]
   },
   {
@@ -29489,6 +30034,9 @@
      "id": "AT_120",
      "count": 2
     }
+   ],
+   "core": [
+    "NAX9_07"
    ]
   },
   {
@@ -29599,6 +30147,9 @@
      "id": "AT_120",
      "count": 2
     }
+   ],
+   "core": [
+    "NAX9_07"
    ]
   },
   {
@@ -29704,6 +30255,9 @@
      "id": "TRL_541",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX10_02"
    ]
   },
   {
@@ -29809,6 +30363,9 @@
      "id": "TRL_541",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX10_02"
    ]
   },
   {
@@ -29922,6 +30479,9 @@
      "id": "LOOT_511",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX11_04"
    ]
   },
   {
@@ -30035,6 +30595,9 @@
      "id": "LOOT_511",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX11_04"
    ]
   },
   {
@@ -30156,6 +30719,10 @@
      "id": "TRL_541",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX12_03",
+    "NAX12_04"
    ]
   },
   {
@@ -30277,6 +30844,10 @@
      "id": "TRL_541",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX12_03",
+    "NAX12_04"
    ]
   },
   {
@@ -30390,6 +30961,9 @@
      "id": "ICC_090",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX13_03"
    ]
   },
   {
@@ -30503,6 +31077,9 @@
      "id": "ICC_090",
      "count": 1
     }
+   ],
+   "core": [
+    "NAX13_03"
    ]
   },
   {
@@ -30591,6 +31168,9 @@
      "id": "CS1_113",
      "count": 2
     }
+   ],
+   "core": [
+    "NAX15_03t"
    ]
   },
   {
@@ -30700,6 +31280,9 @@
      "id": "AT_072",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA01_4"
    ]
   },
   {
@@ -30809,6 +31392,9 @@
      "id": "AT_072",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA01_4"
    ]
   },
   {
@@ -31124,6 +31710,9 @@
      "id": "ICC_090",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA04_4"
    ]
   },
   {
@@ -31221,6 +31810,9 @@
      "id": "ICC_090",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA04_4"
    ]
   },
   {
@@ -31302,6 +31894,9 @@
      "id": "ICC_090",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA05_3"
    ]
   },
   {
@@ -31383,6 +31978,9 @@
      "id": "ICC_090",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA05_3"
    ]
   },
   {
@@ -31480,6 +32078,9 @@
      "id": "GIL_190",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA_01"
    ]
   },
   {
@@ -31577,6 +32178,9 @@
      "id": "GIL_190",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA_01"
    ]
   },
   {
@@ -31674,6 +32278,9 @@
      "id": "TRL_541",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA07_3"
    ]
   },
   {
@@ -31771,6 +32378,9 @@
      "id": "TRL_541",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA07_3"
    ]
   },
   {
@@ -31864,6 +32474,9 @@
      "id": "KAR_711",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA08_3"
    ]
   },
   {
@@ -31957,6 +32570,9 @@
      "id": "KAR_711",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA08_3"
    ]
   },
   {
@@ -32050,6 +32666,9 @@
      "id": "DAL_070",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA09_6"
    ]
   },
   {
@@ -32143,6 +32762,9 @@
      "id": "DAL_070",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA09_6"
    ]
   },
   {
@@ -32244,6 +32866,9 @@
      "id": "OG_317",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA10_6"
    ]
   },
   {
@@ -32345,6 +32970,9 @@
      "id": "OG_317",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA10_6"
    ]
   },
   {
@@ -32438,6 +33066,9 @@
      "id": "LOOT_540",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA11_3"
    ]
   },
   {
@@ -32531,6 +33162,9 @@
      "id": "LOOT_540",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA11_3"
    ]
   },
   {
@@ -33028,6 +33662,9 @@
      "id": "GVG_121",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA14_12"
    ]
   },
   {
@@ -33129,6 +33766,9 @@
      "id": "GVG_121",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA14_12"
    ]
   },
   {
@@ -33222,6 +33862,9 @@
      "id": "TRL_513",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA15_3"
    ]
   },
   {
@@ -33315,6 +33958,9 @@
      "id": "TRL_513",
      "count": 2
     }
+   ],
+   "core": [
+    "BRMA15_3"
    ]
   },
   {
@@ -33428,6 +34074,10 @@
      "id": "LOOT_380",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA16_3",
+    "BRMA16_4"
    ]
   },
   {
@@ -33541,6 +34191,10 @@
      "id": "LOOT_380",
      "count": 1
     }
+   ],
+   "core": [
+    "BRMA16_3",
+    "BRMA16_4"
    ]
   },
   {
@@ -50070,96 +50724,118 @@
    ],
    "deck": [
     {
-     "id": "BOT_509",
+     "id": "CORE_RLK_116",
+     "name": "Necrotic Mortician",
      "count": 2
     },
     {
-     "id": "CORE_EX1_096",
+     "id": "RLK_057",
+     "name": "Dark Transformation",
      "count": 2
     },
     {
-     "id": "DAL_030",
+     "id": "CORE_EDR_003",
+     "name": "Falric",
      "count": 1
     },
     {
-     "id": "FP1_002",
+     "id": "CORE_RLK_087",
+     "name": "Asphyxiate",
      "count": 2
     },
     {
-     "id": "ULD_266",
+     "id": "CORE_RLK_121",
+     "name": "Acolyte of Death",
      "count": 2
     },
     {
      "id": "ICCA08_017",
+     "name": "Val'kyr Shadowguard",
      "count": 1
     },
     {
-     "id": "LOOT_534",
+     "id": "RLK_708",
+     "name": "Chillfallen Baron",
      "count": 2
     },
     {
-     "id": "ULD_250",
+     "id": "TLC_443",
+     "name": "Reluctant Wrangler",
      "count": 2
     },
     {
-     "id": "UNG_037",
-     "count": 2
-    },
-    {
-     "id": "ICC_026",
-     "count": 2
-    },
-    {
-     "id": "ICC_213",
+     "id": "RLK_223",
+     "name": "Thassarian",
      "count": 1
     },
     {
-     "id": "OG_249",
+     "id": "RLK_707",
+     "name": "Grave Strength",
+     "count": 2
+    },
+    {
+     "id": "RLK_709",
+     "name": "Remorseless Winter",
      "count": 2
     },
     {
      "id": "DAL_039",
+     "name": "Convincing Infiltrator",
+     "count": 1
+    },
+    {
+     "id": "FP1_012",
+     "name": "Sludge Belcher",
      "count": 2
     },
     {
-     "id": "ICC_098",
+     "id": "FP1_030",
+     "name": "Loatheb",
      "count": 1
     },
     {
-     "id": "ICC_257",
+     "id": "RLK_035",
+     "name": "Corpse Explosion",
      "count": 1
     },
     {
-     "id": "CORE_EX1_110",
+     "id": "AV_325",
+     "name": "Undying Disciple",
      "count": 1
     },
     {
-     "id": "GIL_805",
+     "id": "CORE_RLK_505",
+     "name": "Marrow Manipulator",
+     "count": 2
+    },
+    {
+     "id": "CORE_RLK_706",
+     "name": "Alexandros Mograine",
      "count": 1
     },
     {
-     "id": "ICC_900",
+     "id": "RLK_071",
+     "name": "Patchwerk",
      "count": 1
     },
     {
-     "id": "LOE_089",
-     "count": 1
-    },
-    {
-     "id": "LOOT_507",
+     "id": "FP1_013",
+     "name": "Kel'Thuzad",
      "count": 1
     }
    ],
    "core": [
     "ICCA08_017",
-    "BOT_509",
-    "LOOT_534",
-    "ULD_266",
-    "DAL_039",
-    "ICC_257",
-    "ICC_213",
-    "GIL_805",
-    "LOOT_507"
+    "CORE_EDR_003",
+    "RLK_223",
+    "FP1_013",
+    "CORE_RLK_706",
+    "RLK_071",
+    "RLK_707",
+    "CORE_RLK_505",
+    "RLK_057",
+    "CORE_RLK_121",
+    "TLC_443"
    ]
   },
   {
@@ -50282,82 +50958,118 @@
    ],
    "deck": [
     {
-     "id": "CATA_556",
-     "count": 2
-    },
-    {
      "id": "AT_116",
+     "name": "Wyrmrest Agent",
      "count": 2
     },
     {
      "id": "BRMA17_7",
+     "name": "Chromatic Prototype",
      "count": 2
     },
     {
      "id": "CORE_KAR_062",
-     "count": 2
-    },
-    {
-     "id": "TRL_523",
-     "count": 1
-    },
-    {
-     "id": "BRM_033",
+     "name": "Netherspite Historian",
      "count": 2
     },
     {
      "id": "DRG_081",
+     "name": "Scalerider",
      "count": 2
     },
     {
-     "id": "LOOT_528",
+     "id": "DRG_307",
+     "name": "Breath of the Infinite",
      "count": 2
     },
     {
-     "id": "AT_017",
+     "id": "RLK_915",
+     "name": "Amber Whelp",
      "count": 2
     },
     {
-     "id": "DRG_054",
+     "id": "TOY_714",
+     "name": "Fly Off the Shelves",
      "count": 2
     },
     {
-     "id": "EX1_284",
-     "count": 2
-    },
-    {
-     "id": "ICC_029",
-     "count": 2
-    },
-    {
-     "id": "CFM_806",
+     "id": "DRG_257",
+     "name": "Frizz Kindleroost",
      "count": 1
     },
     {
-     "id": "ICC_027",
+     "id": "BRM_034",
+     "name": "Blackwing Corruptor",
+     "count": 2
+    },
+    {
+     "id": "CATA_999",
+     "name": "Earthen Drake",
+     "count": 2
+    },
+    {
+     "id": "CFM_605",
+     "name": "Drakonid Operative",
+     "count": 1
+    },
+    {
+     "id": "CFM_662",
+     "name": "Dragonfire Potion",
+     "count": 1
+    },
+    {
+     "id": "CS2_046",
+     "name": "Bloodlust",
+     "count": 2
+    },
+    {
+     "id": "FP1_030",
+     "name": "Loatheb",
+     "count": 1
+    },
+    {
+     "id": "CFM_806",
+     "name": "Wrathion",
      "count": 1
     },
     {
      "id": "KAR_033",
-     "count": 2
+     "name": "Book Wyrm",
+     "count": 1
     },
     {
-     "id": "OG_271",
+     "id": "EDR_844",
+     "name": "Naralex, Herald of the Flights",
      "count": 1
     },
     {
      "id": "TRL_569",
-     "count": 2
+     "name": "Crowd Roaster",
+     "count": 1
+    },
+    {
+     "id": "DRG_213",
+     "name": "Twin Tyrant",
+     "count": 1
+    },
+    {
+     "id": "ONY_004",
+     "name": "Raid Boss Onyxia",
+     "count": 1
     }
    ],
    "core": [
     "BRMA17_7",
-    "LOOT_528",
-    "AT_017",
-    "ICC_029",
-    "EX1_284",
-    "KAR_033",
-    "TRL_569"
+    "DRG_257",
+    "EDR_844",
+    "ONY_004",
+    "CFM_806",
+    "CS2_046",
+    "CATA_999",
+    "TOY_714",
+    "DRG_307",
+    "BRM_034",
+    "KAR_033"
    ]
   },
   {
@@ -50374,14 +51086,6 @@
     "LOOTA_804"
    ],
    "deck": [
-    {
-     "id": "CORE_EX1_302",
-     "count": 1
-    },
-    {
-     "id": "CORE_EX1_319",
-     "count": 2
-    },
     {
      "id": "LOOT_014",
      "count": 2
@@ -50408,7 +51112,7 @@
     },
     {
      "id": "CS2_057",
-     "count": 2
+     "count": 1
     },
     {
      "id": "DMF_113",
@@ -50441,6 +51145,18 @@
     {
      "id": "EX1_185",
      "count": 2
+    },
+    {
+     "id": "ICC_075",
+     "count": 2
+    },
+    {
+     "id": "CFM_751",
+     "count": 1
+    },
+    {
+     "id": "GDB_145",
+     "count": 1
     }
    ],
    "core": [
@@ -50485,10 +51201,6 @@
      "count": 1
     },
     {
-     "id": "RLK_117",
-     "count": 2
-    },
-    {
      "id": "WW_376",
      "count": 2
     },
@@ -50526,10 +51238,6 @@
     },
     {
      "id": "UNG_079",
-     "count": 2
-    },
-    {
-     "id": "UNG_087",
      "count": 1
     },
     {
@@ -50537,11 +51245,23 @@
      "count": 1
     },
     {
-     "id": "TRL_232",
+     "id": "GVG_113",
      "count": 1
     },
     {
-     "id": "GVG_113",
+     "id": "CORE_OG_149",
+     "count": 2
+    },
+    {
+     "id": "UNG_933",
+     "count": 1
+    },
+    {
+     "id": "DINO_401",
+     "count": 1
+    },
+    {
+     "id": "CORE_EX1_414",
      "count": 1
     }
    ],
@@ -50549,7 +51269,6 @@
     "TRL_327",
     "SCH_317",
     "UNG_079",
-    "UNG_087",
     "CORE_SCH_605",
     "WW_376",
     "TRL_015",
@@ -50577,96 +51296,118 @@
    ],
    "deck": [
     {
-     "id": "AT_029",
-     "count": 2
-    },
-    {
-     "id": "NX2_006",
-     "count": 2
-    },
-    {
-     "id": "LOOT_033",
-     "count": 2
-    },
-    {
-     "id": "TRL_071",
+     "id": "TOY_516",
+     "name": "Bargain Bin Buccaneer",
      "count": 2
     },
     {
      "id": "CORE_NEW1_027",
+     "name": "Southsea Captain",
      "count": 2
     },
     {
-     "id": "ICC_850",
+     "id": "TRL_071",
+     "name": "Bloodsail Howler",
      "count": 2
     },
     {
-     "id": "TRL_124",
+     "id": "VAC_701",
+     "name": "Swarthy Swordshiner",
      "count": 2
     },
     {
      "id": "TSC_085",
+     "name": "Cutlass Courier",
      "count": 2
+    },
+    {
+     "id": "LOOT_033",
+     "name": "Cavern Shinyfinder",
+     "count": 1
+    },
+    {
+     "id": "TRL_124",
+     "name": "Raiding Party",
+     "count": 1
+    },
+    {
+     "id": "ICC_850",
+     "name": "Shadowblade",
+     "count": 2
+    },
+    {
+     "id": "DED_510",
+     "name": "Edwin, Defias Kingpin",
+     "count": 1
     },
     {
      "id": "CFM_651",
-     "count": 1
-    },
-    {
-     "id": "OG_267",
+     "name": "Naga Corsair",
      "count": 2
     },
     {
-     "id": "BRM_008",
-     "count": 1
-    },
-    {
-     "id": "CS2_077",
+     "id": "BAR_316",
+     "name": "Oil Rig Ambusher",
      "count": 2
-    },
-    {
-     "id": "NEW1_024",
-     "count": 1
     },
     {
      "id": "TOY_511",
+     "name": "Shoplifter Goldbeard",
      "count": 1
     },
     {
-     "id": "OG_161",
+     "id": "NEW1_024",
+     "name": "Captain Greenskin",
      "count": 1
     },
     {
-     "id": "TSC_932",
+     "id": "BRM_008",
+     "name": "Dark Iron Skulker",
      "count": 2
     },
     {
-     "id": "AT_070",
+     "id": "CFM_342",
+     "name": "Luckydo Buccaneer",
+     "count": 2
+    },
+    {
+     "id": "MAW_033",
+     "name": "Sylvanas, the Accused",
      "count": 1
     },
     {
      "id": "DED_006",
+     "name": "Mr. Smite",
+     "count": 1
+    },
+    {
+     "id": "GVG_110",
+     "name": "Dr. Boom",
      "count": 1
     },
     {
      "id": "TRL_126",
+     "name": "Captain Hooktusk",
+     "count": 1
+    },
+    {
+     "id": "DED_525",
+     "name": "Goliath, Sneed's Masterpiece",
      "count": 1
     }
    ],
    "core": [
+    "TRL_126",
     "DED_006",
     "TOY_511",
-    "AT_029",
-    "ICC_850",
-    "AT_070",
     "NEW1_024",
-    "TRL_126",
-    "TRL_071",
-    "NX2_006",
-    "OG_267",
-    "CS2_077",
-    "LOOT_033",
-    "OG_161",
+    "DED_510",
+    "MAW_033",
+    "DED_525",
+    "GVG_110",
+    "CFM_342",
+    "VAC_701",
+    "CORE_NEW1_027",
     "BRM_008"
    ]
   },
@@ -50685,78 +51426,107 @@
    ],
    "deck": [
     {
-     "id": "CORE_EX1_319",
-     "count": 2
-    },
-    {
-     "id": "LOOT_014",
-     "count": 2
-    },
-    {
-     "id": "AT_026",
-     "count": 2
-    },
-    {
      "id": "BOT_443",
+     "name": "Void Analyst",
      "count": 2
     },
     {
      "id": "BRM_006",
+     "name": "Imp Gang Boss",
      "count": 2
     },
     {
-     "id": "CS2_057",
+     "id": "GDB_132",
+     "name": "Relentless Wrathguard",
      "count": 2
     },
     {
-     "id": "EX1_317",
+     "id": "AV_309",
+     "name": "Piggyback Imp",
      "count": 2
     },
     {
-     "id": "CFM_610",
-     "count": 2
-    },
-    {
-     "id": "EX1_313",
+     "id": "JAIL_399",
+     "name": "Imp Gang Stooge",
      "count": 2
     },
     {
      "id": "FP1_022",
+     "name": "Voidcaller",
      "count": 2
+    },
+    {
+     "id": "BT_728",
+     "name": "Disguised Wanderer",
+     "count": 2
+    },
+    {
+     "id": "FIR_924",
+     "name": "Shadowflame Stalker",
+     "count": 2
+    },
+    {
+     "id": "LOOT_306",
+     "name": "Possessed Lackey",
+     "count": 2
+    },
+    {
+     "id": "ICC_075",
+     "name": "Despicable Dreadlord",
+     "count": 2
+    },
+    {
+     "id": "SW_086",
+     "name": "Shady Bartender",
+     "count": 1
     },
     {
      "id": "EX1_320",
+     "name": "Bane of Doom",
      "count": 2
     },
     {
-     "id": "CFM_663",
+     "id": "DMF_533",
+     "name": "Ring Matron",
      "count": 2
     },
     {
-     "id": "AT_020",
-     "count": 2
+     "id": "EX1_614",
+     "name": "Illidan Stormrage",
+     "count": 1
     },
     {
-     "id": "EX1_185",
-     "count": 2
+     "id": "CORE_SCH_181",
+     "name": "Archwitch Willow",
+     "count": 1
+    },
+    {
+     "id": "EDR_486",
+     "name": "Scorching Observer",
+     "count": 1
     },
     {
      "id": "GVG_021",
+     "name": "Mal'Ganis",
      "count": 1
     },
     {
      "id": "LOOT_368",
+     "name": "Voidlord",
      "count": 1
     }
    ],
    "core": [
-    "FP1_022",
-    "CFM_610",
-    "EX1_313",
-    "AT_020",
-    "EX1_185",
+    "GVG_021",
     "LOOT_368",
-    "GVG_021"
+    "EDR_486",
+    "CORE_SCH_181",
+    "FP1_022",
+    "LOOT_306",
+    "BT_728",
+    "DMF_533",
+    "ICC_075",
+    "JAIL_399"
    ]
   }
  ],
@@ -62836,7 +63606,6 @@
    "LOOTA_800",
    "ULDA_045",
    "DALA_728",
-   "DALA_737",
    "PVPDR_BAR_Passive11",
    "DALA_736",
    "ULDA_208",
@@ -62935,7 +63704,20 @@
    "ICCA01_003",
    "ICCA08_022",
    "ICCA08_023",
-   "TRLA_807"
+   "TRLA_807",
+   "PVPDR_SW_Passive_01",
+   "PVPDR_SCH_Passive16",
+   "BRMC_95h",
+   "FB_Champs_LOOT_333",
+   "PVPDR_AV_Passive15",
+   "BCON_016",
+   "TB_SPT_DPromoSpell1",
+   "PVPDR_AV_Passive17",
+   "PVPDR_AV_Passive33",
+   "PVPDR_AV_Passive21",
+   "PVPDR_SCH_Passive22",
+   "PVPDR_SCH_Passive24",
+   "PVPDR_BAR_Passive07"
   ],
   "active": [
    "LOOTA_819",
@@ -62997,7 +63779,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63017,7 +63798,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63027,15 +63807,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63061,12 +63838,16 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
-    "PVPDR_SCH_Passive36",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_BAR_Passive15",
     "DALA_711",
     "DALA_727",
     "PVPDR_AV_Passive35",
-    "PVPDR_AV_Passive08"
+    "PVPDR_AV_Passive08",
+    "PVPDR_SCH_Passive22"
    ],
    "HUNTER": [
     "LOOTA_846",
@@ -63095,7 +63876,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63115,7 +63895,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63125,15 +63904,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63159,12 +63935,16 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
-    "PVPDR_SCH_Passive36",
-    "LOOTA_818",
-    "GILA_607",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "ULDA_407",
     "DALA_726",
-    "ULDA_012"
+    "ULDA_012",
+    "RLK_214t",
+    "BRMC_95h",
+    "PVPDR_SCH_Passive22"
    ],
    "MAGE": [
     "LOOTA_846",
@@ -63193,7 +63973,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63213,7 +63992,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63223,15 +64001,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63257,6 +64032,10 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_BAR_Passive22",
     "PVPDR_AV_Passive13",
     "PVPDR_AV_Neutralt8",
@@ -63291,7 +64070,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63311,7 +64089,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63321,15 +64098,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63355,12 +64129,16 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_TSC_Passive5",
     "PVPDR_BAR_Passive25",
-    "PVPDR_BAR_Passive24",
-    "LOOTA_818",
     "PVPDR_BAR_Passive03",
-    "ULDA_304"
+    "ULDA_304",
+    "FB_Champs_LOOT_333",
+    "PVPDR_AV_Passive15"
    ],
    "PRIEST": [
     "LOOTA_846",
@@ -63389,7 +64167,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63409,7 +64186,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63419,15 +64195,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63453,6 +64226,10 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_BAR_Passive25",
     "ULDA_304",
     "ULDA_010",
@@ -63487,7 +64264,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63507,7 +64283,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63517,15 +64292,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63551,12 +64323,16 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_TSC_Passive4",
-    "LOOTA_818",
-    "GILA_607",
     "GILA_511",
-    "DALA_706",
-    "ULDA_038"
+    "ULDA_038",
+    "ICCA08_022",
+    "PVPDR_SCH_Passive16",
+    "BCON_016"
    ],
    "SHAMAN": [
     "LOOTA_846",
@@ -63585,7 +64361,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63605,7 +64380,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63615,15 +64389,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63649,12 +64420,16 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_TSC_Passive5",
     "PVPDR_BAR_Passive09",
-    "DALA_706",
     "ULDA_036",
     "PVPDR_AV_Neutralt8",
-    "PVPDR_AV_Passive31"
+    "PVPDR_AV_Passive31",
+    "TB_SPT_DPromoSpell1"
    ],
    "WARLOCK": [
     "LOOTA_846",
@@ -63683,7 +64458,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63703,7 +64477,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63713,15 +64486,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63747,12 +64517,16 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_SCH_Passive18",
     "PVPDR_BAR_Passive18",
-    "DALA_706",
     "DALA_717",
     "ULDA_008",
-    "PVPDR_REV_Passive4"
+    "PVPDR_REV_Passive4",
+    "PVPDR_AV_Passive17"
    ],
    "WARRIOR": [
     "LOOTA_846",
@@ -63781,7 +64555,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63801,7 +64574,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63811,15 +64583,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63845,12 +64614,15 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_TSC_Passive4",
-    "LOOTA_818",
-    "GILA_607",
-    "DALA_706",
     "ULDA_406",
-    "ULDA_502"
+    "ULDA_502",
+    "PVPDR_SCH_Passive16",
+    "PVPDR_AV_Passive33"
    ],
    "DEMONHUNTER": [
     "LOOTA_846",
@@ -63879,7 +64651,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63899,7 +64670,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -63909,15 +64679,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -63943,6 +64710,10 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_BAR_Passive18",
     "BAR_891t",
     "TOY_400t8",
@@ -63977,7 +64748,6 @@
     "LOOTA_800",
     "ULDA_045",
     "DALA_728",
-    "DALA_737",
     "PVPDR_BAR_Passive11",
     "DALA_736",
     "ULDA_208",
@@ -63997,7 +64767,6 @@
     "PVPDR_SW_Passive_03",
     "PVPDR_SW_Passive21",
     "PVPDR_SW_Passive_02",
-    "PVPDR_SW_Passive_04",
     "PVPDR_BAR_Passive01",
     "PVPDR_REV_Passive2",
     "PVPDR_AV_Passive03",
@@ -64007,15 +64776,12 @@
     "LOOTA_804",
     "ULDA_101",
     "GILA_814",
-    "PVPDR_SCH_Passive19",
     "LOOTA_828",
     "ULDA_014",
     "PVPDR_BAR_Passive06",
-    "PVPDR_SCH_Passive10",
     "GILA_415",
     "ULDA_005",
     "DALA_731",
-    "PVPDR_SCH_Passive34",
     "PVPDR_SCH_Passive39",
     "DALA_700",
     "ULDA_503",
@@ -64041,6 +64807,10 @@
     "PVPDR_BAR_Passive04",
     "GILA_911",
     "TRLA_807",
+    "PVPDR_SW_Passive_01",
+    "PVPDR_AV_Passive21",
+    "PVPDR_SCH_Passive24",
+    "PVPDR_BAR_Passive07",
     "PVPDR_REV_Passive4",
     "PVPDR_BAR_Passive20",
     "ICCA01_004",
@@ -64085,10 +64855,9 @@
    "LOOTA_818": "rare",
    "LOOTA_802": "rare",
    "GILA_607": "common",
-   "LOOTA_800": "rare",
+   "LOOTA_800": "legendary",
    "ULDA_045": "legendary",
    "DALA_728": "common",
-   "DALA_737": "common",
    "PVPDR_BAR_Passive11": "common",
    "DALA_736": "rare",
    "ULDA_208": "rare",
@@ -64212,12 +64981,25 @@
    "TOY_400t8": "common",
    "KARA_07_06heroic": "common",
    "RLK_214t": "epic",
-   "TOY_400t3": "rare",
+   "TOY_400t3": "epic",
    "ICCA01_004": "common",
    "ICCA01_003": "common",
    "ICCA08_022": "rare",
    "ICCA08_023": "epic",
-   "TRLA_807": "legendary"
+   "TRLA_807": "legendary",
+   "PVPDR_SW_Passive_01": "rare",
+   "PVPDR_SCH_Passive16": "epic",
+   "BRMC_95h": "rare",
+   "FB_Champs_LOOT_333": "common",
+   "PVPDR_AV_Passive15": "rare",
+   "BCON_016": "rare",
+   "TB_SPT_DPromoSpell1": "rare",
+   "PVPDR_AV_Passive17": "common",
+   "PVPDR_AV_Passive33": "rare",
+   "PVPDR_AV_Passive21": "rare",
+   "PVPDR_SCH_Passive22": "common",
+   "PVPDR_SCH_Passive24": "common",
+   "PVPDR_BAR_Passive07": "rare"
   },
   "rarityOdds": [
    {
@@ -64257,10 +65039,6 @@
    "PVPDR_BAR_Passive22": [
     "MAGE"
    ],
-   "PVPDR_SCH_Passive36": [
-    "DRUID",
-    "HUNTER"
-   ],
    "PVPDR_BAR_Passive18": [
     "WARLOCK",
     "DEMONHUNTER"
@@ -64269,25 +65047,11 @@
     "PALADIN",
     "PRIEST"
    ],
-   "PVPDR_BAR_Passive24": [
-    "PALADIN"
-   ],
    "PVPDR_BAR_Passive15": [
     "DRUID"
    ],
    "PVPDR_AV_Passive13": [
     "MAGE"
-   ],
-   "LOOTA_818": [
-    "HUNTER",
-    "PALADIN",
-    "ROGUE",
-    "WARRIOR"
-   ],
-   "GILA_607": [
-    "HUNTER",
-    "ROGUE",
-    "WARRIOR"
    ],
    "GILA_511": [
     "ROGUE"
@@ -64297,12 +65061,6 @@
    ],
    "PVPDR_BAR_Passive03": [
     "PALADIN"
-   ],
-   "DALA_706": [
-    "ROGUE",
-    "SHAMAN",
-    "WARLOCK",
-    "WARRIOR"
    ],
    "DALA_711": [
     "DRUID"
@@ -64388,7 +65146,8 @@
     "DEMONHUNTER"
    ],
    "RLK_214t": [
-    "DEMONHUNTER"
+    "DEMONHUNTER",
+    "HUNTER"
    ],
    "TOY_400t3": [
     "DEMONHUNTER"
@@ -64400,10 +65159,40 @@
     "DEATHKNIGHT"
    ],
    "ICCA08_022": [
-    "DEATHKNIGHT"
+    "DEATHKNIGHT",
+    "ROGUE"
    ],
    "ICCA08_023": [
     "DEATHKNIGHT"
+   ],
+   "PVPDR_SCH_Passive16": [
+    "ROGUE",
+    "WARRIOR"
+   ],
+   "BRMC_95h": [
+    "HUNTER"
+   ],
+   "FB_Champs_LOOT_333": [
+    "PALADIN"
+   ],
+   "PVPDR_AV_Passive15": [
+    "PALADIN"
+   ],
+   "BCON_016": [
+    "ROGUE"
+   ],
+   "TB_SPT_DPromoSpell1": [
+    "SHAMAN"
+   ],
+   "PVPDR_AV_Passive17": [
+    "WARLOCK"
+   ],
+   "PVPDR_AV_Passive33": [
+    "WARRIOR"
+   ],
+   "PVPDR_SCH_Passive22": [
+    "DRUID",
+    "HUNTER"
    ]
   },
   "fightsOnly": true,
@@ -64411,6 +65200,294 @@
    "chance": 45,
    "passed": 25,
    "relics": {
+    "PVPDR_SCH_Passive16": {
+     "match": [
+      {
+       "tags": [
+        "weapon"
+       ]
+      }
+     ],
+     "share": 15,
+     "must": true,
+     "always": [
+      "ROGUE"
+     ]
+    },
+    "BRMC_95h": {
+     "match": [
+      {
+       "tags": [
+        "beast"
+       ]
+      }
+     ],
+     "share": 25,
+     "must": true
+    },
+    "FB_Champs_LOOT_333": {
+     "match": [
+      {
+       "tags": [
+        "silver-hand"
+       ]
+      }
+     ],
+     "share": 15
+    },
+    "BCON_016": {
+     "match": [
+      {
+       "tags": [
+        "stealth"
+       ]
+      }
+     ],
+     "share": 15,
+     "must": true
+    },
+    "TB_SPT_DPromoSpell1": {
+     "match": [
+      {
+       "cards": [
+        "AT_044",
+        "AV_333",
+        "BAR_044",
+        "BAR_318",
+        "BAR_321",
+        "BAR_533",
+        "BAR_536",
+        "BAR_549",
+        "BE_801",
+        "BE_802",
+        "BOT_054",
+        "BOT_093",
+        "BOT_245",
+        "BOT_246",
+        "BOT_404",
+        "BOT_420",
+        "BOT_444",
+        "BT_100",
+        "BT_101",
+        "BT_110",
+        "BT_128",
+        "BT_129",
+        "BT_130",
+        "BT_132",
+        "CATA_134",
+        "CATA_135",
+        "CATA_138",
+        "CATA_567",
+        "CATA_568",
+        "CFM_696",
+        "CFM_713",
+        "CORE_AT_037",
+        "CORE_BOT_451",
+        "CORE_CS2_074",
+        "CORE_EX1_154",
+        "CORE_EX1_169",
+        "CORE_EX1_238",
+        "CORE_EX1_246",
+        "CORE_EX1_259",
+        "CORE_LOOT_309",
+        "CORE_LOOT_373",
+        "CORE_TSC_650",
+        "CS2_013",
+        "CS2_039",
+        "DAL_009",
+        "DAL_071",
+        "DAL_256",
+        "DAL_350",
+        "DAL_351",
+        "DAL_432",
+        "DEEP_009",
+        "DEEP_010",
+        "DEEP_026",
+        "DMF_058",
+        "DMF_701",
+        "DMF_702",
+        "DMF_732",
+        "DRG_006",
+        "DRG_215",
+        "DRG_219",
+        "DRG_311",
+        "DRG_314",
+        "DRG_315",
+        "DRG_318",
+        "EDR_060",
+        "EDR_232",
+        "EDR_233",
+        "EDR_255",
+        "EDR_261",
+        "EDR_262",
+        "EDR_273",
+        "EDR_843",
+        "EDR_846",
+        "EDR_848",
+        "END_009",
+        "ETC_356",
+        "ETC_373",
+        "ETC_387",
+        "EX1_158",
+        "EX1_161",
+        "EX1_164",
+        "EX1_251",
+        "EX1_571",
+        "FP1_019",
+        "FP1_025",
+        "GDB_445",
+        "GIL_553",
+        "GIL_586",
+        "GIL_600",
+        "GVG_038",
+        "GVG_041",
+        "ICC_054",
+        "ICC_221",
+        "JAIL_805",
+        "KAR_073",
+        "KAR_075",
+        "LOOT_051",
+        "LOOT_064",
+        "LOOT_080",
+        "MAW_024",
+        "MEND_042",
+        "MIS_301",
+        "MIS_701",
+        "NX2_011",
+        "OG_027",
+        "OG_045",
+        "OG_195",
+        "OG_206",
+        "REV_307",
+        "REV_311",
+        "REV_313",
+        "REV_336",
+        "REV_361",
+        "REV_365",
+        "REV_924",
+        "RLK_655",
+        "SCH_333",
+        "SCH_427",
+        "SCH_535",
+        "SCH_612",
+        "SW_035",
+        "SW_422",
+        "SW_437",
+        "TID_005",
+        "TID_075",
+        "TIME_212",
+        "TIME_215",
+        "TIME_216",
+        "TIME_701",
+        "TIME_702",
+        "TLC_230",
+        "TLC_235",
+        "TLC_236",
+        "TOY_506",
+        "TOY_508",
+        "TOY_805",
+        "TRL_254",
+        "TSC_209",
+        "TSC_651",
+        "TSC_656",
+        "TSC_923",
+        "TTN_317",
+        "TTN_722",
+        "TTN_830",
+        "TTN_831",
+        "TTN_930",
+        "TTN_951",
+        "TTN_954",
+        "TTN_955",
+        "ULD_135",
+        "ULD_171",
+        "ULD_181",
+        "ULD_273",
+        "UNG_060",
+        "UNG_103",
+        "UNG_108",
+        "UNG_111",
+        "UNG_856",
+        "UNG_927",
+        "UNG_956",
+        "VAC_329",
+        "VAC_508",
+        "WORK_024",
+        "WORK_050",
+        "WW_080",
+        "WW_090",
+        "WW_818",
+        "WW_823",
+        "YOD_020",
+        "YOD_041",
+        "YOG_522",
+        "YOP_015",
+        "YOP_023",
+        "YOP_026"
+       ]
+      }
+     ],
+     "share": 15,
+     "must": true
+    },
+    "PVPDR_AV_Passive17": {
+     "match": [
+      {
+       "tags": [
+        "imp"
+       ]
+      }
+     ],
+     "share": 15,
+     "must": true
+    },
+    "PVPDR_SCH_Passive22": {
+     "match": [
+      {
+       "tags": [
+        "beast"
+       ]
+      }
+     ],
+     "share": 25,
+     "must": true
+    },
+    "PVPDR_BAR_Passive07": {
+     "match": [
+      {
+       "tags": [
+        "discover"
+       ]
+      }
+     ],
+     "share": 20,
+     "must": true
+    },
+    "PVPDR_AV_Passive21": {
+     "match": [
+      {
+       "text": "\\bminion types?\\b|(?<!\\d/\\d\\s)(?<!\\b(?:add|discover|get|summon)\\s(?:an?|two|three|\\d)\\s(?:random\\s)?)\\b(?:Beast|Demon|Dragon|Elemental|Mech|Murloc|Naga|Pirate|Quilboar|Totem|Undead|Draenei)s?\\b"
+      }
+     ],
+     "share": 20,
+     "must": true,
+     "with": [
+      "PVPDR_SCH_Passive20",
+      "PVPDR_SCH_Passive22",
+      "PVPDR_SCH_Passive36",
+      "PVPDR_AV_Neutralt8",
+      "PVPDR_AV_Passive31",
+      "PVPDR_REV_Passive4",
+      "PVPDR_TSC_Passive2",
+      "PVPDR_TSC_Passive3",
+      "PVPDR_TSC_Passive4",
+      "PVPDR_TSC_Passive5",
+      "PVPDR_SCH_Passive18",
+      "KARA_07_06heroic",
+      "ICCA08_023",
+      "BRMC_95h"
+     ]
+    },
     "PVPDR_AV_Neutralt8": {
      "match": [
       {
@@ -64520,17 +65597,6 @@
      "share": 25,
      "must": true
     },
-    "PVPDR_SCH_Passive36": {
-     "match": [
-      {
-       "tags": [
-        "beast"
-       ]
-      }
-     ],
-     "share": 25,
-     "must": true
-    },
     "LOOTA_846": {
      "match": [
       {
@@ -64604,15 +65670,6 @@
      "must": true
     },
     "ULDA_005": {
-     "match": [
-      {
-       "keyword": "deathrattle"
-      }
-     ],
-     "share": 25,
-     "must": true
-    },
-    "PVPDR_SCH_Passive10": {
      "match": [
       {
        "keyword": "deathrattle"
@@ -65326,144 +66383,6 @@
      "share": 15,
      "must": true
     },
-    "PVPDR_BAR_Passive24": {
-     "match": [
-      {
-       "cards": [
-        "AT_074",
-        "AV_213",
-        "AV_315",
-        "AV_329",
-        "AV_330",
-        "AV_338",
-        "BAR_308",
-        "BAR_309",
-        "BAR_314",
-        "BAR_880",
-        "BAR_881",
-        "BE_142",
-        "BE_146",
-        "BE_153",
-        "BE_183",
-        "BRM_017",
-        "BT_011",
-        "BT_024",
-        "BT_025",
-        "BT_252",
-        "BT_257",
-        "CATA_302",
-        "CATA_308",
-        "CATA_479",
-        "CATA_480",
-        "CORE_AT_055",
-        "CORE_BT_292",
-        "CORE_CFM_604",
-        "CORE_CS1_112",
-        "CORE_CS1_130",
-        "CORE_CS2_004",
-        "CORE_CS2_093",
-        "CORE_CS2_094",
-        "CORE_EX1_619",
-        "CORE_KAR_077",
-        "CORE_TSC_076",
-        "CS2_092",
-        "CS2_236",
-        "DAL_568",
-        "DAL_724",
-        "DED_502",
-        "DINO_426",
-        "EDR_264",
-        "ETC_314",
-        "ETC_318",
-        "ETC_320",
-        "ETC_330",
-        "ETC_335",
-        "ETC_338",
-        "ETC_506",
-        "EX1_136",
-        "EX1_184",
-        "EX1_354",
-        "EX1_355",
-        "EX1_363",
-        "EX1_379",
-        "EX1_384",
-        "EX1_621",
-        "EX1_624",
-        "FP1_020",
-        "GDB_137",
-        "GDB_138",
-        "GDB_139",
-        "GDB_140",
-        "GDB_439",
-        "GDB_457",
-        "GDB_460",
-        "GIL_661",
-        "GVG_008",
-        "GVG_010",
-        "GVG_012",
-        "JAIL_326",
-        "JAIL_327",
-        "JAIL_913",
-        "KAR_013",
-        "LOOT_088",
-        "LOOT_091",
-        "LOOT_278",
-        "LOOT_507",
-        "MAW_021",
-        "MEND_802",
-        "MIS_709",
-        "OG_118",
-        "OG_198",
-        "REV_248",
-        "REV_249",
-        "REV_252",
-        "REV_950",
-        "RLK_590",
-        "RLK_918",
-        "RLK_922",
-        "SCH_138",
-        "SCH_302",
-        "SCH_524",
-        "SW_049",
-        "SW_441",
-        "TIME_016",
-        "TIME_018",
-        "TIME_700",
-        "TLC_477",
-        "TOY_384",
-        "TOY_808",
-        "TRL_128",
-        "TSC_061",
-        "TSC_210",
-        "TSC_952",
-        "TTN_430",
-        "TTN_483",
-        "TTN_745",
-        "TTN_851",
-        "TTN_854",
-        "TTN_855t",
-        "TTN_908",
-        "ULD_143",
-        "ULD_272",
-        "ULD_714",
-        "UNG_030",
-        "VAC_915",
-        "VAC_916",
-        "VAC_922",
-        "WC_014",
-        "WC_033",
-        "WORK_017",
-        "WW_341",
-        "WW_365",
-        "WW_395",
-        "YOG_509",
-        "YOP_009"
-       ]
-      }
-     ],
-     "share": 15,
-     "must": true
-    },
     "DALA_714": {
      "match": [
       {
@@ -65885,34 +66804,6 @@
      ],
      "share": 25
     },
-    "LOOTA_818": {
-     "match": [
-      {
-       "tags": [
-        "weapon"
-       ]
-      }
-     ],
-     "share": 15,
-     "must": true,
-     "always": [
-      "ROGUE"
-     ]
-    },
-    "GILA_607": {
-     "match": [
-      {
-       "tags": [
-        "weapon"
-       ]
-      }
-     ],
-     "share": 15,
-     "must": true,
-     "always": [
-      "ROGUE"
-     ]
-    },
     "ULDA_036": {
      "match": [
       {
@@ -65933,17 +66824,6 @@
       }
      ],
      "share": 20,
-     "must": true
-    },
-    "DALA_706": {
-     "match": [
-      {
-       "tags": [
-        "lackey"
-       ]
-      }
-     ],
-     "share": 15,
      "must": true
     },
     "DALA_711": {
@@ -66126,17 +67006,6 @@
      "share": 20,
      "must": true
     },
-    "PVPDR_SCH_Passive34": {
-     "match": [
-      {
-       "tags": [
-        "discover"
-       ]
-      }
-     ],
-     "share": 20,
-     "must": true
-    },
     "ULDA_019": {
      "match": [
       {
@@ -66300,7 +67169,7 @@
   }
  ],
  "archetypes": {
-  "about": "remix 8.31 (8.46: umbral 6, o sea 2 cartas de peso 3; 8.48: una tribu, umbral 9 en tagMinStrength, o sea 3 esbirros, o 2 y una carta que la premia, ahora que el tag de tribu sale de la raza; Spell y los genéricos pesan 0): las ofertas siguen el arquetipo que armás (plugin/Runs/RunArchetypes.cs). make_remix.py copia esto en el bloque \"archetypes\" de la variante, con los tags de las cartas curadas (picks/*.json). tagWeights: cuánto cuenta cada carta del mazo con ese tag para el arquetipo (3 específico, 2 medio, 1 genérico, sin tag = 0). minStrength: desde qué fuerza (cartas x peso) un tag es arquetipo del mazo. tagRules (solo make_remix.py): un tag más para cada carta curada cuyo texto en inglés (sin marcas) cumple una de sus expresiones, para que las cartas nuevas también cuenten. boardClear: desde que el jugador ganó afterRound peleas, si el mazo no tiene limpieza de mesa (match), cada oferta muestra una opción que lo sea. typeMix: un mazo de minDeck cartas o más con menos de share % de hechizos, al que le ofrecen solo esbirros, ve en chance % de las ofertas uno cambiado por un hechizo (y al revés). keys: las cartas eje; 'key' dice qué carta del mazo la activa, 'support' qué cartas empuja. Una regla junta lo que pide (id, tags, texto o nombre en inglés, keyword, tipo, costo, paridad); una lista de reglas vale si vale una. 'fresh': cartas que el mazo no tiene; 'ownTags': los tags de la propia carta eje (la condición de una quest). 'calls' (9.01): con esa cantidad de cartas de las que pide, y sin ninguna Quest en el mazo, una oferta la muestra una vez; no lo tienen las Quests que casi cualquier mazo cumple o que no piden cartas. 8.53: \"typeMix\" con \"exact\" deja siempre un hechizo (o un esbirro) justo en cada oferta, primero de \"prefer\" (removal y limpieza de la clase); \"offers\" son las reglas de las ofertas (copias, ignoradas, neutrales abiertas, cartas de otras clases); una regla de carta eje con \"min\" pide esa cantidad de cartas en el mazo, y \"weighOnly\" solo pesa. \"needs\": lo que le falta al mazo según cuántos jefes venció (removal, robo, curación o armadura, curva); lo más urgente suma \"push\" de peso en un solo lugar de la oferta, menos que el arquetipo.",
+  "about": "remix 8.31 (8.46: umbral 6, o sea 2 cartas de peso 3; 8.48: una tribu, umbral 9 en tagMinStrength, o sea 3 esbirros, o 2 y una carta que la premia, ahora que el tag de tribu sale de la raza; Spell y los genéricos pesan 0): las ofertas siguen el arquetipo que armás (plugin/Runs/RunArchetypes.cs). make_remix.py copia esto en el bloque \"archetypes\" de la variante, con los tags de las cartas curadas (picks/*.json). tagWeights: cuánto cuenta cada carta del mazo con ese tag para el arquetipo (3 específico, 2 medio, 1 genérico, sin tag = 0). minStrength: desde qué fuerza (cartas x peso) un tag es arquetipo del mazo. tagRules (solo make_remix.py): un tag más para cada carta curada cuyo texto en inglés (sin marcas) cumple una de sus expresiones, para que las cartas nuevas también cuenten. boardClear: desde que el jugador ganó afterRound peleas, si el mazo no tiene limpieza de mesa (match), cada oferta muestra una opción que lo sea. typeMix: un mazo de minDeck cartas o más con menos de share % de hechizos, al que le ofrecen solo esbirros, ve en chance % de las ofertas uno cambiado por un hechizo (y al revés). keys: las cartas eje; 'key' dice qué carta del mazo la activa, 'support' qué cartas empuja. Una regla junta lo que pide (id, tags, texto o nombre en inglés, keyword, tipo, costo, paridad); una lista de reglas vale si vale una. 'fresh': cartas que el mazo no tiene; 'ownTags': los tags de la propia carta eje (la condición de una quest). 'calls' (9.01): con esa cantidad de cartas de las que pide, y sin ninguna Quest en el mazo, una oferta la muestra una vez; no lo tienen las Quests que casi cualquier mazo cumple o que no piden cartas. 8.53: \"typeMix\" con \"exact\" deja siempre un hechizo (o un esbirro) justo en cada oferta, primero de \"prefer\" (removal y limpieza de la clase); \"offers\" son las reglas de las ofertas (copias, ignoradas, neutrales abiertas, cartas de otras clases); una regla de carta eje con \"min\" pide esa cantidad de cartas en el mazo, y \"weighOnly\" solo pesa. Las reglas de esbirros big de 7 o más (0.1.5) piden uno que valga por su cuerpo: make_remix.py deja afuera (\"notCards\") los que son big solo por su texto y no valen la pena de bajar gratis (worth_cheating), como Travelmaster Dungar, que TRAE grandes. \"needs\": lo que le falta al mazo según cuántos jefes venció (removal, robo, curación o armadura, curva); lo más urgente suma \"push\" de peso en un solo lugar de la oferta, menos que el arquetipo.",
   "minStrength": 6,
   "tagWeights": {
    "beast": 3,
@@ -68136,7 +69005,10 @@
        29,
        30
       ],
-      "min": 2
+      "min": 2,
+      "notCards": [
+       "WORK_043"
+      ]
      }
     ],
     "support": [
@@ -68234,6 +69106,9 @@
        28,
        29,
        30
+      ],
+      "notCards": [
+       "WORK_043"
       ]
      }
     ]
@@ -68281,6 +69156,9 @@
        28,
        29,
        30
+      ],
+      "notCards": [
+       "WORK_043"
       ]
      }
     ]
@@ -68362,7 +69240,10 @@
        29,
        30
       ],
-      "min": 2
+      "min": 2,
+      "notCards": [
+       "WORK_043"
+      ]
      }
     ],
     "support": [
@@ -71850,7 +72731,6 @@
    ],
    "CATA_458": [
     "buff",
-    "handbuff",
     "spell",
     "spell-damage"
    ],
@@ -72220,7 +73100,6 @@
    ],
    "CFM_064": [
     "battlecry",
-    "handbuff",
     "scaling"
    ],
    "CFM_065": [
@@ -75009,7 +75888,6 @@
     "spell"
    ],
    "DMF_121": [
-    "handbuff",
     "mech",
     "spell",
     "taunt"
@@ -78854,7 +79732,6 @@
    ],
    "GVG_063": [
     "big",
-    "handbuff",
     "scaling"
    ],
    "GVG_069": [
@@ -82732,7 +83609,6 @@
    ],
    "RLK_820": [
     "battlecry",
-    "handbuff",
     "spell-damage"
    ],
    "RLK_821": [
@@ -82759,7 +83635,6 @@
    ],
    "RLK_826": [
     "battlecry",
-    "handbuff",
     "spell-damage"
    ],
    "RLK_827": [
@@ -92201,6 +93076,972 @@
       "PRIEST"
      ]
     },
+    "arcane": {
+     "cards": [
+      "GDB_108",
+      "RLK_541",
+      "RLK_543",
+      "RLK_820",
+      "RLK_826",
+      "SW_450",
+      "TID_709"
+     ],
+     "gives": [
+      "AT_004",
+      "AT_005",
+      "AT_043",
+      "AV_116",
+      "AV_212",
+      "AV_218",
+      "BAR_539",
+      "BE_250",
+      "BE_252",
+      "BE_258",
+      "BE_555",
+      "BE_854",
+      "BE_EVENT_101",
+      "BOT_101",
+      "BOT_257",
+      "BOT_453",
+      "BT_002",
+      "BT_003",
+      "BT_006",
+      "BT_021",
+      "CATA_136",
+      "CATA_489",
+      "CATA_978",
+      "CFM_620",
+      "CFM_623",
+      "CFM_811",
+      "CORE_BAR_541",
+      "CORE_CS2_023",
+      "CORE_EX1_287",
+      "CS2_022",
+      "DAL_177",
+      "DAL_578",
+      "DAL_608",
+      "DED_002",
+      "DED_517",
+      "DEEP_003",
+      "DMF_057",
+      "DRG_106",
+      "EDR_460",
+      "EDR_461",
+      "ETC_205",
+      "ETC_528",
+      "ETC_532",
+      "EX1_173",
+      "EX1_180",
+      "EX1_277",
+      "EX1_294",
+      "FIR_918",
+      "FP1_018",
+      "GDB_133",
+      "GDB_479",
+      "GDB_851",
+      "GDB_852",
+      "GDB_856",
+      "GDB_857",
+      "GDB_882",
+      "GDB_883",
+      "GVG_003",
+      "GVG_005",
+      "JAIL_315",
+      "JAIL_319",
+      "JAIL_735",
+      "JAIL_881",
+      "JAM_002",
+      "LOOT_104",
+      "LOOT_106",
+      "MEND_500",
+      "MEND_502",
+      "MEND_505",
+      "MIS_107",
+      "NEW1_007",
+      "NX2_001",
+      "RLK_544",
+      "RLK_804",
+      "RLK_817",
+      "RLK_818",
+      "RLK_819",
+      "RLK_843",
+      "SCH_235",
+      "SCH_270",
+      "SCH_352",
+      "SCH_353",
+      "TID_001",
+      "TID_707",
+      "TID_708",
+      "TIME_000",
+      "TIME_855",
+      "TIME_857",
+      "TIME_859",
+      "TOY_378",
+      "TOY_800",
+      "TOY_851",
+      "TOY_877",
+      "TRL_400",
+      "TSC_948",
+      "TTN_085",
+      "TTN_485",
+      "ULD_726",
+      "UNG_024",
+      "UNG_941",
+      "VAC_907",
+      "WW_425",
+      "YOG_082",
+      "YOP_019"
+     ]
+    },
+    "fire": {
+     "cards": [
+      "AV_128",
+      "FIR_913",
+      "GDB_304",
+      "RLK_604",
+      "RLK_609",
+      "SW_111",
+      "SW_112",
+      "SW_113",
+      "SW_450",
+      "SW_462",
+      "TID_709",
+      "TSC_630",
+      "TSC_635"
+     ],
+     "gives": [
+      "AT_002",
+      "BAR_546",
+      "BE_042",
+      "BE_302",
+      "BE_554",
+      "BRM_003",
+      "BRM_011",
+      "CATA_303",
+      "CATA_581",
+      "CATA_582",
+      "CATA_585",
+      "CFM_065",
+      "CFM_662",
+      "CORE_CS2_029",
+      "CORE_CS2_032",
+      "CORE_CS2_062",
+      "CORE_EX1_610",
+      "CORE_GIL_836",
+      "CORE_LOOT_101",
+      "CORE_SW_108",
+      "CORE_WON_337",
+      "DAL_007",
+      "DEEP_011",
+      "DINO_406",
+      "DMF_104",
+      "DRG_033",
+      "DRG_249",
+      "DRG_321",
+      "DRG_500",
+      "END_024",
+      "ETC_074",
+      "ETC_362",
+      "ETC_417",
+      "ETC_540",
+      "EX1_241",
+      "EX1_279",
+      "EX1_308",
+      "EX1_537",
+      "EX1_594",
+      "FIR_900",
+      "FIR_909",
+      "FIR_911",
+      "FIR_914",
+      "FIR_916",
+      "FIR_923",
+      "FIR_939",
+      "FIR_941",
+      "FIR_954",
+      "GDB_301",
+      "GDB_303",
+      "GDB_305",
+      "GDB_456",
+      "GIL_147",
+      "GVG_001",
+      "JAIL_307",
+      "JAIL_801",
+      "JAM_013",
+      "JAM_032",
+      "LOE_002",
+      "LOOT_103",
+      "LOOT_172",
+      "MAW_001",
+      "NX2_008",
+      "OG_086",
+      "ONY_006",
+      "ONY_011",
+      "ONY_029",
+      "RLK_600",
+      "RLK_603",
+      "RLK_605",
+      "RLK_960",
+      "SCH_271",
+      "SCH_348",
+      "SW_107",
+      "SW_110",
+      "SW_462",
+      "TID_718",
+      "TLC_221",
+      "TLC_227",
+      "TLC_632",
+      "TOY_500",
+      "TRL_310",
+      "TRL_317",
+      "TSC_056",
+      "TSC_637",
+      "TSC_772",
+      "TSC_939",
+      "TSC_944",
+      "TTN_470",
+      "TTN_477",
+      "TTN_753",
+      "TTN_803",
+      "ULD_239",
+      "ULD_717",
+      "UNG_018",
+      "UNG_948",
+      "VAC_323",
+      "VAC_414",
+      "VAC_526",
+      "VAC_939",
+      "WC_020",
+      "WORK_026",
+      "WW_377",
+      "WW_427",
+      "WW_441",
+      "YOP_033"
+     ]
+    },
+    "frost": {
+     "cards": [
+      "AV_112",
+      "AV_127",
+      "AV_257",
+      "BAR_888",
+      "SW_450",
+      "TID_709",
+      "TSC_630",
+      "TSC_635"
+     ],
+     "gives": [
+      "AV_108",
+      "AV_109",
+      "AV_226",
+      "AV_250",
+      "AV_259",
+      "AV_266",
+      "AV_282",
+      "AV_322",
+      "BAR_305",
+      "BE_201",
+      "BE_284",
+      "CATA_485",
+      "CFM_021",
+      "CORE_AV_107",
+      "CORE_BAR_812",
+      "CORE_BT_072",
+      "CORE_CATA_009",
+      "CORE_CS2_024",
+      "CORE_CS2_028",
+      "CORE_EX1_289",
+      "CORE_EX1_611",
+      "CORE_RLK_063",
+      "CS2_026",
+      "CS2_031",
+      "DAL_577",
+      "DEEP_032",
+      "DRG_248",
+      "ETC_369",
+      "EX1_179",
+      "EX1_295",
+      "ICC_082",
+      "ICC_086",
+      "ICC_089",
+      "ICC_823",
+      "ICC_836",
+      "JAIL_125",
+      "JAM_006",
+      "MIS_302",
+      "NX2_009",
+      "ONY_013",
+      "REV_504",
+      "REV_505",
+      "REV_601",
+      "REV_840",
+      "RLK_015",
+      "RLK_025",
+      "RLK_038",
+      "RLK_042",
+      "RLK_709",
+      "SCH_509",
+      "TIME_611",
+      "TLC_440",
+      "TOY_307",
+      "TOY_377",
+      "TSC_772",
+      "VAC_305",
+      "VAC_509",
+      "VAC_520",
+      "WC_041",
+      "WORK_030",
+      "WW_009"
+     ]
+    },
+    "nature": {
+     "cards": [
+      "BAR_048",
+      "BAR_720",
+      "BAR_743",
+      "EDR_271",
+      "REV_314",
+      "SW_060",
+      "TID_002",
+      "TSC_630",
+      "TSC_635",
+      "TTN_801",
+      "WC_006",
+      "WC_036"
+     ],
+     "gives": [
+      "AT_044",
+      "AV_333",
+      "BAR_044",
+      "BAR_318",
+      "BAR_321",
+      "BAR_533",
+      "BAR_536",
+      "BAR_549",
+      "BE_801",
+      "BE_802",
+      "BOT_054",
+      "BOT_093",
+      "BOT_245",
+      "BOT_246",
+      "BOT_404",
+      "BOT_420",
+      "BOT_444",
+      "BT_100",
+      "BT_101",
+      "BT_110",
+      "BT_128",
+      "BT_129",
+      "BT_130",
+      "BT_132",
+      "CATA_134",
+      "CATA_135",
+      "CATA_138",
+      "CATA_567",
+      "CATA_568",
+      "CFM_696",
+      "CFM_713",
+      "CORE_AT_037",
+      "CORE_BOT_451",
+      "CORE_CS2_074",
+      "CORE_EX1_154",
+      "CORE_EX1_169",
+      "CORE_EX1_238",
+      "CORE_EX1_246",
+      "CORE_EX1_259",
+      "CORE_LOOT_309",
+      "CORE_LOOT_373",
+      "CORE_TSC_650",
+      "CS2_013",
+      "CS2_039",
+      "DAL_009",
+      "DAL_071",
+      "DAL_256",
+      "DAL_350",
+      "DAL_351",
+      "DAL_432",
+      "DEEP_009",
+      "DEEP_010",
+      "DEEP_026",
+      "DMF_058",
+      "DMF_701",
+      "DMF_702",
+      "DMF_732",
+      "DRG_006",
+      "DRG_215",
+      "DRG_219",
+      "DRG_311",
+      "DRG_314",
+      "DRG_315",
+      "DRG_318",
+      "EDR_060",
+      "EDR_232",
+      "EDR_233",
+      "EDR_255",
+      "EDR_261",
+      "EDR_262",
+      "EDR_271",
+      "EDR_273",
+      "EDR_530",
+      "EDR_843",
+      "EDR_846",
+      "EDR_848",
+      "END_009",
+      "ETC_356",
+      "ETC_373",
+      "ETC_387",
+      "EX1_158",
+      "EX1_161",
+      "EX1_164",
+      "EX1_251",
+      "EX1_571",
+      "FP1_019",
+      "FP1_025",
+      "GDB_445",
+      "GIL_553",
+      "GIL_586",
+      "GIL_600",
+      "GVG_038",
+      "GVG_041",
+      "ICC_054",
+      "ICC_221",
+      "JAIL_805",
+      "KAR_073",
+      "KAR_075",
+      "LOOT_051",
+      "LOOT_064",
+      "LOOT_080",
+      "MAW_024",
+      "MEND_042",
+      "MIS_301",
+      "MIS_701",
+      "NX2_011",
+      "OG_027",
+      "OG_045",
+      "OG_195",
+      "OG_206",
+      "REV_307",
+      "REV_311",
+      "REV_313",
+      "REV_336",
+      "REV_361",
+      "REV_365",
+      "REV_924",
+      "RLK_655",
+      "SCH_333",
+      "SCH_427",
+      "SCH_535",
+      "SCH_612",
+      "SW_035",
+      "SW_422",
+      "SW_437",
+      "TID_005",
+      "TID_075",
+      "TIME_013",
+      "TIME_212",
+      "TIME_215",
+      "TIME_216",
+      "TIME_701",
+      "TIME_702",
+      "TLC_230",
+      "TLC_235",
+      "TLC_236",
+      "TOY_506",
+      "TOY_508",
+      "TOY_805",
+      "TRL_254",
+      "TSC_209",
+      "TSC_651",
+      "TSC_656",
+      "TSC_772",
+      "TSC_923",
+      "TTN_317",
+      "TTN_722",
+      "TTN_830",
+      "TTN_831",
+      "TTN_930",
+      "TTN_951",
+      "TTN_954",
+      "TTN_955",
+      "ULD_135",
+      "ULD_171",
+      "ULD_181",
+      "ULD_273",
+      "UNG_060",
+      "UNG_103",
+      "UNG_108",
+      "UNG_111",
+      "UNG_856",
+      "UNG_927",
+      "UNG_956",
+      "VAC_329",
+      "VAC_508",
+      "WORK_024",
+      "WORK_050",
+      "WW_080",
+      "WW_090",
+      "WW_818",
+      "WW_823",
+      "YOD_020",
+      "YOD_041",
+      "YOG_522",
+      "YOP_015",
+      "YOP_023",
+      "YOP_026"
+     ]
+    },
+    "holy": {
+     "cards": [
+      "BAR_744",
+      "BAR_902",
+      "BE_143",
+      "BE_146",
+      "CORE_BAR_878",
+      "MIS_918",
+      "ONY_026",
+      "TID_085",
+      "TLC_430",
+      "TLC_817",
+      "TSC_060",
+      "TSC_074",
+      "WW_335"
+     ],
+     "gives": [
+      "AT_074",
+      "AV_213",
+      "AV_315",
+      "AV_329",
+      "AV_330",
+      "AV_338",
+      "BAR_308",
+      "BAR_309",
+      "BAR_314",
+      "BAR_880",
+      "BAR_881",
+      "BE_142",
+      "BE_146",
+      "BE_153",
+      "BE_183",
+      "BRM_017",
+      "BT_011",
+      "BT_024",
+      "BT_025",
+      "BT_252",
+      "BT_257",
+      "CATA_302",
+      "CATA_308",
+      "CATA_479",
+      "CATA_480",
+      "CORE_AT_055",
+      "CORE_BT_292",
+      "CORE_CFM_604",
+      "CORE_CS1_112",
+      "CORE_CS1_130",
+      "CORE_CS2_004",
+      "CORE_CS2_093",
+      "CORE_CS2_094",
+      "CORE_EX1_619",
+      "CORE_KAR_077",
+      "CORE_ONY_022",
+      "CORE_TSC_076",
+      "CS2_092",
+      "CS2_236",
+      "DAL_568",
+      "DAL_724",
+      "DED_502",
+      "DINO_426",
+      "EDR_264",
+      "ETC_314",
+      "ETC_318",
+      "ETC_320",
+      "ETC_330",
+      "ETC_335",
+      "ETC_338",
+      "ETC_506",
+      "EX1_136",
+      "EX1_184",
+      "EX1_354",
+      "EX1_355",
+      "EX1_363",
+      "EX1_379",
+      "EX1_384",
+      "EX1_621",
+      "EX1_624",
+      "FP1_020",
+      "GDB_137",
+      "GDB_138",
+      "GDB_139",
+      "GDB_140",
+      "GDB_439",
+      "GDB_457",
+      "GDB_460",
+      "GDB_862",
+      "GIL_661",
+      "GVG_008",
+      "GVG_010",
+      "GVG_012",
+      "JAIL_326",
+      "JAIL_327",
+      "JAIL_913",
+      "KAR_013",
+      "LOOT_088",
+      "LOOT_091",
+      "LOOT_278",
+      "LOOT_507",
+      "MAW_021",
+      "MEND_802",
+      "MIS_709",
+      "OG_118",
+      "OG_198",
+      "REV_248",
+      "REV_249",
+      "REV_252",
+      "REV_950",
+      "RLK_590",
+      "RLK_918",
+      "RLK_922",
+      "SCH_138",
+      "SCH_302",
+      "SCH_524",
+      "SW_049",
+      "SW_441",
+      "TIME_016",
+      "TIME_018",
+      "TIME_700",
+      "TLC_241",
+      "TLC_477",
+      "TLC_814",
+      "TLC_820",
+      "TOY_384",
+      "TOY_808",
+      "TRL_128",
+      "TSC_061",
+      "TSC_210",
+      "TSC_952",
+      "TTN_039",
+      "TTN_430",
+      "TTN_483",
+      "TTN_745",
+      "TTN_851",
+      "TTN_854",
+      "TTN_855t",
+      "TTN_908",
+      "ULD_143",
+      "ULD_272",
+      "ULD_714",
+      "UNG_030",
+      "VAC_915",
+      "VAC_916",
+      "VAC_922",
+      "WC_014",
+      "WC_033",
+      "WORK_017",
+      "WW_341",
+      "WW_365",
+      "WW_395",
+      "YOG_509",
+      "YOP_009"
+     ]
+    },
+    "shadow": {
+     "cards": [
+      "BE_012",
+      "BE_227",
+      "CORE_RLK_814",
+      "DED_513",
+      "ONY_026",
+      "REV_374",
+      "SW_012",
+      "SW_445",
+      "TID_717",
+      "TLC_817"
+     ],
+     "gives": [
+      "AT_016",
+      "AT_025",
+      "AV_317",
+      "AV_324",
+      "BAR_910",
+      "BAR_911",
+      "BE_071",
+      "BE_085",
+      "BE_086",
+      "BE_220",
+      "BE_221",
+      "BE_222",
+      "BE_223",
+      "BE_325",
+      "BE_724",
+      "BE_873",
+      "BE_EVENT_100",
+      "BE_EVENT_102",
+      "BOT_084",
+      "BOT_263",
+      "BOT_508",
+      "BOT_521",
+      "BOT_568",
+      "BOT_913",
+      "BT_198",
+      "BT_253",
+      "BT_300",
+      "BT_427",
+      "BT_488",
+      "BT_490",
+      "CAP_805",
+      "CATA_156",
+      "CATA_202",
+      "CATA_306",
+      "CATA_491",
+      "CATA_496",
+      "CATA_499",
+      "CATA_785",
+      "CFM_603",
+      "CFM_661",
+      "CORE_BAR_311",
+      "CORE_BOT_222",
+      "CORE_EX1_197",
+      "CORE_EX1_302",
+      "CORE_EX1_309",
+      "CORE_EX1_312",
+      "CORE_ICC_055",
+      "CORE_RLK_087",
+      "CORE_RLK_118",
+      "CORE_RLK_567",
+      "CORE_RLK_712",
+      "CORE_SCH_512",
+      "CORE_SW_442",
+      "CS1_113",
+      "CS2_003",
+      "CS2_057",
+      "CS2_063",
+      "CS2_234",
+      "DAL_065",
+      "DAL_173",
+      "DAL_723",
+      "DED_512",
+      "DEEP_021",
+      "DINO_417",
+      "DMF_054",
+      "DMF_055",
+      "DMF_103",
+      "DMF_119",
+      "DMF_186",
+      "DMF_187",
+      "DMF_236",
+      "DMF_512",
+      "DMF_513",
+      "DMF_534",
+      "DRG_302",
+      "EDR_490",
+      "EDR_570",
+      "EDR_811",
+      "END_000",
+      "ETC_076",
+      "ETC_082",
+      "ETC_305",
+      "ETC_316",
+      "ETC_717",
+      "EX1_128",
+      "EX1_144",
+      "EX1_181",
+      "EX1_303",
+      "EX1_316",
+      "EX1_317",
+      "EX1_332",
+      "EX1_334",
+      "EX1_339",
+      "EX1_345",
+      "EX1_622",
+      "GDB_123",
+      "GDB_126",
+      "GDB_881",
+      "GIL_543",
+      "GIL_548",
+      "GIL_813",
+      "ICC_041",
+      "ICC_206",
+      "ICC_207",
+      "ICC_213",
+      "ICC_235",
+      "ICC_469",
+      "ICC_802",
+      "ICC_849",
+      "JAIL_206",
+      "JAIL_433",
+      "JAIL_441",
+      "JAIL_451",
+      "JAIL_515",
+      "JAIL_732",
+      "JAIL_891",
+      "JAIL_892",
+      "JAIL_940",
+      "JAIL_EVENT_101",
+      "JAM_022",
+      "JAM_031",
+      "LOE_111",
+      "LOOT_008",
+      "LOOT_043",
+      "LOOT_187",
+      "LOOT_503",
+      "MAW_002",
+      "MAW_023",
+      "MIS_714",
+      "NX2_019",
+      "NX2_020",
+      "OG_100",
+      "OG_101",
+      "OG_104",
+      "OG_114",
+      "OG_176",
+      "OG_239",
+      "ONY_034",
+      "REV_239",
+      "REV_245",
+      "REV_253",
+      "REV_372",
+      "REV_938",
+      "RLK_018",
+      "RLK_035",
+      "RLK_048",
+      "RLK_057",
+      "RLK_060",
+      "RLK_122",
+      "RLK_534",
+      "RLK_537",
+      "RLK_553",
+      "RLK_707",
+      "RLK_730",
+      "RLK_812",
+      "RLK_815",
+      "RLK_823",
+      "RLK_829",
+      "RLK_909",
+      "RLK_910",
+      "RLK_911",
+      "RLK_914",
+      "SCH_158",
+      "SCH_307",
+      "SCH_514",
+      "SCH_701",
+      "SW_085",
+      "SW_090",
+      "SW_440",
+      "TID_920",
+      "TIME_030",
+      "TIME_610",
+      "TIME_612",
+      "TIME_616",
+      "TIME_712",
+      "TLC_434",
+      "TLC_814",
+      "TLC_815",
+      "TLC_818",
+      "TOY_046",
+      "TOY_372",
+      "TOY_527",
+      "TOY_529",
+      "TOY_883",
+      "TOY_886",
+      "TRL_058",
+      "TRL_082",
+      "TRL_097",
+      "TRL_246",
+      "TRL_249",
+      "TRL_258",
+      "TRL_500",
+      "TRL_555",
+      "TSC_211",
+      "TSC_924",
+      "TSC_956",
+      "TTN_460",
+      "TTN_486",
+      "ULD_216",
+      "ULD_286",
+      "ULD_715",
+      "ULD_718",
+      "UNG_029",
+      "UNG_832",
+      "VAC_404",
+      "VAC_417",
+      "VAC_419",
+      "VAC_457",
+      "VAC_941",
+      "VAC_944",
+      "WC_016",
+      "WC_021",
+      "WC_022",
+      "WORK_007",
+      "WORK_008",
+      "WW_393",
+      "WW_600",
+      "YOD_015",
+      "YOD_025",
+      "YOG_301",
+      "YOG_503",
+      "YOG_505",
+      "YOG_507",
+      "YOG_508",
+      "YOG_520",
+      "YOP_006"
+     ]
+    },
+    "fel": {
+     "cards": [
+      "AV_286",
+      "AV_308",
+      "CATA_529",
+      "CATA_697",
+      "FIR_904"
+     ],
+     "gives": [
+      "AT_022",
+      "AV_277",
+      "AV_281",
+      "AV_285",
+      "BAR_914",
+      "BRM_005",
+      "BT_199",
+      "BT_302",
+      "BT_306",
+      "BT_429",
+      "BT_514",
+      "BT_753",
+      "CATA_528",
+      "CATA_530",
+      "CATA_533",
+      "CFM_094",
+      "CORE_BT_035",
+      "CORE_BT_801",
+      "CORE_SW_088",
+      "DAL_605",
+      "DEEP_031",
+      "DRG_204",
+      "DRG_205",
+      "DRG_206",
+      "ETC_069",
+      "ETC_083",
+      "FIR_902",
+      "FIR_952",
+      "GDB_122",
+      "GDB_124",
+      "GDB_125",
+      "GIL_191",
+      "GVG_045",
+      "JAM_017",
+      "ONY_033",
+      "SCH_357",
+      "SCH_702",
+      "TIME_441",
+      "TLC_447",
+      "TLC_451",
+      "TLC_467",
+      "TLC_900",
+      "TLC_901",
+      "ULD_324",
+      "VAC_951",
+      "VAC_952",
+      "WW_378"
+     ]
+    },
     "weapon": {
      "cards": [
       "BAR_061",
@@ -93200,6 +95041,15 @@
    }
   },
   {
+   "id": "DALA_736",
+   "text": {
+    "enUS": "<b>Passive</b>\nYou can use your Hero Power twice each turn.",
+    "esES": "<b>Pasivo</b>\nPuedes usar tu poder de héroe dos veces cada turno.",
+    "esMX": "<b>Pasivo</b>\nPuedes usar tu Poder de héroe dos veces por turno.",
+    "zhCN": "<b>被动</b>\n你每回合可以使用两次英雄技能。"
+   }
+  },
+  {
    "id": "DALA_720",
    "name": {
     "enUS": "Call of Legends",
@@ -94006,10 +95856,10 @@
     "zhCN": "伊利达雷战旗"
    },
    "text": {
-    "enUS": "<b>Passive</b>\nMinions you summon without playing them from your hand have +1/+1.",
-    "esES": "<b>Pasivo</b>\nLos esbirros que invocas sin jugarlos de la mano tienen +1/+1.",
-    "esMX": "<b>Pasivo</b>\nLos esbirros que invocas sin jugarlos de la mano tienen +1/+1.",
-    "zhCN": "<b>被动</b>\n你召唤的、并非从手牌打出的随从获得+1/+1。"
+    "enUS": "<b>Passive</b>\nThe first time you summon a minion each turn without playing it from your hand, summon a copy of it.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que invocas un esbirro sin jugarlo de la mano, invoca una copia de él.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que invocas un esbirro sin jugarlo de la mano, invoca una copia de él.",
+    "zhCN": "<b>被动</b>\n每回合你第一次召唤并非从手牌打出的随从时，召唤它的一个复制。"
    }
   },
   {
@@ -94071,6 +95921,198 @@
     "esMX": "<b>Pasivo</b>\nDespués de que juegues un no-muerto que cueste (5) o más, invoca un no-muerto 2/2 con <b>Provocación</b>.",
     "zhCN": "<b>被动</b>\n在你打出一个法力值消耗为（5）或以上的亡灵后，召唤一个2/2并具有<b>嘲讽</b>的亡灵。"
    }
+  },
+  {
+   "id": "PVPDR_SCH_Passive16",
+   "name": {
+    "enUS": "Endless Armory",
+    "esES": "Arsenal sin fin",
+    "esMX": "Arsenal sin fin",
+    "zhCN": "无尽军械库"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nYour weapons cost (1). When one breaks, equip another random one.",
+    "esES": "<b>Pasivo</b>\nTus armas cuestan (1). Cuando una se rompe, te equipas otra aleatoria.",
+    "esMX": "<b>Pasivo</b>\nTus armas cuestan (1). Cuando una se rompe, equipas otra aleatoria.",
+    "zhCN": "<b>被动</b>\n你的武器法力值消耗为（1）。当一把武器被摧毁时，随机装备另一把武器。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "BRMC_95h",
+   "name": {
+    "enUS": "Hound at Heel",
+    "esES": "Sabueso fiel",
+    "esMX": "Sabueso fiel",
+    "zhCN": "如影随形的猎犬"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nWhen your first Beast attacks each turn, summon a 1/1 Hound with <b>Rush</b>.",
+    "esES": "<b>Pasivo</b>\nCuando ataca tu primera bestia de cada turno, invoca un sabueso 1/1 con <b>Embestir</b>.",
+    "esMX": "<b>Pasivo</b>\nCuando ataca tu primera bestia de cada turno, invoca un sabueso 1/1 con <b>Acometida</b>.",
+    "zhCN": "<b>被动</b>\n每回合你的第一个野兽攻击时，召唤一只1/1并具有<b>突袭</b>的猎犬。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "FB_Champs_LOOT_333",
+   "name": {
+    "enUS": "Silver Vanguard",
+    "esES": "Vanguardia de plata",
+    "esMX": "Vanguardia de plata",
+    "zhCN": "白银先锋"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first Silver Hand Recruit you summon each turn has <b>Divine Shield</b> and <b>Rush</b>.",
+    "esES": "<b>Pasivo</b>\nEl primer recluta Mano de Plata que invocas cada turno tiene <b>Escudo divino</b> y <b>Embestir</b>.",
+    "esMX": "<b>Pasivo</b>\nEl primer Recluta de la Mano de Plata que invocas cada turno tiene <b>Escudo divino</b> y <b>Acometida</b>.",
+    "zhCN": "<b>被动</b>\n每回合你召唤的第一个白银之手新兵获得<b>圣盾</b>和<b>突袭</b>。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "PVPDR_AV_Passive15",
+   "name": {
+    "enUS": "Shared Blessing",
+    "esES": "Bendición compartida",
+    "esMX": "Bendición compartida",
+    "zhCN": "共享祝福"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time you give a friendly minion Attack or Health each turn, give another random friendly minion +2/+2.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que otorgas ataque o salud a un esbirro amistoso, otorga +2/+2 a otro esbirro amistoso aleatorio.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que otorgas Ataque o Salud a un esbirro aliado, otorga +2/+2 a otro esbirro aliado aleatorio.",
+    "zhCN": "<b>被动</b>\n每回合你第一次使一个友方随从获得攻击力或生命值时，使另一个随机友方随从获得+2/+2。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "BCON_016",
+   "name": {
+    "enUS": "From the Shadows",
+    "esES": "Desde las sombras",
+    "esMX": "Desde las sombras",
+    "zhCN": "来自暗影"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time a friendly <b>Stealth</b> minion attacks each turn, draw a card.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que ataca un esbirro amistoso con <b>Sigilo</b>, roba una carta.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que ataca un esbirro aliado con <b>Sigilo</b>, roba una carta.",
+    "zhCN": "<b>被动</b>\n每回合你的第一个友方<b>潜行</b>随从攻击时，抽一张牌。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "TB_SPT_DPromoSpell1",
+   "name": {
+    "enUS": "Stormcaller's Reach",
+    "esES": "Alcance del invocatormentas",
+    "esMX": "Alcance del invocatormentas",
+    "zhCN": "唤雷者之握"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nAfter you cast your first Nature spell each turn, deal 2 damage to two random enemies.",
+    "esES": "<b>Pasivo</b>\nDespués de que lances tu primer hechizo de Naturaleza de cada turno, inflige 2 p. de daño a dos enemigos aleatorios.",
+    "esMX": "<b>Pasivo</b>\nDespués de que lances tu primer hechizo de Naturaleza de cada turno, inflige 2 de daño a dos enemigos aleatorios.",
+    "zhCN": "<b>被动</b>\n每回合你施放第一个自然法术后，对两个随机敌人造成2点伤害。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "PVPDR_AV_Passive17",
+   "name": {
+    "enUS": "Impish Vengeance",
+    "esES": "Venganza diablesca",
+    "esMX": "Venganza diablesca",
+    "zhCN": "小鬼复仇"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nWhenever a friendly Imp dies, deal 2 damage to the enemy hero.",
+    "esES": "<b>Pasivo</b>\nCada vez que muere un diablillo amistoso, inflige 2 p. de daño al héroe enemigo.",
+    "esMX": "<b>Pasivo</b>\nCada vez que muere un diablillo aliado, inflige 2 de daño al héroe enemigo.",
+    "zhCN": "<b>被动</b>\n每当一个友方小鬼死亡时，对敌方英雄造成2点伤害。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "PVPDR_AV_Passive33",
+   "name": {
+    "enUS": "Battle Scars",
+    "esES": "Cicatrices de batalla",
+    "esMX": "Cicatrices de batalla",
+    "zhCN": "战斗伤痕"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nWhenever a friendly minion survives damage, give it +1 Attack.",
+    "esES": "<b>Pasivo</b>\nCada vez que un esbirro amistoso sobrevive al daño, le otorga +1 p. de ataque.",
+    "esMX": "<b>Pasivo</b>\nCada vez que un esbirro aliado sobrevive al daño, le otorga +1 de Ataque.",
+    "zhCN": "<b>被动</b>\n每当一个友方随从受到伤害后存活，使其获得+1攻击力。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "PVPDR_AV_Passive21",
+   "name": {
+    "enUS": "Elixir of Many Forms",
+    "esES": "Elixir de las mil formas",
+    "esMX": "Elixir de las mil formas",
+    "zhCN": "千形药剂"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nYour minions have all minion types.",
+    "esES": "<b>Pasivo</b>\nTus esbirros son de todos los tipos.",
+    "esMX": "<b>Pasivo</b>\nTus esbirros son de todos los tipos.",
+    "zhCN": "<b>被动</b>\n你的随从拥有所有随从类型。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "PVPDR_SCH_Passive22",
+   "name": {
+    "enUS": "Starving",
+    "esES": "Muerto de hambre",
+    "esMX": "Muerto de hambre",
+    "zhCN": "饥肠辘辘"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time a friendly Beast dies each turn, draw a card.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que muere una bestia amistosa, roba una carta.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que muere una bestia aliada, roba una carta.",
+    "zhCN": "<b>被动</b>\n每回合第一个友方野兽死亡时，抽一张牌。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "PVPDR_SCH_Passive24",
+   "name": {
+    "enUS": "Cannibalism",
+    "esES": "Canibalismo",
+    "esMX": "Canibalismo",
+    "zhCN": "同类相食"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time a friendly minion dies each turn, give another random friendly minion its Attack.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que muere un esbirro amistoso, otorga su ataque a otro esbirro amistoso aleatorio.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que muere un esbirro aliado, otorga su Ataque a otro esbirro aliado aleatorio.",
+    "zhCN": "<b>被动</b>\n每回合第一个友方随从死亡时，将它的攻击力给予另一个随机友方随从。"
+   },
+   "playerOnly": true
+  },
+  {
+   "id": "PVPDR_BAR_Passive07",
+   "name": {
+    "enUS": "Staking A Claim",
+    "esES": "Reclamar lo propio",
+    "esMX": "Reclamar lo propio",
+    "zhCN": "宣示主权"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nAfter your first <b>Discover</b> each turn, also add another of the offered cards to your hand.",
+    "esES": "<b>Pasivo</b>\nDespués de tu primer <b>Descubrir</b> de cada turno, añade también a tu mano otra de las cartas ofrecidas.",
+    "esMX": "<b>Pasivo</b>\nDespués de tu primer <b>Descubrir</b> de cada turno, agrega también a tu mano otra de las cartas ofrecidas.",
+    "zhCN": "<b>被动</b>\n每回合你第一次<b>发现</b>后，将另一个发现选项的卡牌也置入你的手牌。"
+   },
+   "playerOnly": true
   }
  ],
  "draftStart": 10,
@@ -94588,7 +96630,7 @@
   },
   "discount": {
    "currency": "gold",
-   "price": 10
+   "price": 30
   },
   "goldenAffixes": 3
  },
@@ -94665,7 +96707,7 @@
    "dropRewards": [
     {
      "round": 3,
-     "reward": "activeTreasure"
+     "reward": "cardRemove"
     }
    ]
   },
@@ -95159,27 +97201,28 @@
   ],
   "treasures": [
    {
-    "fromRound": 4,
-    "cards": 2
+    "fromRound": 3,
+    "cards": 1
    },
    {
-    "fromRound": 5,
+    "fromRound": 4,
     "cards": 3
    },
    {
-    "fromRound": 6,
+    "fromRound": 5,
     "cards": 4
    },
    {
-    "fromRound": 7,
+    "fromRound": 6,
     "cards": 5
    },
    {
-    "fromRound": 8,
+    "fromRound": 7,
     "cards": 6
    }
   ],
   "treasureWithheld": [
+   "ULDA_117",
    "GILA_852b",
    "TRLA_807",
    "DALA_738",
@@ -95215,7 +97258,15 @@
    "DALA_909",
    "PVPDR_TSC_Passive3",
    "DALA_716",
-   "PVPDR_BAR_Passive04"
+   "PVPDR_BAR_Passive04",
+   "PVPDR_SW_Passive_01",
+   "PVPDR_AV_Passive21",
+   "PVPDR_SCH_Passive24",
+   "PVPDR_BAR_Passive07",
+   "LOOTA_818",
+   "PVPDR_SCH_Passive36",
+   "PVPDR_BAR_Passive24",
+   "DALA_706"
   ],
   "treasurePrefer": [
    "LOOTA_804",
@@ -95235,13 +97286,418 @@
   "treasureSustain": [
    "DALA_728",
    "GILA_506",
-   "PVPDR_BAR_Passive24",
    "GILA_805",
    "ULDA_208",
    "PVPDR_BAR_Passive06"
   ],
   "treasureMinRound": {
    "PVPDR_AV_Passive23": 7
+  },
+  "treasureSuit": {
+   "rows": [
+    {
+     "id": "LOOTA_845",
+     "name": "Totem of the Dead",
+     "match": [
+      {
+       "keyword": "deathrattle"
+      }
+     ],
+     "value": 18,
+     "min": 5,
+     "powerNot": "\\ball\\s+battlecries\\s+and\\s+deathrattles\\s+trigger\\s+twice"
+    },
+    {
+     "id": "LOOTA_846",
+     "name": "Battle Totem",
+     "match": [
+      {
+       "keyword": "battlecry"
+      }
+     ],
+     "value": 16,
+     "min": 6,
+     "powerNot": "\\ball\\s+battlecries\\s+and\\s+deathrattles\\s+trigger\\s+twice"
+    },
+    {
+     "id": "GILA_415",
+     "name": "Lunar Signet",
+     "match": [
+      {
+       "type": "MINION",
+       "keyword": "deathrattle"
+      }
+     ],
+     "value": 16,
+     "min": 5
+    },
+    {
+     "id": "ULDA_005",
+     "name": "Mummy Magic",
+     "match": [
+      {
+       "type": "MINION",
+       "keyword": "deathrattle"
+      }
+     ],
+     "value": 14,
+     "min": 5
+    },
+    {
+     "id": "PVPDR_SCH_Passive10",
+     "name": "Lunar Band",
+     "match": [
+      {
+       "type": "MINION",
+       "keyword": "deathrattle"
+      }
+     ],
+     "value": 10,
+     "min": 5
+    },
+    {
+     "id": "DALA_722",
+     "name": "Battle Echo",
+     "match": [
+      {
+       "type": "MINION",
+       "keyword": "battlecry"
+      }
+     ],
+     "value": 14,
+     "min": 6
+    },
+    {
+     "id": "PVPDR_BAR_Passive01",
+     "name": "Rally the Troops",
+     "match": [
+      {
+       "keyword": "battlecry"
+      }
+     ],
+     "value": 14,
+     "min": 6
+    },
+    {
+     "id": "PVPDR_BAR_Passive02",
+     "name": "All Together Now",
+     "match": [
+      {
+       "keyword": "battlecry"
+      }
+     ],
+     "value": 11,
+     "min": 6,
+     "powerNot": "\\ball\\s+cards\\s+cost\\b"
+    },
+    {
+     "id": "PVPDR_REV_Passive2",
+     "name": "Ring of Haste",
+     "match": [
+      {
+       "type": "MINION",
+       "costs": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ],
+     "value": 10,
+     "min": 8,
+     "powerNot": "\\ball\\s+cards\\s+cost\\b"
+    },
+    {
+     "id": "ULDA_046",
+     "name": "Band of Bees",
+     "match": [
+      {
+       "type": "MINION",
+       "costs": [
+        0,
+        1,
+        2
+       ]
+      }
+     ],
+     "value": 16,
+     "min": 5,
+     "powerNot": "\\bsummon\\s+(a|an|two|three|four)\\s+[0-2]/"
+    },
+    {
+     "id": "DALA_731",
+     "name": "Rocket Backpacks",
+     "match": [
+      {
+       "type": "MINION",
+       "costs": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      }
+     ],
+     "value": 13,
+     "min": 5,
+     "power": "\\bsummon a [3-9]",
+     "powerValue": 2,
+     "powerNot": "\\b(rush|charge)\\b"
+    },
+    {
+     "id": "PVPDR_SW_Passive_04",
+     "name": "Meek Mastery",
+     "match": [
+      {
+       "type": "MINION"
+      }
+     ],
+     "neutral": true,
+     "value": 17,
+     "min": 6
+    },
+    {
+     "id": "LOOTA_828",
+     "name": "Captured Flag",
+     "match": [
+      {
+       "type": "MINION"
+      }
+     ],
+     "value": 7,
+     "power": "\\bsummon\\b",
+     "powerValue": 1
+    },
+    {
+     "id": "PVPDR_SCH_Passive20",
+     "name": "Dragon Affinity",
+     "match": [
+      {
+       "tags": [
+        "dragon"
+       ]
+      }
+     ],
+     "value": 14,
+     "min": 6,
+     "powerNot": "\\ball\\s+cards\\s+cost\\b"
+    },
+    {
+     "id": "PVPDR_BAR_Passive05",
+     "name": "Endurance Training",
+     "match": [
+      {
+       "tags": [
+        "taunt"
+       ]
+      }
+     ],
+     "value": 22,
+     "min": 5
+    },
+    {
+     "id": "ULDA_014",
+     "name": "Disks of Legend",
+     "match": [
+      {
+       "type": "MINION"
+      }
+     ],
+     "legendary": true,
+     "value": 40,
+     "min": 3
+    },
+    {
+     "id": "PVPDR_SW_Passive_02",
+     "name": "Inspiring Presence",
+     "match": [
+      {
+       "type": "MINION"
+      }
+     ],
+     "legendary": true,
+     "value": 30,
+     "min": 3
+    },
+    {
+     "id": "PVPDR_BAR_Passive11",
+     "name": "Special Delivery",
+     "match": [
+      {
+       "type": "MINION",
+       "text": "\\brush\\b"
+      }
+     ],
+     "value": 20,
+     "min": 5,
+     "power": "\\bminions have\\s+rush\\b",
+     "powerValue": 12
+    },
+    {
+     "id": "DALA_907",
+     "name": "Scarred Veterans",
+     "match": [
+      {
+       "type": "MINION",
+       "text": "\\b(damaged|takes damage|overkill|frenzy)\\b"
+      }
+     ],
+     "value": 20,
+     "min": 5,
+     "power": "\\bminions have\\s+rush\\b",
+     "powerValue": 3
+    },
+    {
+     "id": "LOOTA_824",
+     "name": "Khadgar's Scrying Orb",
+     "match": [
+      {
+       "type": "SPELL"
+      }
+     ],
+     "value": 16,
+     "min": 6
+    },
+    {
+     "id": "ULDA_307",
+     "name": "Plaguebringer",
+     "match": [
+      {
+       "type": "SPELL"
+      }
+     ],
+     "value": 14,
+     "min": 8
+    },
+    {
+     "id": "GILA_913",
+     "name": "Double Time",
+     "match": [
+      {
+       "type": "SPELL"
+      }
+     ],
+     "value": 12,
+     "min": 8
+    },
+    {
+     "id": "PVPDR_SCH_Passive23",
+     "name": "Fireshaper",
+     "match": [
+      {
+       "type": "SPELL"
+      }
+     ],
+     "value": 10,
+     "min": 8
+    },
+    {
+     "id": "ULDA_118",
+     "name": "Uncontrollable Energy",
+     "match": [
+      {
+       "type": "SPELL"
+      }
+     ],
+     "value": 14,
+     "min": 8,
+     "powerNot": "\\bafter\\s+you\\s+cast\\s+a\\s+spell,\\s+deal\\b"
+    },
+    {
+     "id": "ULDA_007",
+     "name": "Crook and Flail",
+     "match": [
+      {
+       "type": "SPELL"
+      }
+     ],
+     "value": 10,
+     "min": 8
+    },
+    {
+     "id": "PVPDR_AV_Passive34",
+     "name": "Sunstrider's Crown",
+     "match": [
+      {
+       "type": "SPELL"
+      }
+     ],
+     "value": 6,
+     "min": 12
+    },
+    {
+     "id": "LOOTA_825",
+     "name": "Robe of the Magi",
+     "match": [
+      {
+       "type": "SPELL",
+       "tags": [
+        "burn",
+        "aoe"
+       ]
+      }
+     ],
+     "value": 24,
+     "min": 5
+    },
+    {
+     "id": "PVPDR_SCH_Passive34",
+     "name": "Staking A Claim",
+     "match": [
+      {
+       "text": "\\bdiscover\\b"
+      }
+     ],
+     "value": 12,
+     "min": 5
+    },
+    {
+     "id": "ULDA_019",
+     "name": "Explorer's Satchel",
+     "match": [
+      {
+       "text": "\\bdiscover\\b"
+      }
+     ],
+     "value": 14,
+     "min": 5
+    },
+    {
+     "id": "PVPDR_BAR_Passive06",
+     "name": "Hold the Line",
+     "match": [
+      {
+       "tags": [
+        "taunt"
+       ]
+      }
+     ],
+     "value": 6,
+     "min": 5
+    },
+    {
+     "id": "LOOTA_804",
+     "name": "Small Backpacks",
+     "base": 6
+    },
+    {
+     "id": "ULDA_503",
+     "name": "Finishing Blow",
+     "base": 4
+    },
+    {
+     "id": "GILA_814",
+     "name": "Caltrops",
+     "base": 4
+    }
+   ]
   },
   "treasureSwarm": {
    "tags": [
@@ -96010,6 +98466,141 @@
  "reinforcements": {
   "player": 3,
   "boss": 3
+ },
+ "finalFight": {
+  "about": "bossHand: cartas de tesoro que el jefe final suma a su mano después del mulligan. 'always' van siempre y primero; 'draw' es cuántas salen de 'pool', sin repetir, sorteadas por la semilla de la run y el jefe. 'fromTurn': no se puede jugar antes de ese turno suyo. 'notBoss' y 'notWith': nunca para ese jefe, ni junto a esa reliquia. Lo que no entra en la mano (Small Backpacks) va arriba del mazo. ownChrono: el jefe final tiene su Chrono Event aunque la run ya haya usado los suyos ('chronos'), con los mismos criterios.",
+  "ownChrono": true,
+  "bossHand": {
+   "always": [
+    {
+     "id": "LOOTA_806",
+     "name": "Wand of Disintegration",
+     "fromTurn": 3
+    }
+   ],
+   "draw": 3,
+   "pool": [
+    {
+     "id": "LOOTA_843",
+     "name": "THE CANDLE"
+    },
+    {
+     "id": "LOOTA_827",
+     "name": "Embers of Ragnaros",
+     "fromTurn": 4,
+     "notWith": [
+      "GILA_913"
+     ]
+    },
+    {
+     "id": "LOOTA_838",
+     "name": "Dr. Boom's Boombox"
+    },
+    {
+     "id": "DALA_721",
+     "name": "Mirror Legion"
+    },
+    {
+     "id": "LOOTA_813",
+     "name": "Magic Mirror"
+    },
+    {
+     "id": "LOOTA_837",
+     "name": "Horn of Cenarius",
+     "fromTurn": 3
+    },
+    {
+     "id": "LOOTA_840",
+     "name": "Wax Rager",
+     "fromTurn": 3,
+     "notWith": [
+      "LOOTA_845"
+     ]
+    },
+    {
+     "id": "LOOT_998l",
+     "name": "Wondrous Wand"
+    },
+    {
+     "id": "LOOTA_823",
+     "name": "Bag of Stuffing",
+     "notBoss": [
+      "azari-the-devourer"
+     ]
+    },
+    {
+     "id": "LOOTA_819",
+     "name": "Archmage Staff",
+     "notBoss": [
+      "captain-hooktusk-pirates-mark"
+     ]
+    },
+    {
+     "id": "LOOTA_841",
+     "name": "Portable Forge"
+    },
+    {
+     "id": "LOOTA_821",
+     "name": "Vorpal Dagger"
+    },
+    {
+     "id": "LOOTA_811",
+     "name": "Orb of Destruction"
+    }
+   ]
+  },
+  "treasures": {
+   "drawn": 3,
+   "notDrawn": [
+    "PVPDR_SW_Passive_04",
+    "LOOTA_828"
+   ],
+   "drawnBy": {},
+   "notDrawnBy": {
+    "azari-the-devourer": [
+     "LOOTA_804",
+     "DALA_747",
+     "PVPDR_BAR_Passive01"
+    ]
+   },
+   "fixed": {
+    "the-lich-king": [
+     "ULDA_005",
+     "LOOTA_845",
+     "DALA_731"
+    ],
+    "ragnaros-the-firelord": [
+     "LOOTA_846",
+     "ULDA_014",
+     "PVPDR_BAR_Passive01"
+    ],
+    "nefarian": [
+     "PVPDR_SCH_Passive20",
+     "LOOTA_846",
+     "PVPDR_BAR_Passive01"
+    ],
+    "prince-malchezaar": [
+     "DALA_731",
+     "PVPDR_BAR_Passive05",
+     "LOOTA_804"
+    ],
+    "general-husam": [
+     "PVPDR_BAR_Passive11",
+     "DALA_907",
+     "LOOTA_804"
+    ],
+    "captain-hooktusk-pirates-mark": [
+     "PVPDR_BAR_Passive02",
+     "LOOTA_846",
+     "ULDA_014"
+    ],
+    "azari-the-devourer": [
+     "DALA_731",
+     "LOOTA_845",
+     "DALA_746"
+    ]
+   }
+  }
  },
  "bossFaces": [
   {

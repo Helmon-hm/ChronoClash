@@ -177,6 +177,43 @@ Reglas:
 - Las reliquias de bonus fijo (Entrenchment, Captured Flag, Greedy Gains, Meek Mastery, Titanic Ring, E.V.I.L. Promotion) lo
   muestran también en la mano (`MinionsAnywhere`). El total en la mesa es el mismo. No las que dependen del momento.
 
+## 0.1.5: neutrales que no hacían nada
+
+- Sale Resourcefulness (47) y Meek Mastery (67) deja de ofrecerse; las dos siguen en el motor para las runs guardadas. Los jefes
+  siguen teniendo Meek Mastery: `"bossOnly"` en `relics.json` la deja en `treasures.passive` y fuera del pool de cada clase.
+- Entra Party Replacement (180, PVPDR_SW_Passive_01, rara), con la cara y el texto del cliente. Solo del jugador (`treasures.withheld`
+  de `remix/bosses/boss-power.json`). Con la mesa llena no invoca ni sortea. Prueba: `party-replacement` de `engine-proof`.
+
+## 0.1.5: las de clase, una por una
+
+El usuario, 26/12. Todas las nuevas son solo del jugador; los nombres y las caras son provisorios.
+
+| N.º | Cara (id) | Nombre del remix | Clase | Rareza | Texto del remix |
+|---|---|---|---|---|---|
+| 181 | PVPDR_SCH_Passive16 Pillage the Fallen | Endless Armory (Arsenal sin fin) | Pícaro, Guerrero | épica | Your weapons cost (1). When one breaks, equip another random one. |
+| 182 | BRMC_95h Core Hound Puppies | Hound at Heel (Sabueso fiel) | Cazador | rara | When your first Beast attacks each turn, summon a 1/1 Hound with Rush. |
+| 183 | FB_Champs_LOOT_333 Level Up! | Silver Vanguard (Vanguardia de plata) | Paladín | común | The first Silver Hand Recruit you summon each turn has Divine Shield and Rush. |
+| 184 | PVPDR_AV_Passive15 Guardian Light | Shared Blessing (Bendición compartida) | Paladín | rara | The first time you give a friendly minion Attack or Health each turn, give another random friendly minion +2/+2. |
+| 185 | BCON_016 Smoke Bomb | From the Shadows (Desde las sombras) | Pícaro | rara | The first time a friendly Stealth minion attacks each turn, draw a card. |
+| 186 | TB_SPT_DPromoSpell1 Lightning | Stormcaller's Reach (Alcance del invocatormentas) | Chamán | rara | After you cast your first Nature spell each turn, deal 2 damage to two random enemies. |
+| 187 | PVPDR_AV_Passive17 Imp-credible Trousers | Impish Vengeance (Venganza diablesca) | Brujo | común | Whenever a friendly Imp dies, deal 2 damage to the enemy hero. |
+| 188 | PVPDR_AV_Passive33 Heavy Armor | Battle Scars (Cicatrices de batalla) | Guerrero | rara | Whenever a friendly minion survives damage, give it +1 Attack. |
+| 189 | PVPDR_AV_Passive21 Draconic Dream | Elixir of Many Forms (Elixir de las mil formas) | neutral | rara | Your minions have all minion types. |
+| 190 | PVPDR_SCH_Passive22 Dragonbone Ritual | Starving (Muerto de hambre) | Druida, Cazador | común | The first time a friendly Beast dies each turn, draw a card. |
+| 191 | PVPDR_SCH_Passive24 From the Swamp | Cannibalism (Canibalismo) | neutral | común | The first time a friendly minion dies each turn, give another random friendly minion its Attack. |
+| 192 | PVPDR_BAR_Passive07 Open the Doorways | Staking A Claim (Reclamar lo propio) | neutral | rara | After your first Discover each turn, also add another of the offered cards to your hand. |
+
+- Illidari Banner (174) pasa a épica y copia el primer esbirro de cada turno invocado sin jugarlo de la mano; nunca la copia que hizo.
+- Soul Cage también es de Cazador, y Grave Whispers, de Pícaro. A Guerrero le queda un lugar libre.
+- Dejan de ofrecerse (`"bossOnly"`): Starving (10), Invigorating Light (23), Grommash's Armguards (41), Pillage the Fallen (43),
+  Cannibalism (78), Lunar Band (84), Staking A Claim (89) y E.V.I.L. Promotion (121). Siguen en el motor con su efecto de antes para los
+  jefes que las tienen y las runs guardadas. Starving, Cannibalism y Staking A Claim tienen su versión nueva con otra cara (190 a 192).
+- "Cada turno" es el turno de cualquiera de los dos jugadores: Starving y Cannibalism también cuentan una vez en el del rival.
+- Una reliquia que no puede hacer nada no gasta su vez: mesa llena, ningún otro esbirro.
+- Elixir of Many Forms (`AllTypesRules.cs`) cambia el tipo impreso de los esbirros de su dueño, estén donde estén; el que cambia de
+  bando lo pierde. Solo se ofrece si el mazo o una reliquia usa tipos (`"with"` en `suits`).
+- Prueba: `remix-relics-015` de `engine-proof`.
+
 ## Demon Hunter y Death Knight
 
 | N.º | Cara (id) | Nombre del remix | Clase | Texto del remix |
@@ -185,7 +222,7 @@ Reglas:
 | 171 | TOY_400t8 Eye Beam | Exile's Focus (Foco del exiliado) | Demon Hunter | After you play a card with its Outcast active, the card at the other end of your hand costs (1) less. |
 | 172 | KARA_07_06heroic Demons Loose! | Demon Gate (Portal demoníaco) | Demon Hunter | The first Demon you play each turn that costs (5) or more costs (2) less. |
 | 173 | RLK_214t Bound Soul | Soul Cage (Jaula de almas) | Demon Hunter | Whenever a friendly Deathrattle minion dies, deal 2 damage to a random enemy. |
-| 174 | TOY_400t3 Twin Slice | Illidari Banner (Estandarte Illidari) | Demon Hunter | Minions you summon without playing them from your hand have +1/+1. |
+| 174 | TOY_400t3 Twin Slice | Illidari Banner (Estandarte Illidari) | Demon Hunter | The first time you summon a minion each turn without playing it from your hand, summon a copy of it. (Hasta la 0.1.5: +1/+1 a cada uno.) |
 | 175 | ICCA01_004 Army of the Dead | Open Graves (Tumbas abiertas) | Death Knight | Your minions leave an extra Corpse. |
 | 176 | ICCA01_003 Blood Tap | Crimson Vigor (Vigor carmesí) | Death Knight | The first time your hero is healed each turn, give a random friendly minion +2/+2. |
 | 177 | ICCA08_022 Fallen Champions | Grave Whispers (Susurros de la tumba) | Death Knight | The first time a friendly Deathrattle minion dies each turn, draw a card. (Renews on your turn.) |

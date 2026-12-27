@@ -104,6 +104,18 @@
     "esMX": "<b>Pasivo</b>\nTu Poder de héroe cuesta (1) menos.",
     "zhCN": "<b>被动</b>\n你的英雄技能法力值消耗减少（1）。"
    }
+  },
+  {
+   "id": "DALA_736",
+   "name": "Stargazing",
+   "textOnly": true,
+   "remix": "Your Hero Power twice each turn, at its own cost (0.1.5; the client also makes it cost (1) less).",
+   "text": {
+    "enUS": "<b>Passive</b>\nYou can use your Hero Power twice each turn.",
+    "esES": "<b>Pasivo</b>\nPuedes usar tu poder de héroe dos veces cada turno.",
+    "esMX": "<b>Pasivo</b>\nPuedes usar tu Poder de héroe dos veces por turno.",
+    "zhCN": "<b>被动</b>\n你每回合可以使用两次英雄技能。"
+   }
   }
  ],
  "relics": [
@@ -1131,7 +1143,7 @@
   {
    "id": "TOY_400t3",
    "name": "Twin Slice",
-   "remix": "Minions you summon without playing them from your hand have +1/+1.",
+   "remix": "The first time you summon a minion each turn without playing it from your hand, summon a copy of it.",
    "n": 174,
    "title": {
     "enUS": "Illidari Banner",
@@ -1140,10 +1152,10 @@
     "zhCN": "伊利达雷战旗"
    },
    "text": {
-    "enUS": "<b>Passive</b>\nMinions you summon without playing them from your hand have +1/+1.",
-    "esES": "<b>Pasivo</b>\nLos esbirros que invocas sin jugarlos de la mano tienen +1/+1.",
-    "esMX": "<b>Pasivo</b>\nLos esbirros que invocas sin jugarlos de la mano tienen +1/+1.",
-    "zhCN": "<b>被动</b>\n你召唤的、并非从手牌打出的随从获得+1/+1。"
+    "enUS": "<b>Passive</b>\nThe first time you summon a minion each turn without playing it from your hand, summon a copy of it.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que invocas un esbirro sin jugarlo de la mano, invoca una copia de él.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que invocas un esbirro sin jugarlo de la mano, invoca una copia de él.",
+    "zhCN": "<b>被动</b>\n每回合你第一次召唤并非从手牌打出的随从时，召唤它的一个复制。"
    }
   },
   {
@@ -1216,6 +1228,234 @@
     "esES": "<b>Pasivo</b>\nDespués de que juegues un no-muerto que cueste (5) o más, invoca un no-muerto 2/2 con <b>Provocar</b>.",
     "esMX": "<b>Pasivo</b>\nDespués de que juegues un no-muerto que cueste (5) o más, invoca un no-muerto 2/2 con <b>Provocación</b>.",
     "zhCN": "<b>被动</b>\n在你打出一个法力值消耗为（5）或以上的亡灵后，召唤一个2/2并具有<b>嘲讽</b>的亡灵。"
+   }
+  },
+  {
+   "id": "PVPDR_SCH_Passive16",
+   "name": "Pillage the Fallen",
+   "remix": "Your weapons cost (1). When one breaks, equip another random one.",
+   "n": 181,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Endless Armory",
+    "esES": "Arsenal sin fin",
+    "esMX": "Arsenal sin fin",
+    "zhCN": "无尽军械库"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nYour weapons cost (1). When one breaks, equip another random one.",
+    "esES": "<b>Pasivo</b>\nTus armas cuestan (1). Cuando una se rompe, te equipas otra aleatoria.",
+    "esMX": "<b>Pasivo</b>\nTus armas cuestan (1). Cuando una se rompe, equipas otra aleatoria.",
+    "zhCN": "<b>被动</b>\n你的武器法力值消耗为（1）。当一把武器被摧毁时，随机装备另一把武器。"
+   }
+  },
+  {
+   "id": "BRMC_95h",
+   "name": "Core Hound Puppies",
+   "remix": "When your first Beast attacks each turn, summon a 1/1 Hound with Rush.",
+   "n": 182,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Hound at Heel",
+    "esES": "Sabueso fiel",
+    "esMX": "Sabueso fiel",
+    "zhCN": "如影随形的猎犬"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nWhen your first Beast attacks each turn, summon a 1/1 Hound with <b>Rush</b>.",
+    "esES": "<b>Pasivo</b>\nCuando ataca tu primera bestia de cada turno, invoca un sabueso 1/1 con <b>Embestir</b>.",
+    "esMX": "<b>Pasivo</b>\nCuando ataca tu primera bestia de cada turno, invoca un sabueso 1/1 con <b>Acometida</b>.",
+    "zhCN": "<b>被动</b>\n每回合你的第一个野兽攻击时，召唤一只1/1并具有<b>突袭</b>的猎犬。"
+   }
+  },
+  {
+   "id": "FB_Champs_LOOT_333",
+   "name": "Level Up!",
+   "remix": "The first Silver Hand Recruit you summon each turn has Divine Shield and Rush.",
+   "n": 183,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Silver Vanguard",
+    "esES": "Vanguardia de plata",
+    "esMX": "Vanguardia de plata",
+    "zhCN": "白银先锋"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first Silver Hand Recruit you summon each turn has <b>Divine Shield</b> and <b>Rush</b>.",
+    "esES": "<b>Pasivo</b>\nEl primer recluta Mano de Plata que invocas cada turno tiene <b>Escudo divino</b> y <b>Embestir</b>.",
+    "esMX": "<b>Pasivo</b>\nEl primer Recluta de la Mano de Plata que invocas cada turno tiene <b>Escudo divino</b> y <b>Acometida</b>.",
+    "zhCN": "<b>被动</b>\n每回合你召唤的第一个白银之手新兵获得<b>圣盾</b>和<b>突袭</b>。"
+   }
+  },
+  {
+   "id": "PVPDR_AV_Passive15",
+   "name": "Guardian Light",
+   "remix": "The first time you give a friendly minion Attack or Health each turn, give another random friendly minion +2/+2.",
+   "n": 184,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Shared Blessing",
+    "esES": "Bendición compartida",
+    "esMX": "Bendición compartida",
+    "zhCN": "共享祝福"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time you give a friendly minion Attack or Health each turn, give another random friendly minion +2/+2.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que otorgas ataque o salud a un esbirro amistoso, otorga +2/+2 a otro esbirro amistoso aleatorio.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que otorgas Ataque o Salud a un esbirro aliado, otorga +2/+2 a otro esbirro aliado aleatorio.",
+    "zhCN": "<b>被动</b>\n每回合你第一次使一个友方随从获得攻击力或生命值时，使另一个随机友方随从获得+2/+2。"
+   }
+  },
+  {
+   "id": "BCON_016",
+   "name": "Smoke Bomb",
+   "remix": "The first time a friendly Stealth minion attacks each turn, draw a card.",
+   "n": 185,
+   "playerOnly": true,
+   "title": {
+    "enUS": "From the Shadows",
+    "esES": "Desde las sombras",
+    "esMX": "Desde las sombras",
+    "zhCN": "来自暗影"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time a friendly <b>Stealth</b> minion attacks each turn, draw a card.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que ataca un esbirro amistoso con <b>Sigilo</b>, roba una carta.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que ataca un esbirro aliado con <b>Sigilo</b>, roba una carta.",
+    "zhCN": "<b>被动</b>\n每回合你的第一个友方<b>潜行</b>随从攻击时，抽一张牌。"
+   }
+  },
+  {
+   "id": "TB_SPT_DPromoSpell1",
+   "name": "Lightning",
+   "remix": "After you cast your first Nature spell each turn, deal 2 damage to two random enemies.",
+   "n": 186,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Stormcaller's Reach",
+    "esES": "Alcance del invocatormentas",
+    "esMX": "Alcance del invocatormentas",
+    "zhCN": "唤雷者之握"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nAfter you cast your first Nature spell each turn, deal 2 damage to two random enemies.",
+    "esES": "<b>Pasivo</b>\nDespués de que lances tu primer hechizo de Naturaleza de cada turno, inflige 2 p. de daño a dos enemigos aleatorios.",
+    "esMX": "<b>Pasivo</b>\nDespués de que lances tu primer hechizo de Naturaleza de cada turno, inflige 2 de daño a dos enemigos aleatorios.",
+    "zhCN": "<b>被动</b>\n每回合你施放第一个自然法术后，对两个随机敌人造成2点伤害。"
+   }
+  },
+  {
+   "id": "PVPDR_AV_Passive17",
+   "name": "Imp-credible Trousers",
+   "remix": "Whenever a friendly Imp dies, deal 2 damage to the enemy hero.",
+   "n": 187,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Impish Vengeance",
+    "esES": "Venganza diablesca",
+    "esMX": "Venganza diablesca",
+    "zhCN": "小鬼复仇"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nWhenever a friendly Imp dies, deal 2 damage to the enemy hero.",
+    "esES": "<b>Pasivo</b>\nCada vez que muere un diablillo amistoso, inflige 2 p. de daño al héroe enemigo.",
+    "esMX": "<b>Pasivo</b>\nCada vez que muere un diablillo aliado, inflige 2 de daño al héroe enemigo.",
+    "zhCN": "<b>被动</b>\n每当一个友方小鬼死亡时，对敌方英雄造成2点伤害。"
+   }
+  },
+  {
+   "id": "PVPDR_AV_Passive33",
+   "name": "Heavy Armor",
+   "remix": "Whenever a friendly minion survives damage, give it +1 Attack.",
+   "n": 188,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Battle Scars",
+    "esES": "Cicatrices de batalla",
+    "esMX": "Cicatrices de batalla",
+    "zhCN": "战斗伤痕"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nWhenever a friendly minion survives damage, give it +1 Attack.",
+    "esES": "<b>Pasivo</b>\nCada vez que un esbirro amistoso sobrevive al daño, le otorga +1 p. de ataque.",
+    "esMX": "<b>Pasivo</b>\nCada vez que un esbirro aliado sobrevive al daño, le otorga +1 de Ataque.",
+    "zhCN": "<b>被动</b>\n每当一个友方随从受到伤害后存活，使其获得+1攻击力。"
+   }
+  },
+  {
+   "id": "PVPDR_AV_Passive21",
+   "name": "Draconic Dream",
+   "remix": "Your minions have all minion types.",
+   "n": 189,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Elixir of Many Forms",
+    "esES": "Elixir de las mil formas",
+    "esMX": "Elixir de las mil formas",
+    "zhCN": "千形药剂"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nYour minions have all minion types.",
+    "esES": "<b>Pasivo</b>\nTus esbirros son de todos los tipos.",
+    "esMX": "<b>Pasivo</b>\nTus esbirros son de todos los tipos.",
+    "zhCN": "<b>被动</b>\n你的随从拥有所有随从类型。"
+   }
+  },
+  {
+   "id": "PVPDR_SCH_Passive22",
+   "name": "Dragonbone Ritual",
+   "remix": "The first time a friendly Beast dies each turn, draw a card.",
+   "n": 190,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Starving",
+    "esES": "Muerto de hambre",
+    "esMX": "Muerto de hambre",
+    "zhCN": "饥肠辘辘"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time a friendly Beast dies each turn, draw a card.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que muere una bestia amistosa, roba una carta.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que muere una bestia aliada, roba una carta.",
+    "zhCN": "<b>被动</b>\n每回合第一个友方野兽死亡时，抽一张牌。"
+   }
+  },
+  {
+   "id": "PVPDR_SCH_Passive24",
+   "name": "From the Swamp",
+   "remix": "The first time a friendly minion dies each turn, give another random friendly minion its Attack.",
+   "n": 191,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Cannibalism",
+    "esES": "Canibalismo",
+    "esMX": "Canibalismo",
+    "zhCN": "同类相食"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nThe first time a friendly minion dies each turn, give another random friendly minion its Attack.",
+    "esES": "<b>Pasivo</b>\nLa primera vez cada turno que muere un esbirro amistoso, otorga su ataque a otro esbirro amistoso aleatorio.",
+    "esMX": "<b>Pasivo</b>\nLa primera vez cada turno que muere un esbirro aliado, otorga su Ataque a otro esbirro aliado aleatorio.",
+    "zhCN": "<b>被动</b>\n每回合第一个友方随从死亡时，将它的攻击力给予另一个随机友方随从。"
+   }
+  },
+  {
+   "id": "PVPDR_BAR_Passive07",
+   "name": "Open the Doorways",
+   "remix": "After your first Discover each turn, also add another of the offered cards to your hand.",
+   "n": 192,
+   "playerOnly": true,
+   "title": {
+    "enUS": "Staking A Claim",
+    "esES": "Reclamar lo propio",
+    "esMX": "Reclamar lo propio",
+    "zhCN": "宣示主权"
+   },
+   "text": {
+    "enUS": "<b>Passive</b>\nAfter your first <b>Discover</b> each turn, also add another of the offered cards to your hand.",
+    "esES": "<b>Pasivo</b>\nDespués de tu primer <b>Descubrir</b> de cada turno, añade también a tu mano otra de las cartas ofrecidas.",
+    "esMX": "<b>Pasivo</b>\nDespués de tu primer <b>Descubrir</b> de cada turno, agrega también a tu mano otra de las cartas ofrecidas.",
+    "zhCN": "<b>被动</b>\n每回合你第一次<b>发现</b>后，将另一个发现选项的卡牌也置入你的手牌。"
    }
   }
  ],
